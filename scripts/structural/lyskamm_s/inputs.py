@@ -99,6 +99,11 @@ PRINT = {
     "infill": num(0.15, _MASSES + ": 15 % infill", "measured"),
 }
 
+# Print orientation (Lorenzo, 2026-11-20): body parts (tubes, rings, closures) printed standing, rocket axis
+# vertical -> axial stress and bending stress act ACROSS the layers (Z values). Fins printed standing up; assumed
+# on the root edge (span vertical) -> root bending acts across the layers (Z values, conservative).
+ORIENTATION = {"body": "z_along_axis", "fins": "z_along_span"}
+
 KNOCKDOWN = {
     # Data-sheet specimens are 100 % infill and annealed (80 °C 12 h ASA-CF; 65 °C 8 h PETG-CF). Lorenzo's
     # parts are not annealed and use his own settings: strengths and moduli are multiplied by this factor.

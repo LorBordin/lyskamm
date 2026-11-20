@@ -92,7 +92,9 @@ Barrowman per component: nose CNα = 2; transition CNα = 2[(d₂/d_ref)² − (
 CNα = [1 + R/(s+R)] · 4(s/d)² / (1 + √(1 + (2l/(c_r+c_t))²)), l = mid-chord line length; fins from `lyskamm.ork`
 (design values, not the enlarged CAD).
 - [ ] **Step 1: Failing tests** — `test_q` (`dynamic_pressure(1.2, 133) == 10613.4 ± 1`); `test_boattail_negative`;
-  `test_cp_matches_openrocket` (CP within ±15 mm of 579 mm from tip — OpenRocket stage-0 value at low Mach).
+  `test_cp_matches_openrocket` (CP within ±15 mm of OpenRocket's static Barrowman CP 592.8 mm (.ork frame, Mach 0.1,
+  1°, `scripts/openrocket/Aero.java`) + 8 mm CAD/.ork offset; the 579 mm of the flight run is a different, in-flight
+  value); per-component CNα within 3 % of OpenRocket; body lift (sin²α) added for large α (LC3).
 - [ ] **Steps 2–4:** run FAIL → implement → PASS. **Step 5:** Commit `S: Barrowman aerodynamics`.
 
 ### Task 4: Load cases LC1–LC3 — axial force, shear, bending along the rocket
@@ -200,4 +202,4 @@ Appendix: all inputs with source and confidence.
 ## Status
 - 2026-11-20: design approved, plan written. **Task 0 done** (scaffold). **Task 1 done**: `load_path.md` (station
   table J1–J11, hypotheses H1–H10, Lorenzo's answers A–G). **Task 2 done**: `lyskamm_s/inputs.py` + `data/` (masses check: 575.5 g fixed,
-  1116.5 g G154+b50 = stage-0 lift-off). Next: Task 3 (aero).
+  1116.5 g G154+b50 = stage-0 lift-off). **Task 3 done** (aero: Barrowman + body lift; matches OpenRocket). Next: Task 4 (loads).

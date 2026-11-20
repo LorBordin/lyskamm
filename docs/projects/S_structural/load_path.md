@@ -122,4 +122,9 @@ F. The G115 case tube (**Ø35 / 31**) bears on the `upper_retainer` bulkhead: an
 G. The bar M3 screws are **tightened firmly** → H8 holds (the bars are preloaded in tension, the shells clamped in
    compression).
 
+H. Print orientation (Lorenzo): tubes, rings and closures printed **standing (rocket axis vertical)**: axial and
+   bending stresses act across the layers → Z strengths. **Fins printed standing up** (assumed on the root edge,
+   span vertical → root bending across the layers, conservative). M2 screw / aluminium alloy / carbon type unknown:
+   assumptions in `inputs.py`. Insert pull-out values assumed, to be tested.
+
 Hypotheses H1–H10 are taken as confirmed (Lorenzo answered D–G without objections, 2026-11-20).
