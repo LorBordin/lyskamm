@@ -1,0 +1,272 @@
+[
+ {
+  "name": "nose_cone",
+  "part": "nose_cone",
+  "mass_g": 20.0,
+  "x_min": -0.0,
+  "x_max": 127.5,
+  "x_com": 77.353,
+  "volume_mm3": 193091.8
+ },
+ {
+  "name": "upper_closure",
+  "part": "upper_closure",
+  "mass_g": 8.0,
+  "x_min": 119.48,
+  "x_max": 141.04,
+  "x_com": 130.163,
+  "volume_mm3": 14879.8
+ },
+ {
+  "name": "ebay_upper_a",
+  "part": "fuselage",
+  "mass_g": 14.0,
+  "x_min": 132.5,
+  "x_max": 237.5,
+  "x_com": 185.0,
+  "volume_mm3": 18786.3
+ },
+ {
+  "name": "ebay_upper_b",
+  "part": "fuselage",
+  "mass_g": 14.0,
+  "x_min": 132.5,
+  "x_max": 237.5,
+  "x_com": 185.0,
+  "volume_mm3": 18786.3
+ },
+ {
+  "name": "alu_rod_upper_1",
+  "part": "alluminium_rod",
+  "mass_g": 3.67,
+  "x_min": 137.5,
+  "x_max": 237.5,
+  "x_com": 187.5,
+  "volume_mm3": 1256.6
+ },
+ {
+  "name": "alu_rod_upper_2",
+  "part": "alluminium_rod",
+  "mass_g": 3.67,
+  "x_min": 137.5,
+  "x_max": 237.5,
+  "x_com": 187.5,
+  "volume_mm3": 1256.6
+ },
+ {
+  "name": "mid_closure",
+  "part": "mid_closure",
+  "mass_g": 10.33,
+  "x_min": 228.776,
+  "x_max": 251.224,
+  "x_com": 240.001,
+  "volume_mm3": 15252.0
+ },
+ {
+  "name": "ebay_lower_a",
+  "part": "fuselage",
+  "mass_g": 14.0,
+  "x_min": 242.5,
+  "x_max": 347.5,
+  "x_com": 295.0,
+  "volume_mm3": 18786.3
+ },
+ {
+  "name": "ebay_lower_logo",
+  "part": "fuselage_w_logo",
+  "mass_g": 14.0,
+  "x_min": 242.5,
+  "x_max": 347.5,
+  "x_com": 294.781,
+  "volume_mm3": 17545.3
+ },
+ {
+  "name": "alu_rod_lower_1",
+  "part": "alluminium_rod",
+  "mass_g": 3.67,
+  "x_min": 243.0,
+  "x_max": 343.0,
+  "x_com": 293.0,
+  "volume_mm3": 1256.6
+ },
+ {
+  "name": "alu_rod_lower_2",
+  "part": "alluminium_rod",
+  "mass_g": 3.67,
+  "x_min": 243.0,
+  "x_max": 343.0,
+  "x_com": 293.0,
+  "volume_mm3": 1256.6
+ },
+ {
+  "name": "lower_closure",
+  "part": "lower_closure_v2",
+  "mass_g": 28.0,
+  "x_min": 337.5,
+  "x_max": 377.5,
+  "x_com": 357.162,
+  "volume_mm3": 96053.4
+ },
+ {
+  "name": "parachute_seat",
+  "part": "parachute_fuselage_seat_v2",
+  "mass_g": 103.0,
+  "x_min": 352.5,
+  "x_max": 595.0,
+  "x_com": 477.901,
+  "volume_mm3": 133082.9
+ },
+ {
+  "name": "carbon_rod_1",
+  "part": "carbon_rod",
+  "mass_g": 7.0,
+  "x_min": 383.5,
+  "x_max": 833.5,
+  "x_com": 608.5,
+  "volume_mm3": 5654.9
+ },
+ {
+  "name": "carbon_rod_2",
+  "part": "carbon_rod",
+  "mass_g": 7.0,
+  "x_min": 383.5,
+  "x_max": 833.5,
+  "x_com": 608.5,
+  "volume_mm3": 5654.9
+ },
+ {
+  "name": "carbon_rod_3",
+  "part": "carbon_rod",
+  "mass_g": 7.0,
+  "x_min": 383.5,
+  "x_max": 833.5,
+  "x_com": 608.5,
+  "volume_mm3": 5654.9
+ },
+ {
+  "name": "carbon_rod_4",
+  "part": "carbon_rod",
+  "mass_g": 7.0,
+  "x_min": 383.5,
+  "x_max": 833.5,
+  "x_com": 608.5,
+  "volume_mm3": 5654.9
+ },
+ {
+  "name": "low_chute_ret",
+  "part": "low_chute_ret",
+  "mass_g": 8.0,
+  "x_min": 587.5,
+  "x_max": 607.5,
+  "x_com": 599.295,
+  "volume_mm3": 37169.8
+ },
+ {
+  "name": "mid_fuselage",
+  "part": "mid_fuselage",
+  "mass_g": 53.0,
+  "x_min": 600.0,
+  "x_max": 705.0,
+  "x_com": 653.798,
+  "volume_mm3": 67593.7
+ },
+ {
+  "name": "upper_fin_1",
+  "part": "upper_fin",
+  "mass_g": 11.75,
+  "x_min": 607.146,
+  "x_max": 702.5,
+  "x_com": 658.8,
+  "volume_mm3": 9797.7
+ },
+ {
+  "name": "upper_fin_2",
+  "part": "upper_fin",
+  "mass_g": 11.75,
+  "x_min": 607.146,
+  "x_max": 702.5,
+  "x_com": 658.8,
+  "volume_mm3": 9797.7
+ },
+ {
+  "name": "upper_fin_3",
+  "part": "upper_fin",
+  "mass_g": 11.75,
+  "x_min": 607.146,
+  "x_max": 702.5,
+  "x_com": 658.8,
+  "volume_mm3": 9797.7
+ },
+ {
+  "name": "upper_fin_4",
+  "part": "upper_fin",
+  "mass_g": 11.75,
+  "x_min": 607.146,
+  "x_max": 702.5,
+  "x_com": 658.8,
+  "volume_mm3": 9797.7
+ },
+ {
+  "name": "upper_retainer",
+  "part": "upper_retainer",
+  "mass_g": 13.0,
+  "x_min": 697.5,
+  "x_max": 717.5,
+  "x_com": 707.17,
+  "volume_mm3": 22375.6
+ },
+ {
+  "name": "lower_fuselage",
+  "part": "lower_fuselage_v1",
+  "mass_g": 53.5,
+  "x_min": 710.0,
+  "x_max": 823.0,
+  "x_com": 768.008,
+  "volume_mm3": 63875.4
+ },
+ {
+  "name": "lower_fin_1",
+  "part": "lower_fins",
+  "mass_g": 8.25,
+  "x_min": 758.0,
+  "x_max": 821.5,
+  "x_com": 788.702,
+  "volume_mm3": 6787.1
+ },
+ {
+  "name": "lower_fin_2",
+  "part": "lower_fins",
+  "mass_g": 8.25,
+  "x_min": 758.0,
+  "x_max": 821.5,
+  "x_com": 788.702,
+  "volume_mm3": 6787.1
+ },
+ {
+  "name": "lower_fin_3",
+  "part": "lower_fins",
+  "mass_g": 8.25,
+  "x_min": 758.0,
+  "x_max": 821.5,
+  "x_com": 788.702,
+  "volume_mm3": 6787.1
+ },
+ {
+  "name": "lower_fin_4",
+  "part": "lower_fins",
+  "mass_g": 8.25,
+  "x_min": 758.0,
+  "x_max": 821.5,
+  "x_com": 788.702,
+  "volume_mm3": 6787.1
+ },
+ {
+  "name": "rear_transition",
+  "part": "rear_transition",
+  "mass_g": 29.0,
+  "x_min": 803.0,
+  "x_max": 868.0,
+  "x_com": 838.057,
+  "volume_mm3": 41084.3
+ }
+]

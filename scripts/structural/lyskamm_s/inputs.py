@@ -1,0 +1,360 @@
+"""All inputs of the structural analysis, each with its source and confidence.
+
+Internal units are SI: m, kg, N, Pa, s. x = distance from the nose tip (m), positive toward the tail.
+Helpers mm(), g(), MPa() convert the values as they are usually written.
+
+Confidence levels:
+  measured   - weighed / measured by Lorenzo
+  CAD        - read from the CAD model (docs/projects/S_structural/load_path.md, lyskamm_s/data/)
+  datasheet  - manufacturer data sheet (mean value; the tolerance is kept in Value.tol)
+  literature - typical value from published tests or handbooks
+  simulation - OpenRocket run (docs/analysis/flight_loads.md)
+  assumed    - engineering assumption, stated in the report; replace by a test when it matters
+  test       - Lorenzo's physical tests (approach C)
+  derived    - computed from other inputs
+"""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+from types import SimpleNamespace
+
+DATA = Path(__file__).parent / "data"
+
+
+@dataclass(frozen=True)
+class Value:
+    v: float                 # value in SI units
+    unit: str                # SI unit of v
+    source: str
+    confidence: str
+    tol: float = 0.0         # ± tolerance in the same unit (data-sheet scatter), 0 if unknown
+    note: str = ""
+
+
+def mm(x, source, confidence="CAD", **kw):
+    return Value(x / 1000.0, "m", source, confidence, tol=kw.pop("tol", 0.0) / 1000.0, **kw)
+
+
+def mm2(x, source, confidence="CAD", **kw):
+    return Value(x * 1e-6, "m2", source, confidence, **kw)
+
+
+def g(x, source, confidence="measured", **kw):
+    return Value(x / 1000.0, "kg", source, confidence, **kw)
+
+
+def MPa(x, source, confidence="datasheet", tol=0.0, **kw):
+    return Value(x * 1e6, "Pa", source, confidence, tol=tol * 1e6, **kw)
+
+
+def N(x, source, confidence="assumed", **kw):
+    return Value(float(x), "N", source, confidence, **kw)
+
+
+def num(x, source, confidence="assumed", unit="-", **kw):
+    return Value(float(x), unit, source, confidence, **kw)
+
+
+# --------------------------------------------------------------------------------------------------
+# Geometry shared by many checks
+# --------------------------------------------------------------------------------------------------
+_P = "parameters.FCStd / docs/proposal/parameters.md"
+_LP = "docs/projects/S_structural/load_path.md (CAD survey)"
+GEOMETRY = SimpleNamespace(
+    body_od=mm(60, _P),
+    body_wall=mm(2, _P),
+    ref_area=Value(3.14159265 * 0.030 ** 2, "m2", "π·(Ø60/2)², OpenRocket reference area", "derived"),
+    length=mm(868, "assembly lyskamm_asm (CAD, nose tip to rear_transition end)"),
+    rod_r=mm(23.4279, _P),
+    rod_od=mm(5, _P), rod_id=mm(3, _P),                      # carbon tubes and aluminium bars, both 5/3
+    m2_d=mm(2.0, "ISO M2 nominal", "literature"),
+    m2_stress_area=mm2(2.07, "ISO 898-1 stress area M2", "literature"),
+    m2_clear_d=mm(2.2, _P),
+    countersink_depth=mm(1.2, _P + "; CAD: straight hole r 28.0-28.8"),
+    outer_bearing_t=mm(0.8, _LP + ": straight part of the Ø2.2 hole in the 2 mm wall"),
+    insert_od=mm(3.2, "M2 heat-set insert (hardware list, docs/inventory/masses.md)", "literature"),
+    insert_len=mm(3.0, "Lorenzo 2026-11-20 (answer E)", "measured"),
+    m3_stress_area=mm2(5.03, "ISO 898-1 stress area M3", "literature"),
+    eye_wire_d=mm(3.0, "Lorenzo 2026-11-20 (answer C)", "measured"),
+    eye_inner_d=mm(7.3, "Lorenzo 2026-11-20 (answer C)", "measured"),
+    eye_engagement_lower_closure=mm(20, "Lorenzo 2026-11-20 (answer C)", "measured"),
+    eye_engagement_low_chute_ret=mm(15, "Lorenzo 2026-11-20 (answer C)", "measured"),
+    sep_fit_length=mm(25, "Lorenzo (answer A) + CAD x352.5-377.5"),
+    bulkhead_t=mm(5, _LP + ": upper_retainer bulkhead x705-710"),
+    bulkhead_support_r=mm(25.0, _LP + ": bulkhead face r < 24.95, rim on mid_fuselage", "CAD"),
+    motor_case_od=mm(35, "Lorenzo 2026-11-20 (answer F)", "measured"),
+    motor_case_id=mm(31, "Lorenzo 2026-11-20 (answer F)", "measured"),
+)
+
+# --------------------------------------------------------------------------------------------------
+# Print settings and knock-downs
+# --------------------------------------------------------------------------------------------------
+_MASSES = "docs/inventory/masses.md (Lorenzo-confirmed print settings)"
+PRINT = {
+    "line_w": mm(0.42, "Bambu Studio default line width, 0.4 mm nozzle", "assumed"),
+    "walls_asa": num(2, _MASSES + ": 2 walls in most ASA-CF parts", "measured"),
+    "walls_fin": num(6, _MASSES + ": fins 6 walls", "measured"),
+    "infill": num(0.15, _MASSES + ": 15 % infill", "measured"),
+}
+
+KNOCKDOWN = {
+    # Data-sheet specimens are 100 % infill and annealed (80 °C 12 h ASA-CF; 65 °C 8 h PETG-CF). Lorenzo's
+    # parts are not annealed and use his own settings: strengths and moduli are multiplied by this factor.
+    "k_print": num(0.8, "assumption: no annealing, real settings vs data-sheet specimens"),
+    # Allowable = (mean - n_sigma * tol) * k_print: the data-sheet ± is treated as one standard deviation.
+    "n_sigma": num(2, "assumption: mean - 2 x data-sheet scatter"),
+    # Shear strength of printed plastic from its tensile strength (von Mises: τ = σ/√3 ≈ 0.58 σ).
+    "shear_ratio": num(0.58, "von Mises τ = σ/√3", "literature"),
+    # Bearing strength (hole loaded by a pin) relative to tensile strength, unreinforced plastics.
+    "bearing_ratio": num(1.2, "assumption (plastics: bearing ≈ compressive ≈ 1.0-1.5 × tensile)"),
+}
+
+
+def effective_thickness(t: float, n_walls: float, line_w: float, infill: float) -> float:
+    """Load-carrying thickness of a printed wall of total thickness t (m).
+
+    The perimeters (n_walls on each face) are solid; the core between them is filled at `infill`.
+    """
+    solid = min(t, 2 * n_walls * line_w)
+    return solid + (t - solid) * infill
+
+
+# --------------------------------------------------------------------------------------------------
+# Materials (data-sheet means, ± in Value.tol)
+# --------------------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Material:
+    name: str
+    E_xy: Value          # Young's modulus in the layer plane
+    E_z: Value           # Young's modulus across layers
+    sigma_t_xy: Value    # tensile strength in the layer plane
+    sigma_t_z: Value     # tensile strength across layers (layer adhesion)
+    sigma_b_xy: Value    # bending strength
+    sigma_b_z: Value
+    nu: Value            # Poisson's ratio
+    density: Value
+    G: Value | None = None   # shear modulus (fins: flutter); None = E/(2(1+ν))
+
+
+_ASA = "Bambu ASA-CF Technical Data Sheet V1.0 (ISO 527 / ISO 178, 100 % infill, annealed)"
+_PETG = "Bambu PETG-CF Technical Data Sheet V2.0 (ISO 527 / ISO 178, 100 % infill, annealed)"
+_CF = "typical pultruded carbon tube (UD, ~60 % fibre); supplier unknown"
+_AL = "assumed alloy 6063-T5 (common tube stock); EN 755-2 minimums"
+MATERIALS = {
+    "asa_cf": Material(
+        "ASA-CF (Bambu)",
+        E_xy=MPa(4200, _ASA, tol=270), E_z=MPa(2290, _ASA, tol=260),
+        sigma_t_xy=MPa(34, _ASA, tol=3), sigma_t_z=MPa(30, _ASA, tol=4),
+        sigma_b_xy=MPa(72, _ASA, tol=5), sigma_b_z=MPa(33, _ASA, tol=3),
+        nu=num(0.35, "typical for amorphous thermoplastics", "literature"),
+        density=Value(1020.0, "kg/m3", _ASA, "datasheet"),
+    ),
+    "petg_cf": Material(
+        "PETG-CF (Bambu)",
+        E_xy=MPa(2460, _PETG, tol=230), E_z=MPa(1340, _PETG, tol=150),
+        sigma_t_xy=MPa(59, _PETG, tol=4), sigma_t_z=MPa(38, _PETG, tol=3),
+        sigma_b_xy=MPa(83, _PETG, tol=4), sigma_b_z=MPa(62, _PETG, tol=3),
+        nu=num(0.38, "typical for PETG", "literature"),
+        density=Value(1250.0, "kg/m3", _PETG, "datasheet"),
+        G=MPa(2460 / (2 * 1.38), "derived E_xy/(2(1+ν)); to be replaced by test T4", "derived",
+              note="isotropic estimate; printed fins are orthotropic"),
+    ),
+    "carbon_tube": Material(
+        "Carbon tube Ø5/3 (pultruded)",
+        E_xy=MPa(115000, _CF, "literature"), E_z=MPa(115000, _CF, "literature"),
+        sigma_t_xy=MPa(1000, _CF + " (conservative vs 1500-2000 typical)", "literature"),
+        sigma_t_z=MPa(1000, _CF, "literature"),
+        sigma_b_xy=MPa(1000, _CF, "literature"), sigma_b_z=MPa(1000, _CF, "literature"),
+        nu=num(0.3, _CF, "literature"), density=Value(1500.0, "kg/m3", _CF, "literature"),
+    ),
+    "aluminium": Material(
+        "Aluminium tube Ø5/3",
+        E_xy=MPa(68900, _AL, "literature"), E_z=MPa(68900, _AL, "literature"),
+        sigma_t_xy=MPa(145, _AL + " (yield Rp0.2)", "assumed"), sigma_t_z=MPa(145, _AL, "assumed"),
+        sigma_b_xy=MPa(145, _AL, "assumed"), sigma_b_z=MPa(145, _AL, "assumed"),
+        nu=num(0.33, _AL, "literature"), density=Value(2700.0, "kg/m3", _AL, "literature"),
+    ),
+    "m2_screw": Material(
+        "M2 screw, stainless A2-70 (assumed)",
+        E_xy=MPa(193000, "AISI 304", "literature"), E_z=MPa(193000, "AISI 304", "literature"),
+        sigma_t_xy=MPa(450, "ISO 3506-1 A2-70 yield Rp0.2", "assumed"),
+        sigma_t_z=MPa(450, "ISO 3506-1 A2-70 yield Rp0.2", "assumed"),
+        sigma_b_xy=MPa(450, "ISO 3506-1", "assumed"), sigma_b_z=MPa(450, "ISO 3506-1", "assumed"),
+        nu=num(0.29, "AISI 304", "literature"), density=Value(7900.0, "kg/m3", "AISI 304", "literature"),
+    ),
+}
+
+# Pull-out (axial) strength of heat-set inserts in the printed part — no data for ASA-CF at 15 % infill.
+INSERT_PULLOUT = {
+    "m2": N(150, "assumption from published M2/M3 insert tests in PLA/PETG (several hundred N at 100 % "
+                 "walls), reduced for ASA-CF, 2 walls, 15 % infill; replace by test T2"),
+    "m3_eye_lower_closure": N(500, "assumption: M3 heat-set insert, ≈20 mm engagement (glue not counted); "
+                                   "replace by a pull test"),
+}
+
+# --------------------------------------------------------------------------------------------------
+# Joints (station table, load_path.md)
+# --------------------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Joint:
+    name: str
+    x: Value                 # joint plane (end face of the outer part)
+    upper: str               # part on the nose side
+    lower: str               # part on the tail side
+    hole: str                # "ins26" | "ins31" | "fit" (separation joint, no screws)
+    contact_area: Value      # axial bearing contact between the two parts
+    n_screws: int = 8
+    screw_x: Value | None = None
+    hole_d: Value | None = None        # insert hole Ø in the inner (coupler) part
+    insert_depth: Value | None = None  # radial length of the insert hole
+    edge_dist: Value | None = None     # screw axis to the part end
+    screw_r: Value | None = None       # radius of the screw circle (mid outer wall)
+    wall_t_outer: Value | None = None  # outer wall (Ø2.2 countersunk clearance hole)
+    wall_t_inner: Value | None = None  # coupler wall around the insert (= insert hole depth)
+    fit_length: Value | None = None    # sliding fit length (separation joint)
+    rods: str = "none"                 # "carbon" | "alu" | "none": what crosses the joint besides the shell
+    notes: str = ""
+
+
+def _joint(name, x, upper, lower, screw_x, hole, depth, contact, rods="none", notes="", n=8):
+    d = {"ins26": 2.6, "ins31": 3.1}[hole]
+    return Joint(
+        name=name, x=mm(x, _LP), upper=upper, lower=lower, hole=hole,
+        contact_area=mm2(contact, _LP + " (contact faces)"), n_screws=n,
+        screw_x=mm(screw_x, _LP), hole_d=mm(d, _LP), insert_depth=mm(depth, _LP),
+        edge_dist=mm(3.75, _LP + " (screw_axial = joint_len/2)"), screw_r=mm(29.0, _LP + " (mid outer wall)"),
+        wall_t_outer=mm(2.0, _P), wall_t_inner=mm(depth, _LP + " (wall around the insert = hole depth)"),
+        rods=rods, notes=notes,
+    )
+
+
+JOINTS = [
+    _joint("J1", 127.5, "nose_cone", "upper_closure", 123.75, "ins26", 3.85, 595 + 364,
+           notes="nose holes Ø2.1 (v1)"),
+    _joint("J2", 132.5, "upper_closure", "fuselage (upper e-bay halves)", 136.25, "ins26", 3.85, 2 * 151.5,
+           rods="alu", notes="4 screws per half-shell; bars bear 2 x 11.6 mm² at x137.5"),
+    _joint("J3", 237.5, "fuselage (upper e-bay halves)", "mid_closure", 233.75, "ins26", 4.0, 2 * 151.5,
+           rods="alu"),
+    _joint("J4", 242.5, "mid_closure", "fuselage (lower e-bay halves)", 246.25, "ins26", 4.0, 2 * 151.5,
+           rods="alu"),
+    _joint("J5", 347.5, "fuselage (lower e-bay halves)", "lower_closure_v2", 343.75, "ins26", 4.96, 2 * 151.5,
+           rods="alu", notes="bars bear 2 x 10.0 mm² at x343"),
+    Joint(name="J6", x=mm(352.5, _LP), upper="lower_closure_v2", lower="parachute_fuselage_seat_v2", hole="fit",
+          contact_area=mm2(364, _LP + " (seat end face)"), n_screws=0,
+          fit_length=mm(25, "Lorenzo (answer A) + CAD x352.5-377.5"),
+          notes="separation joint: sliding fit only, tension held by friction"),
+    _joint("J7", 595.0, "parachute_fuselage_seat_v2", "low_chute_ret", 591.25, "ins31", 6.95, 364 + 141,
+           rods="carbon"),
+    _joint("J8", 600.0, "low_chute_ret", "mid_fuselage", 603.75, "ins31", 4.95, 364 + 163, rods="carbon"),
+    _joint("J9", 705.0, "mid_fuselage", "upper_retainer", 701.25, "ins31", 2.9, 257 + 209, rods="carbon",
+           notes="upper fins bear on upper_retainer (4 x 31.8 mm² at x697.5)"),
+    _joint("J10", 710.0, "upper_retainer", "lower_fuselage_v1", 713.75, "ins31", 2.9, 364 + 102, rods="carbon",
+           notes="thrust face; in tension during the boost (parts below hang from it)"),
+    _joint("J11", 823.0, "lower_fuselage_v1", "rear_transition", 819.25, "ins26", 2.0, 340 + 208, rods="carbon",
+           notes="insert ≈3 mm long in a 2.0 mm hole (answer E): only ≈2 mm engaged; in tension during boost"),
+]
+
+# --------------------------------------------------------------------------------------------------
+# Masses
+# --------------------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class MassItem:
+    name: str
+    x_start: Value
+    length: Value
+    mass: Value
+    x_com: Value | None = None
+
+
+def _cad_mass_items():
+    rows = json.loads((DATA / "cad_links.json").read_text())
+    src = "weighed (docs/inventory/masses.md) via assembly link Mass_g; extent from CAD"
+    return [
+        MassItem(r["name"], mm(r["x_min"], src), mm(r["x_max"] - r["x_min"], src), g(r["mass_g"], src),
+                 x_com=mm(r["x_com"], "CAD centre of mass (uniform density)"))
+        for r in rows
+    ]
+
+
+_ORK = "lyskamm.ork (weighed mass component); position mapped onto the CAD stack"
+MASS_ITEMS = _cad_mass_items() + [
+    MassItem("parachute", mm(377.5, _ORK + ": below the closure shoulder", "assumed"), mm(80, _ORK), g(43, _ORK)),
+    MassItem("piston", mm(547.5, _ORK + ": bottom of the parachute bay", "assumed"), mm(40, _ORK), g(28, _ORK)),
+]
+
+
+# --------------------------------------------------------------------------------------------------
+# Flight configurations (stage 0, docs/analysis/flight_loads.md)
+# --------------------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Config:
+    name: str
+    motor: str
+    motor_mass: Value        # at lift-off
+    prop_mass: Value
+    motor_x_start: Value     # forward end of the motor case
+    motor_len: Value
+    peak_thrust: Value
+    extra: Value             # planned extra mass in the lower e-bay
+    ballast: Value           # nose ballast
+    a_max: Value             # peak axial acceleration (kinematic, OpenRocket "total acceleration")
+    v_max: Value
+    q_max: Value
+    mach_max: Value
+    alt_q_max: Value         # altitude of max q (≈ burnout)
+    drag_max: Value
+    v_rail: Value            # rail-exit speed (2 m rail)
+    stability_cal: Value
+
+
+_FL = "docs/analysis/flight_loads.md (Sim.java, 2026-11-20)"
+_EXTRA = "planned extra (electronics, deployment), lumped in the lower e-bay — Lorenzo"
+_MOTOR_X = "CAD: motor case bears on upper_retainer bulkhead at x710 (Lorenzo, answer F)"
+
+
+def _cfg(name, motor, m_mot, m_prop, length, thrust, ballast, a_g, v, q, mach, alt, drag, vr, stab, eng):
+    sim = lambda val, unit: Value(val, unit, _FL, "simulation")  # noqa: E731
+    return Config(
+        name=name, motor=motor, motor_mass=g(m_mot, eng, "datasheet"), prop_mass=g(m_prop, eng, "datasheet"),
+        motor_x_start=mm(710, _MOTOR_X), motor_len=mm(length, eng, "datasheet"),
+        peak_thrust=N(thrust, eng, "datasheet"),
+        extra=g(200, _EXTRA, "assumed"), ballast=g(ballast, _FL + ": ballast for ≥ 1 cal", "assumed"),
+        a_max=sim(a_g * 9.80665, "m/s2"), v_max=sim(v, "m/s"), q_max=sim(q, "Pa"), mach_max=sim(mach, "-"),
+        alt_q_max=sim(alt, "m"), drag_max=sim(drag, "N"), v_rail=sim(vr, "m/s"), stability_cal=sim(stab, "cal"),
+    )
+
+
+_G154 = "scripts/motor_data/EXP_G154.eng (projected; 134 g propellant = Lorenzo's upper bound)"
+_F35 = "scripts/motor_data/TSP_F35.eng"
+CONFIGS = {
+    # design case: G154 with 50 g and 100 g nose ballast (both ≥ 1 cal); the worst value per check is used
+    "g154_b50": _cfg("g154_b50", "G154", 291, 134, 155, 206.3, 50, 18.9, 132.5, 10683, 0.390, 64.2, 13.9, 22.2,
+                     1.03, _G154),
+    "g154_b100": _cfg("g154_b100", "G154", 291, 134, 155, 206.3, 100, 18.0, 126.4, 9731, 0.372, 60.9, 12.6, 22.8,
+                      1.37, _G154),
+    # reference: the first-flight motor
+    "f35": _cfg("f35", "F35", 118, 90, 95, 55.0, 0, 5.3, 56.1, 1915, 0.166, 68.3, 2.4, 13.2, 1.26, _F35),
+}
+DESIGN_CONFIGS = ("g154_b50", "g154_b100")
+SAFETY_FACTOR = num(1.5, "Lorenzo 2026-11-20: 1.5 on loads (design case G154)", "measured")
+FLUTTER_SPEED_FACTOR = num(1.5, "design.md: flutter speed ≥ 1.5 × max speed (usual criterion)", "assumed")
+
+
+def mass_items(config: str) -> list[MassItem]:
+    """Fixed items + the configuration's motor, extra mass and nose ballast."""
+    c = CONFIGS[config]
+    items = list(MASS_ITEMS)
+    items.append(MassItem("motor " + c.motor, c.motor_x_start, c.motor_len, c.motor_mass))
+    if c.extra.v > 0:
+        items.append(MassItem("extra (e-bay)", mm(270, _EXTRA + "; 50 mm block mid lower e-bay", "assumed"),
+                              mm(50, _EXTRA, "assumed"), c.extra))
+    if c.ballast.v > 0:
+        items.append(MassItem("nose ballast", mm(87.5, "Sim.java: bottom of the nose cone, 30 mm", "assumed"),
+                              mm(30, "Sim.java", "assumed"), c.ballast))
+    return items
+
+
+def total_mass(config: str) -> float:
+    return sum(m.mass.v for m in mass_items(config))

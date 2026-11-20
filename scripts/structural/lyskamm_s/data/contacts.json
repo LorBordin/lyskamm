@@ -1,0 +1,230 @@
+[
+ {
+  "a": "nose_cone",
+  "b": "upper_closure",
+  "x": 127.5,
+  "area": 364.4
+ },
+ {
+  "a": "nose_cone",
+  "b": "upper_closure",
+  "x": 120.0,
+  "area": 594.7
+ },
+ {
+  "a": "ebay_upper_a",
+  "b": "upper_closure",
+  "x": 132.5,
+  "area": 151.5
+ },
+ {
+  "a": "ebay_upper_a",
+  "b": "mid_closure",
+  "x": 237.5,
+  "area": 151.5
+ },
+ {
+  "a": "ebay_upper_b",
+  "b": "upper_closure",
+  "x": 132.5,
+  "area": 151.5
+ },
+ {
+  "a": "ebay_upper_b",
+  "b": "mid_closure",
+  "x": 237.5,
+  "area": 151.5
+ },
+ {
+  "a": "ebay_lower_a",
+  "b": "mid_closure",
+  "x": 242.5,
+  "area": 151.5
+ },
+ {
+  "a": "ebay_lower_a",
+  "b": "lower_closure",
+  "x": 347.5,
+  "area": 151.5
+ },
+ {
+  "a": "lower_closure",
+  "b": "parachute_seat",
+  "x": 352.5,
+  "area": 364.4
+ },
+ {
+  "a": "low_chute_ret",
+  "b": "parachute_seat",
+  "x": 587.5,
+  "area": 141.4
+ },
+ {
+  "a": "low_chute_ret",
+  "b": "parachute_seat",
+  "x": 595.0,
+  "area": 364.4
+ },
+ {
+  "a": "low_chute_ret",
+  "b": "mid_fuselage",
+  "x": 607.5,
+  "area": 162.6
+ },
+ {
+  "a": "low_chute_ret",
+  "b": "mid_fuselage",
+  "x": 600.0,
+  "area": 364.4
+ },
+ {
+  "a": "mid_fuselage",
+  "b": "upper_retainer",
+  "x": 705.0,
+  "area": 257.1
+ },
+ {
+  "a": "mid_fuselage",
+  "b": "upper_retainer",
+  "x": 697.5,
+  "area": 208.8
+ },
+ {
+  "a": "mid_fuselage",
+  "b": "upper_fin_1",
+  "x": 607.5,
+  "area": 5.8
+ },
+ {
+  "a": "mid_fuselage",
+  "b": "upper_fin_2",
+  "x": 607.5,
+  "area": 5.8
+ },
+ {
+  "a": "mid_fuselage",
+  "b": "upper_fin_3",
+  "x": 607.5,
+  "area": 5.8
+ },
+ {
+  "a": "mid_fuselage",
+  "b": "upper_fin_4",
+  "x": 607.5,
+  "area": 5.8
+ },
+ {
+  "a": "lower_fuselage",
+  "b": "upper_retainer",
+  "x": 710.0,
+  "area": 466.5
+ },
+ {
+  "a": "lower_fuselage",
+  "b": "rear_transition",
+  "x": 803.0,
+  "area": 207.5
+ },
+ {
+  "a": "lower_fuselage",
+  "b": "rear_transition",
+  "x": 823.0,
+  "area": 339.6
+ },
+ {
+  "a": "upper_fin_1",
+  "b": "upper_retainer",
+  "x": 697.5,
+  "area": 31.8
+ },
+ {
+  "a": "upper_fin_2",
+  "b": "upper_retainer",
+  "x": 697.5,
+  "area": 31.8
+ },
+ {
+  "a": "upper_fin_3",
+  "b": "upper_retainer",
+  "x": 697.5,
+  "area": 31.8
+ },
+ {
+  "a": "upper_fin_4",
+  "b": "upper_retainer",
+  "x": 697.5,
+  "area": 31.8
+ },
+ {
+  "a": "lower_fin_1",
+  "b": "lower_fuselage",
+  "x": 758.0,
+  "area": 4.0
+ },
+ {
+  "a": "lower_fin_2",
+  "b": "lower_fuselage",
+  "x": 758.0,
+  "area": 4.0
+ },
+ {
+  "a": "lower_fin_3",
+  "b": "lower_fuselage",
+  "x": 758.0,
+  "area": 4.0
+ },
+ {
+  "a": "lower_fin_4",
+  "b": "lower_fuselage",
+  "x": 758.0,
+  "area": 4.0
+ },
+ {
+  "a": "carbon_rod_1",
+  "b": "parachute_seat",
+  "x": 383.5,
+  "area": 12.6
+ },
+ {
+  "a": "carbon_rod_2",
+  "b": "parachute_seat",
+  "x": 383.5,
+  "area": 12.6
+ },
+ {
+  "a": "carbon_rod_3",
+  "b": "parachute_seat",
+  "x": 383.5,
+  "area": 12.6
+ },
+ {
+  "a": "carbon_rod_4",
+  "b": "parachute_seat",
+  "x": 383.5,
+  "area": 12.6
+ },
+ {
+  "a": "alu_rod_upper_1",
+  "b": "upper_closure",
+  "x": 137.5,
+  "area": 11.6
+ },
+ {
+  "a": "alu_rod_upper_2",
+  "b": "upper_closure",
+  "x": 137.5,
+  "area": 11.6
+ },
+ {
+  "a": "alu_rod_lower_1",
+  "b": "lower_closure",
+  "x": 343.0,
+  "area": 10.0
+ },
+ {
+  "a": "alu_rod_lower_2",
+  "b": "lower_closure",
+  "x": 343.0,
+  "area": 10.0
+ }
+]
