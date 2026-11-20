@@ -1,6 +1,7 @@
 import os
 import FreeCAD as App, Part, json
-S=os.environ['LYS_CAD_WORK']  # work dir: copies of components/, assemblies/, parameters.FCStd in S/cad; output in S/out; t=0.2
+S=os.environ['LYS_CAD_WORK']  # work dir: copies of components/, assemblies/, parameters.FCStd in S/cad; output in S/out
+t=0.2  # slab thickness (mm)
 info=json.load(open(S+'/out/links.json'))
 shp={}
 for i in info:
