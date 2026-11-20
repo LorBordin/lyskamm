@@ -198,4 +198,5 @@ Appendix: all inputs with source and confidence.
 - [ ] **Step 3:** Update `PLAN.md` (Status, Session log, stage-1 S status) and this plan; commit.
 
 ## Status
-- 2026-11-20: design approved, plan written. Next: Task 0, then Task 1 (survey + Lorenzo's confirmation).
+- 2026-11-20: design approved, plan written. **Task 0 done** (scaffold). **Task 1 done**: `load_path.md` (station
+  table J1–J11, hypotheses H1–H10, Lorenzo's answers A–G). Next: Task 2 (inputs).
