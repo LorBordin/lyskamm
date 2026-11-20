@@ -35,10 +35,11 @@ class Check:
     hyp: tuple[str, ...] = ()
     formula: str = ""         # LaTeX, for the report
     detail: str = ""          # numbers plugged in
+    sf: float = SF            # safety factor on the load (1.0 for assembly preloads, which are not flight loads)
 
     @property
     def ms(self) -> float:
-        return self.allowable / (SF * self.load) - 1 if self.load > 0 else float("inf")
+        return self.allowable / (self.sf * self.load) - 1 if self.load > 0 else float("inf")
 
 
 # ---------------------------------------------------------------------------------------------- allowables

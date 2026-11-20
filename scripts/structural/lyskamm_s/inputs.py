@@ -120,6 +120,18 @@ KNOCKDOWN = {
     "screw_shear": num(0.6, "τ ≈ 0.6 × yield (ductile metals)", "literature"),
 }
 
+# E-bay bar M3 screws "tightened firmly" (Lorenzo): preload unknown.
+BAR_PRELOAD = N(500, "assumption: M3 hand-tightened 'firmly' (≈0.3 N·m → F ≈ T/(0.2 d) ≈ 500 N)")
+M3_HEAD_BEARING_AREA = mm2(3.14159 / 4 * (5.5 ** 2 - 3.5 ** 2), "M3 socket head Ø5.5 on Ø3.5 clearance (no washer)",
+                           "assumed")
+# Thin walls: local buckling of a thin cylinder σ_cr = 0.6 E t / R × knock-down (imperfections, NASA SP-8007 style)
+BUCKLING_KNOCKDOWN = num(0.3, "assumption (thin printed cylinders, imperfect): 0.3 on the classical value",
+                         "literature")
+FIN_SECTION_SHELL_T = mm(1.0, "CLAUDE.md: fin sections have a 1 mm outer shell (Ø58 inner)")
+MOTOR_TUBE_T = mm(0.9, _P + ": motor tube Ø37/35.2")
+BULKHEAD_SKINS = {"top": mm(0.6, _MASSES + ": upper_retainer 3 top layers × 0.2", "measured"),
+                  "bottom": mm(0.6, _MASSES + ": 3 bottom layers × 0.2", "measured")}
+
 # Holding force of the 25 mm separation fit (friction only) — unknown.
 SEPARATION_FRICTION = N(5, "assumption; simple test: hang weights from the aft half until the fit slides")
 
