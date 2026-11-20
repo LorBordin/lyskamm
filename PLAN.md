@@ -1,7 +1,8 @@
 # Lyskamm — Roadmap (Phase 5)
 
-**Goal:** first flight on the **TSP F35**, no deadline. The airframe is **designed and checked for the EXP G115 plus
-a margin** (margin from Lorenzo in the structural session).
+**Goal:** first flight on the **TSP F35**, no deadline. The airframe is **designed and checked for the projected
+EXP G154 (154 Ns, 154 N avg) with a 1.5× safety factor on loads**; if margins are tight, Lorenzo redesigns the
+grain (less thrust/impulse) rather than the airframe.
 **Anti-goal:** no "extraordinary changes" to the airframe — structural work changes the design only when unavoidable.
 
 - **Session protocol:** read `CLAUDE.md`, then **Status** below, then the active project's docs in
@@ -18,8 +19,8 @@ a margin** (margin from Lorenzo in the structural session).
 
 | Stage | Project | Scope | Depends on | Status | Docs |
 |---|---|---|---|---|---|
-| 0 | **Loads** | `Sim.java` for F35 and G115: peak acceleration, max speed, rail-exit speed; estimate of the parachute opening shock. Input to every other project. | — | not started | — |
-| 1 | **S — Structural analysis, pass 1** (flight loads) | Joints (7.5 mm couplings, M2 ≈3.7 mm from the part end, rigid ASA-CF can crack), carbon-rod load path (bending stiffness), fin attachment + flutter (PETG-CF), motor thrust path. Design load: G115 + margin. | 0 | not started | — |
+| 0 | **Loads** | `Sim.java` for F35 and G115: peak acceleration, max speed, rail-exit speed; estimate of the parachute opening shock. Input to every other project. | — | **done** 2026-11-20 | `docs/analysis/flight_loads.md` |
+| 1 | **S — Structural analysis, pass 1** (flight loads) | Joints (7.5 mm couplings, M2 ≈3.7 mm from the part end, rigid ASA-CF can crack), carbon-rod load path (bending stiffness), fin attachment + flutter (PETG-CF), motor thrust path. Design load: **G154 × 1.5**. | 0 | **active** — design + plan approved | `docs/projects/S_structural/` |
 | 1 | **D — Deployment + e-bay** | Review of the current setup (piston, chute retainers, connector, shock cord); black-powder charge (Lorenzo's idea, to discuss); electronics choice (altimeter/pyro, battery, switch); e-bay structure; ground tests. | 0 | not started | — |
 | 1 | **L — Launch system** | Rail buttons or not; design and build of the rocket side; pad + 2 m rod/rail (absorbs the old deferred launch-pad project, `launch_pad/Unnamed.FCStd` = early concept). | 0 | not started | — |
 | 1 | **M — Motor adapter** (minor, anytime) | F35 adapter in the Ø35.2 tube; lower motor retainer (M2 + insert); motor retention. | — | not started | — |
@@ -81,15 +82,17 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 ---
 
 ## Status
-- **Current stage:** setup finished (2026-11-20). Next: **stage 0 — Loads**.
-- **Next step:** run `Sim.java` for F35 and G115 and collect peak acceleration, max speed, rail-exit speed; estimate
-  the opening shock. Then choose which stage-1 project to start (S, D, L or M).
+- **Current stage:** stage 0 done; **stage 1 — project S (structural, pass 1) active** (2026-11-20).
+- **Next step:** S Task 0 (scaffold) and Task 1 (geometry/load-path survey, confirmed with Lorenzo) —
+  `docs/projects/S_structural/plan.md`.
 - **Open questions:**
-  1. G115 design margin (Lorenzo, in the S session).
-  2. Deployment method: black-powder charge? (D session.)
+  1. ~~G115 design margin~~ → decided: G154 × 1.5 (session 10).
+  2. Deployment method: black-powder charge? (D session.) Also the late-deployment speed to design for (LC5).
   3. Electronics: altimeter/pyro, battery, switch (D session).
   4. Rail buttons or not (L session).
   5. Other known v1 issues besides the ones listed (old Q2)?
+  6. G motors need nose ballast ≈ 50–100 g on top of the planned +200 g (≥ 1 cal) — confirm in project I.
+  7. Launch-site altitude limit vs G154 apogee ≈ 600–630 m.
 
 ## Session log
 ### 2026-11-20 — Session 9 (cont.): roadmap
@@ -100,3 +103,14 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Decisions (Lorenzo):** goal = first F35 flight, no deadline; airframe designed for the G115 + margin;
   deployment likely black powder (to discuss); no extraordinary changes unless unavoidable.
 - **Left:** stage 0.
+
+### 2026-11-20 — Session 10: stage 0 (loads) + project S design
+- **Done:** `Sim.java` extended (load line: peak accel, max q, Mach, burnout, CG/CP; extra-mass list; nose
+  ballast). New projected motor `EXP_G154.eng` (G115 curve scaled to 154 Ns / 154 N avg; 134 g propellant, 291 g).
+  Ran F35, G115, G154 → `docs/analysis/flight_loads.md`. Project S design (`docs/projects/S_structural/design.md`)
+  and plan (`plan.md`) written and approved.
+- **Decisions (Lorenzo):** design case G154 (134 g propellant = upper bound) with **1.5× on loads**; if tight, change
+  the grain, not the airframe; method A (hand calcs in Python + FEM where needed) + C (physical tests, Lorenzo);
+  **PDF report** explaining every hypothesis and calculation, opening with the definition of every quantity (q first).
+- **Findings:** G154 flyable config ≈ 19 g, 133 m/s, Mach 0.39, q 10.7 kPa; G motors need ≈ 50–100 g nose ballast.
+- **Left:** S Task 0 → 12.

@@ -1,0 +1,201 @@
+# Project S pass 1 — Structural analysis (flight loads) — Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or
+> superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** a Python analysis + PDF report that gives a margin of safety for every joint/part of Lyskamm under the
+G154 ×1.5 design case, names the weakest link, and derives the strongest motor the airframe allows.
+
+**Architecture:** one readable input module (geometry, masses, materials — each value with its source) feeds small
+topic modules (aero, loads, joints, rods, fins, recovery, envelope). `report.py` runs everything and writes LaTeX
+tables + matplotlib figures into the report folder; the hand-written LaTeX text around them is compiled with
+XeLaTeX. FEM (CalculiX via FreeCAD) only on the 2–3 tightest parts, on copies.
+
+**Tech Stack:** Python 3 + `uv` (numpy, matplotlib, pytest), XeLaTeX, OpenRocket 24.12 (`Sim.java`), FreeCAD 1.1.3
+FEM (CalculiX, gmsh) headless on copies.
+
+**Spec:** `docs/projects/S_structural/design.md` (approved 2026-11-20). Loads: `docs/analysis/flight_loads.md`.
+
+## Global Constraints
+- **No `.FCStd` is modified or saved.** Geometry is read via `Document.xml`, read-only MCP calls, or copies in the
+  scratchpad. FEM objects are never saved into part files.
+- Design case: G154 (`scripts/motor_data/EXP_G154.eng`, 154 Ns, 206 N peak, 291 g), +200 g extra, nose ballast
+  50 and 100 g (both checked, worst value used); **safety factor 1.5 on loads**; flutter criterion
+  **V_flutter ≥ 1.5 × V_max**.
+- **MS = allowable / (1.5 × load) − 1**, reported for every failure mode; MS < 0 = fails, 0–0.25 = tight.
+- Internal units SI (m, kg, N, Pa, s); report shows mm, g, N, MPa. Every input carries `source=` and
+  `confidence=` ("measured" | "CAD" | "datasheet" | "literature" | "assumed" | "test").
+- Report: English; **chapter 1 defines every quantity** (symbol, unit, physical meaning), **q = ½ρv² first**; every
+  formula explained where first used; every hypothesis numbered (H1, H2 …) and referenced where it is used.
+- Lorenzo's working rule: CAD and engineering assumptions are confirmed **with** Lorenzo — Task 1 ends with his
+  answers before any load is computed on that geometry.
+- Commits: one per task, English messages, attribution trailer.
+
+## Review Focus
+1. **Unit slips (mm vs m, g vs kg, MPa vs Pa)** — a 1000× error looks plausible in a table. → Task 2: test that
+   every `inputs` length is in metres within a sane range (0.0005–1.0 m) and masses in kg (< 2 kg).
+2. **Load sign / direction at the boat-tail and the thrust ring** — boat-tail CNα is negative; thrust enters at one
+   station only. → Task 3 tests (transition CNα < 0; axial force jumps by exactly the thrust at the thrust station).
+3. **Free-body balance** — shear and moment must close to zero at both ends of the rocket for every load case,
+   else a joint load is wrong. → Task 4 tests.
+4. **The worst configuration is not the heaviest** — axial g is highest when light, bending when ballast is low;
+   the envelope must take the max per joint over configurations. → Task 4 test over both ballast cases.
+5. **Ø3.1 v1 insert holes** — the weaker joints (`low_chute_ret`, `upper_retainer`) must not inherit Ø2.6 values.
+   → Task 5 test that those joints get the Ø3.1 allowable.
+
+---
+
+### Task 0: Project scaffold
+**Files:** Create `scripts/structural/pyproject.toml`, `scripts/structural/lyskamm_s/__init__.py`,
+`scripts/structural/tests/test_smoke.py`, `scripts/structural/README.md`.
+- [ ] **Step 1:** `pyproject.toml` (name `lyskamm-structural`, python ≥ 3.11, deps numpy, matplotlib; dev pytest).
+  README: how to run (`cd scripts/structural && uv run pytest`, `uv run python -m lyskamm_s.report`).
+- [ ] **Step 2:** `test_smoke.py::test_import` imports `lyskamm_s`. Run `uv run pytest` → PASS.
+- [ ] **Step 3:** Commit `S: scaffold structural analysis package`.
+
+### Task 1: Geometry and load-path survey (with Lorenzo)
+**Files:** Create `docs/projects/S_structural/load_path.md`; scratch scripts in the scratchpad only.
+**Produces:** the table of stations used by every later task.
+- [ ] **Step 1:** From the assembly (`assemblies/lyskamm_asm.FCStd`, read-only / copy) and part `Document.xml`s,
+  list every joint from nose to tail: station x (mm from tip), the two parts, coupler type (shoulder into tube),
+  shoulder/end-face contact area, wall thickness at the screw holes on both sides, screw edge distance to the
+  part end, hole type (Ø2.2 clearance / Ø2.6 or Ø3.1 insert), insert length, whether the 4 carbon rods pass
+  through it.
+- [ ] **Step 2:** Trace the thrust path (which face the motor pushes on, which part carries it into the airframe),
+  the fin attachment (upper T-foot in `mid_fuselage` socket, lower fins), the rod ends (closed holes), the e-bay
+  (aluminium bars vs shell) and the shock-cord anchor.
+- [ ] **Step 3:** Write `load_path.md`: the station table, a sketch (ASCII) of the stack, and the **list of load-path
+  hypotheses H1…Hn** (e.g. "compression passes through shoulder contact, not screws").
+- [ ] **Step 4:** Review with Lorenzo; record his corrections. **Stop until he confirms.**
+- [ ] **Step 5:** Commit `S: load-path survey and hypotheses (confirmed by Lorenzo)`.
+
+### Task 2: Inputs module (geometry, masses, materials)
+**Files:** Create `scripts/structural/lyskamm_s/inputs.py`, `tests/test_inputs.py`.
+**Produces:** `Value(v: float, unit: str, source: str, confidence: str)`; `STATIONS: list[Joint]`;
+`Joint(name, x, parts, contact_area, wall_t_outer, wall_t_inner, edge_dist, hole: "clear22"|"ins26"|"ins31",
+n_screws=8, screw_r, rods_through: bool)`; `MASS_ITEMS: list[MassItem(name, x_start, length, mass)]`;
+`MATERIALS: dict[str, Material(E, G, sigma_t_xy, sigma_t_z, tau, bearing, density)]` for `asa_cf`, `petg_cf`,
+`carbon_tube`, `aluminium`, `m2_screw`; `CONFIGS: dict[str, Config]` (`g154_b50`, `g154_b100`, `f35`).
+- [ ] **Step 1: Failing tests** — `test_units_sane` (all lengths 0.0005–1.0 m, masses 0–2 kg);
+  `test_total_mass` (sum of `MASS_ITEMS` + motor + extra + ballast for `g154_b50` = 1.117 kg ± 0.01 — the
+  stage-0 lift-off mass); `test_every_value_has_source`; `test_v1_holes` (joints at `low_chute_ret` and
+  `upper_retainer` have `hole == "ins31"`).
+- [ ] **Step 2:** Run → FAIL. **Step 3:** Implement from Task 1 + `masses.md` + `.ork` (positions/lengths) + Bambu
+  datasheets (ASA-CF, PETG-CF; Z strength knock-down stated as an assumption). **Step 4:** Run → PASS.
+- [ ] **Step 5:** Commit `S: inputs (geometry, masses, materials with sources)`.
+
+### Task 3: Aerodynamics (Barrowman normal force)
+**Files:** Create `lyskamm_s/aero.py`, `tests/test_aero.py`.
+**Produces:** `components_cna() -> list[(name, x_cp_m, cna)]`; `cp_location() -> float`;
+`normal_forces(q: float, alpha_rad: float) -> list[(x_m, N)]`; `dynamic_pressure(rho, v) -> float`.
+Barrowman per component: nose CNα = 2; transition CNα = 2[(d₂/d_ref)² − (d₁/d_ref)²]; fin set (4 fins)
+CNα = [1 + R/(s+R)] · 4(s/d)² / (1 + √(1 + (2l/(c_r+c_t))²)), l = mid-chord line length; fins from `lyskamm.ork`
+(design values, not the enlarged CAD).
+- [ ] **Step 1: Failing tests** — `test_q` (`dynamic_pressure(1.2, 133) == 10613.4 ± 1`); `test_boattail_negative`;
+  `test_cp_matches_openrocket` (CP within ±15 mm of 579 mm from tip — OpenRocket stage-0 value at low Mach).
+- [ ] **Steps 2–4:** run FAIL → implement → PASS. **Step 5:** Commit `S: Barrowman aerodynamics`.
+
+### Task 4: Load cases LC1–LC3 — axial force, shear, bending along the rocket
+**Files:** Create `lyskamm_s/loads.py`, `tests/test_loads.py`.
+**Consumes:** `inputs`, `aero`. **Produces:** `LoadCase(name, config, a_axial, q, alpha, thrust, drag)`;
+`DESIGN_CASES: list[LoadCase]` (LC1 boost: a from each config's stage-0 run — `g154_b50` 18.9 g, `g154_b100` 18.0 g — thrust 206 N;
+LC2 max q 10.7 kPa, v 133 m/s, gust 9 m/s → α = atan(9/133); LC3 rail exit v 22 m/s, α = atan(9/22));
+`distribution(lc) -> dict[str, np.ndarray]` with keys `x, P, V, M` (axial compression, shear, bending) on a 1 mm grid;
+`joint_loads(lc) -> dict[joint_name, (P, V, M)]`.
+Method: rigid-body balance. Axial: P(x) = m_above(x)·(a + g) + drag_above(x) (inertia uses a + g, H stated); the
+thrust enters at the thrust station. Lateral: total normal force N = Σ Nᵢ; lateral acceleration a_y = N/m;
+angular acceleration θ̈ = N(x_cp − x_cg)/I; V(x) = Σ_{xᵢ<x} Nᵢ − ∫₀ˣ μ(ξ)[a_y + θ̈(ξ − x_cg)]dξ; M(x) = ∫₀ˣ V dξ.
+- [ ] **Step 1: Failing tests** — `test_shear_moment_close` (|V(L)| < 1e-3·N, |M(L)| < 1e-3·N·L for LC2, LC3);
+  `test_axial_thrust_jump` (P jumps by thrust at the thrust station, LC1); `test_axial_zero_at_nose`;
+  `test_worst_over_configs` (`design_joint_loads()` returns per joint the max over `g154_b50` and `g154_b100`).
+- [ ] **Steps 2–4:** FAIL → implement → PASS. **Step 5:** Commit `S: load distributions LC1-LC3`.
+
+### Task 5: Joints — failure modes and margins
+**Files:** Create `lyskamm_s/joints.py`, `tests/test_joints.py`.
+**Consumes:** `joint_loads`, `inputs`. **Produces:** `joint_checks(joint, P, V, M, tension) -> list[Check]`;
+`Check(item, mode, load_N, allowable_N, ms, hypothesis_ids, formula_tex)`.
+Modes (formulas go into `formula_tex` for the report):
+- shoulder bearing: σ = P/A_contact;
+- screw force from bending (bolt circle): F_max = 2M/(n·r) + T/n, T = joint tension (LC5 or net tension);
+- screw shear: τ = F/(π d²/4) vs M2 class allowable;
+- wall bearing: σ = F/(d·t) (each side);
+- tear-out to the part end: F_to = 2·(e − d/2)·t·τ_allow;
+- insert pull-out/push-through: literature value per insert, Ø2.6 vs Ø3.1 (assumed reduction, flagged for test T2);
+- transverse shear V: carried by the sliding-fit contact (hypothesis), checked as bearing on the coupler.
+- [ ] **Step 1: Failing tests** — `test_ms_definition` (allowable 300, load 100 → ms = 1.0);
+  `test_bolt_circle` (M = 1 N·m, n = 8, r = 0.026 m → F_max = 9.615 N ± 0.01); `test_tearout` (e = 3.75 mm,
+  d = 2.2 mm, t = 2 mm, τ = 20 MPa → 212 N ± 0.5); `test_v1_hole_weaker` (ins31 allowable < ins26).
+- [ ] **Steps 2–4:** FAIL → implement → PASS. **Step 5:** Commit `S: joint failure modes`.
+
+### Task 6: Carbon rods and thin walls
+**Files:** Create `lyskamm_s/rods.py`, `tests/test_rods.py`.
+**Produces:** `bending_share(x) -> (frac_shell, frac_rods)` by EI of the printed shell section (walls only, H) vs
+4 rods at r = 23.4279 mm (parallel-axis); `rod_checks(lc) -> list[Check]` (rod stress, closed-end hole bearing);
+`wall_checks(lc) -> list[Check]` (1 mm fin-section shell and 0.9 mm motor tube: compression + local buckling,
+σ_cr = 0.6·E·t/R·knock-down 0.3 stated).
+- [ ] **Step 1: Failing tests** — `test_rod_I` (single Ø5/3 tube I = π(5⁴−3⁴)/64 mm⁴ = 26.70 mm⁴);
+  `test_shares_sum_to_one`. **Steps 2–4:** FAIL → implement → PASS. **Step 5:** Commit `S: rods and walls`.
+
+### Task 7: Fins — flutter and root bending
+**Files:** Create `lyskamm_s/fins.py`, `tests/test_fins.py`.
+**Produces:** `flutter_speed(G_pa, t, cr, ct, span, alt_m) -> float` (NACA TN 4197 / Martin, form
+V_f = a·√(G / [1.337·AR³·P·(λ+1) / (2(AR+2)(t/c)³)]) with G and P in psi, a from ISA at alt);
+`fin_checks(lc) -> list[Check]` (flutter: allowable = V_f, load = V_max, MS = V_f/(1.5·V_max) − 1; root bending
+of each fin set from its Barrowman normal force at α of LC2/LC3, at the T-foot / socket section).
+- [ ] **Step 1: Failing tests** — `test_flutter_scales_with_sqrt_G` (G×4 → V_f×2); `test_flutter_thicker_faster`;
+  `test_isa_speed_of_sound` (alt 0 → 340.3 m/s ± 0.5). **Steps 2–4:** FAIL → implement → PASS.
+- [ ] **Step 5:** Commit `S: fin flutter and root bending`.
+
+### Task 8: Recovery (LC5) and landing note (LC6)
+**Files:** Create `lyskamm_s/recovery.py`, `tests/test_recovery.py`.
+**Produces:** `opening_force(v, ck=1.8, cd=0.8, d=1.0, d_spill=0.065, rho=1.225) -> float`;
+`recovery_checks(v=30.0) -> list[Check]` (shock-cord anchor path: screw eye, retainer, joint tension through
+screws). LC6 = text only in the report.
+- [ ] **Step 1: Failing test** — `test_opening_30ms` (≈ 610 N ± 15). **Steps 2–4.** **Step 5:** Commit.
+
+### Task 9: Margin table and motor envelope
+**Files:** Create `lyskamm_s/envelope.py`, `tests/test_envelope.py`; Create
+`scripts/motor_data/scale_curve.py` (writes a thrust curve scaled in thrust and time to a given impulse/average).
+**Produces:** `all_checks() -> list[Check]` sorted by MS; `max_load_factor() -> float` k such that min MS = 0 when
+all motor-driven loads (thrust, a, q) scale by k; `envelope()` → max peak thrust, max a, max q, then the largest
+total impulse/average thrust whose `Sim.java` run (curve from `scale_curve.py`, +200 g, ballast 50 g) stays within
+them.
+- [ ] **Step 1: Failing tests** — `test_sorted_by_ms`; `test_load_factor_zero_ms` (re-evaluating with factor k gives
+  min MS within ±0.01 of 0). **Steps 2–4.** **Step 5:** run `Sim.java` with the envelope curve; record results.
+- [ ] **Step 6:** Commit `S: margin table and motor envelope`.
+
+### Task 10: FEM on the tightest parts
+**Files:** Create `scripts/structural/fem/run_fem.py` (freecadcmd, on copies), results summary in
+`docs/projects/S_structural/fem/`.
+- [ ] **Step 1:** Pick the 2–3 parts with the smallest MS from Task 9; show Lorenzo the choice.
+- [ ] **Step 2:** For each: copy the part to the scratchpad, mesh (gmsh, 2nd order tets), isotropic linear-elastic
+  with the **Z (weakest) properties**, loads/constraints from Task 4–5 at the screw holes; solve with CalculiX.
+- [ ] **Step 3:** Compare peak stress to the hand calculation; mesh-refinement check (peak changes < 10 % on one
+  refinement). Write figures + a short summary; adjust the Check's allowable only if FEM shows a concentration
+  the formula missed (stated in the report).
+- [ ] **Step 4:** Commit `S: FEM check of <parts>`.
+
+### Task 11: Report (PDF)
+**Files:** Create `lyskamm_s/report.py` (writes `docs/projects/S_structural/report/generated/*.tex` and
+`figures/*.pdf`), `docs/projects/S_structural/report/structural_pass1.tex` (hand-written text),
+output `docs/projects/S_structural/report/structural_pass1.pdf`.
+Chapters: 1 Quantities and symbols (q first; a in g; α; CNα; CP/CG, caliber; P, V, M; σ, τ; safety factor vs MS;
+flutter speed; E, G; Isp/impulse/average thrust) · 2 The rocket and its load path (Task 1, hypotheses H1…) ·
+3 Design case and load cases (from `flight_loads.md`) · 4 Aerodynamic and inertial loads (figures P/V/M vs x) ·
+5 Joints · 6 Rods and walls · 7 Fins · 8 Recovery and landing · 9 FEM · 10 Margin table and motor envelope ·
+11 Tests proposed (T1–T4: procedure, what it changes) · 12 Open points (motor-tube heat, LC5 from D, etc.) ·
+Appendix: all inputs with source and confidence.
+- [ ] **Step 1: Failing test** `tests/test_report.py::test_generated_tables_exist` (after `report.main()`,
+  `generated/margins.tex` and `figures/loads_LC2.pdf` exist). **Steps 2–4.**
+- [ ] **Step 5:** `cd docs/projects/S_structural/report && xelatex structural_pass1.tex && xelatex structural_pass1.tex`
+  → PDF with no undefined references (`grep -c "undefined" structural_pass1.log` = 0).
+- [ ] **Step 6:** Commit `S: pass-1 report (PDF)`.
+
+### Task 12: Review with Lorenzo, tests, close
+- [ ] **Step 1:** Walk Lorenzo through the PDF; collect corrections; re-run and re-compile.
+- [ ] **Step 2:** Agree which tests (T1–T4) he runs; when results arrive, set `confidence="test"` values in
+  `inputs.py`, re-run, regenerate the PDF.
+- [ ] **Step 3:** Update `PLAN.md` (Status, Session log, stage-1 S status) and this plan; commit.
+
+## Status
+- 2026-11-20: design approved, plan written. Next: Task 0, then Task 1 (survey + Lorenzo's confirmation).
