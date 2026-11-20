@@ -205,4 +205,5 @@ Appendix: all inputs with source and confidence.
   1116.5 g G154+b50 = stage-0 lift-off). **Task 3 done** (aero: Barrowman + body lift; matches OpenRocket). **Task 4 done** (P/V/M along the rocket, LC1-LC3; joint loads read at the screw row; OpenRocket drag
   breakdown; LC2 gust α × 2 overshoot). **Task 5 done** (joint failure modes; weakest: outer-wall bearing at the e-bay joints, MS 0.85,
   conservative). **Task 6 done** (rods, shells, e-bay, bulkhead, motor tube; finding: M3 bar-screw head bearing
-  limits the preload to ≈300 N without a washer). Next: Task 7 (fins + flutter).
+  limits the preload to ≈300 N without a washer). **Task 7 done** (flutter: upper fins V_f 323 m/s, MS 0.62 → needs G ≥ ≈150 MPa; root bending MS ≥ 3).
+  Next: Task 8 (recovery LC5).

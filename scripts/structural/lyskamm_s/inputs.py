@@ -182,8 +182,9 @@ MATERIALS = {
         sigma_b_xy=MPa(83, _PETG, tol=4), sigma_b_z=MPa(62, _PETG, tol=3),
         nu=num(0.38, "typical for PETG", "literature"),
         density=Value(1250.0, "kg/m3", _PETG, "datasheet"),
-        G=MPa(2460 / (2 * 1.38), "derived E_xy/(2(1+ν)); to be replaced by test T4", "derived",
-              note="isotropic estimate; printed fins are orthotropic"),
+        G=MPa(1340 * 0.8 / (2 * 1.38), "derived E_z × k_print / (2(1+ν)): fins printed standing, so torsion shears "
+              "across the layers; to be replaced by test T4", "derived",
+              note="E_xy-based value would be 2460/(2·1.38) = 891 MPa (shown as sensitivity)"),
     ),
     "carbon_tube": Material(
         "Carbon tube Ø5/3 (pultruded)",
@@ -209,6 +210,15 @@ MATERIALS = {
         nu=num(0.29, "AISI 304", "literature"), density=Value(7900.0, "kg/m3", "AISI 304", "literature"),
     ),
 }
+
+# Fin root section (CAD survey: tab r 18/19 → 30 mm, root airfoil at the body surface r = 30 mm)
+FIN_ROOT = {
+    "upper_fins": dict(tab_depth=mm(12.0, _LP + " (fin tab r 18 → 30 mm)"), tab_chord=mm(80.0, _LP + " (at r 18.3)")),
+    "lower_fins": dict(tab_depth=mm(11.0, _LP + " (fin tab r 19 → 30 mm)"), tab_chord=mm(60.0, _LP + " (at r 19.3)")),
+}
+FIN_T = mm(3.0, "lyskamm.ork fin thickness = CAD max thickness")
+AIRFOIL_I_COEF = num(0.036, "I ≈ 0.036 c t³ for a thin symmetric airfoil (NACA 00xx); rectangle would be 0.083",
+                     "literature")
 
 # Pull-out (axial) strength of heat-set inserts in the printed part — no data for ASA-CF at 15 % infill.
 INSERT_PULLOUT = {
