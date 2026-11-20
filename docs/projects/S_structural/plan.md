@@ -199,4 +199,5 @@ Appendix: all inputs with source and confidence.
 
 ## Status
 - 2026-11-20: design approved, plan written. **Task 0 done** (scaffold). **Task 1 done**: `load_path.md` (station
-  table J1–J11, hypotheses H1–H10, Lorenzo's answers A–G). Next: Task 2 (inputs).
+  table J1–J11, hypotheses H1–H10, Lorenzo's answers A–G). **Task 2 done**: `lyskamm_s/inputs.py` + `data/` (masses check: 575.5 g fixed,
+  1116.5 g G154+b50 = stage-0 lift-off). Next: Task 3 (aero).
