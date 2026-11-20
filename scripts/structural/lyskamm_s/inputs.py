@@ -343,6 +343,10 @@ CONFIGS = {
     "f35": _cfg("f35", "F35", 118, 90, 95, 55.0, 0, 5.3, 56.1, 1915, 0.166, 68.3, 2.4, 13.2, 1.26, _F35),
 }
 DESIGN_CONFIGS = ("g154_b50", "g154_b100")
+GUST = Value(9.0, "m/s", "design.md: horizontal gust / crosswind for LC2 and LC3 (Claude's call, Lorenzo can change)",
+              "assumed")
+GUST_OVERSHOOT = num(2.0, "assumption: a sharp-edged gust makes α overshoot while the rocket weathercocks "
+                           "(≈ 2 × the static gust angle, upper bound); applied to LC2 only")
 SAFETY_FACTOR = num(1.5, "Lorenzo 2026-11-20: 1.5 on loads (design case G154)", "measured")
 FLUTTER_SPEED_FACTOR = num(1.5, "design.md: flutter speed ≥ 1.5 × max speed (usual criterion)", "assumed")
 

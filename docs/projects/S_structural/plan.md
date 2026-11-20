@@ -202,4 +202,5 @@ Appendix: all inputs with source and confidence.
 ## Status
 - 2026-11-20: design approved, plan written. **Task 0 done** (scaffold). **Task 1 done**: `load_path.md` (station
   table J1–J11, hypotheses H1–H10, Lorenzo's answers A–G). **Task 2 done**: `lyskamm_s/inputs.py` + `data/` (masses check: 575.5 g fixed,
-  1116.5 g G154+b50 = stage-0 lift-off). **Task 3 done** (aero: Barrowman + body lift; matches OpenRocket). Next: Task 4 (loads).
+  1116.5 g G154+b50 = stage-0 lift-off). **Task 3 done** (aero: Barrowman + body lift; matches OpenRocket). **Task 4 done** (P/V/M along the rocket, LC1-LC3; joint loads read at the screw row; OpenRocket drag
+  breakdown; LC2 gust α × 2 overshoot). Next: Task 5 (joints).

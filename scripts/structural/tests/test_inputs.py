@@ -13,7 +13,7 @@ def _all_values():
     for j in I.JOINTS:
         vals += [getattr(j, f.name) for f in dataclasses.fields(j) if isinstance(getattr(j, f.name), I.Value)]
     vals += list(I.PRINT.values()) + list(I.KNOCKDOWN.values()) + list(I.INSERT_PULLOUT.values())
-    vals += [I.SAFETY_FACTOR, I.FLUTTER_SPEED_FACTOR]
+    vals += [I.SAFETY_FACTOR, I.FLUTTER_SPEED_FACTOR, I.GUST, I.GUST_OVERSHOOT]
     for m in I.MASS_ITEMS:
         vals += [m.x_start, m.length, m.mass]
     for mat in I.MATERIALS.values():

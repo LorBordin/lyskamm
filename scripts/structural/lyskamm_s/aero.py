@@ -96,3 +96,23 @@ def normal_forces(q: float, alpha: float) -> list[tuple[float, float]]:
     f = [(x, q * REF_AREA * cna * alpha) for _, x, cna in components_cna()]
     f += [(x, q * REF_AREA * cn) for x, cn in body_lift_cn(alpha)]
     return f
+
+
+# Drag breakdown from OpenRocket (scripts/openrocket/Aero.java, Mach 0.39, α = 0): component CD and the CAD x where
+# that drag is applied (centre of the component; base drag of the boat-tail at its aft end). The rocket-level
+# remainder (CD_TOTAL − Σ components: thickness/interference corrections) is spread in proportion to the components.
+CD_TOTAL = 0.4612
+DRAG_CD = [  # (component, x CAD (m), CD)
+    ("nose cone", 0.070, 0.0371), ("nose base ring", 0.125, 0.0016), ("upper closure ring", 0.130, 0.0016),
+    ("e-bay upper", 0.185, 0.0328), ("mid closure ring", 0.240, 0.0016), ("e-bay lower", 0.295, 0.0328),
+    ("lower closure ring", 0.350, 0.0016), ("parachute bay", 0.474, 0.0760), ("lower chute ret ring", 0.5975, 0.0016),
+    ("mid fuselage", 0.6525, 0.0329), ("upper fins", 0.6486, 0.0135), ("upper motor ret ring", 0.7075, 0.0016),
+    ("lower fuselage", 0.7665, 0.0353), ("lower fins", 0.7803, 0.0116),
+    ("rear transition (press+fric)", 0.845, 0.1043 - 0.0621), ("rear transition (base)", 0.868, 0.0621),
+]
+
+
+def drag_forces(q: float) -> list[tuple[float, float]]:
+    """Axial drag forces (x, D) in N, pointing aft, total = q·A_ref·CD_TOTAL."""
+    s = sum(cd for _, _, cd in DRAG_CD)
+    return [(x, q * REF_AREA * cd * CD_TOTAL / s) for _, x, cd in DRAG_CD]
