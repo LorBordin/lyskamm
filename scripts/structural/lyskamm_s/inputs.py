@@ -114,7 +114,14 @@ KNOCKDOWN = {
     "shear_ratio": num(0.58, "von Mises τ = σ/√3", "literature"),
     # Bearing strength (hole loaded by a pin) relative to tensile strength, unreinforced plastics.
     "bearing_ratio": num(1.2, "assumption (plastics: bearing ≈ compressive ≈ 1.0-1.5 × tensile)"),
+    # v1 Ø3.1 insert holes (should be Ø2.6): the knurls of a Ø3.2 insert barely bite -> reduced insert allowables.
+    "ins31": num(0.6, "assumption: oversized Ø3.1 insert hole (v1 mistake); replace by test T2"),
+    # screw shear strength relative to yield
+    "screw_shear": num(0.6, "τ ≈ 0.6 × yield (ductile metals)", "literature"),
 }
+
+# Holding force of the 25 mm separation fit (friction only) — unknown.
+SEPARATION_FRICTION = N(5, "assumption; simple test: hang weights from the aft half until the fit slides")
 
 
 def effective_thickness(t: float, n_walls: float, line_w: float, infill: float) -> float:
