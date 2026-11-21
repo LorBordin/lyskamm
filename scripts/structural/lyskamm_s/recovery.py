@@ -16,6 +16,7 @@ Load path (H7): the rocket opens in two at J6; the cord ties both halves to the 
   unload), so the bar path is checked too — per bar T/2 on the M3 head bearing on the printed closure.
   Rods carry no tension: they are captured between closed end holes, compression only → the M2 screws take it all.
   Motor (burnt case) lags inside the lower half: m_motor · a pushes it aft onto the G10 aft retainer (2 × M2).
+Washers (Lorenzo 2026-11-21): Ø9 under the eye nut, Ø7 under the bar-screw heads.
 Masses: propellant burnt; parachute and piston leave with the canopy (not part of either half).
 Speed limit of a check: F ∝ v² → v_lim = v · sqrt(allowable / (SF · load)) (where MS = 0).
 """
@@ -91,11 +92,12 @@ def _anchor_checks(F: float, v: float) -> list[Check]:
     g = I.GEOMETRY
     det = f"F = {F:.0f} N (v = {v:.0f} m/s, Cd {R['cd']}, Ck {R['ck']}, S = π/4(1² − 0.065²) m²)"
     m3 = I.MATERIALS["m2_screw"]                   # same A2-70 assumption for the M3 eye screws
-    nut_area = math.sqrt(3) / 2 * I.M3_NUT_AF.v ** 2 - math.pi / 4 * I.M3_CLEAR_D.v ** 2
+    dw = I.WASHERS["eye_nut"].v
+    nut_area = math.pi / 4 * (dw ** 2 - I.M3_CLEAR_D.v ** 2)                # Ø9 washer under the nut
     t = I.LOW_CHUTE_RET_PLATE_T.v
     sk = I.PLATE_SKINS.v
     t_eff = 2 * sk + (t - 2 * sk) * I.PRINT["infill"].v
-    punch_perim = math.pi * I.M3_NUT_AF.v
+    punch_perim = math.pi * dw
     hyp = ("H7",)
     return [
         Check("upper eye screw (lower_closure_v2)", "M3 insert pull-out (glue not counted)", "LC5", F,
@@ -103,11 +105,11 @@ def _anchor_checks(F: float, v: float) -> list[Check]:
               detail=det + "; pull-out 500 N assumed → test"),
         Check("eye screws (M3)", "thread tension", "LC5", F / g.m3_stress_area.v, m3.sigma_t_xy.v, unit="Pa",
               hyp=hyp, formula=r"\sigma = F / A_s", detail=det + "; A_s = 5.03 mm², A2-70 yield 450 MPa assumed"),
-        Check("lower eye screw (low_chute_ret)", "nut bearing on the printed plate (no washer)", "LC5",
-              F / nut_area, Jt.bear_z(), unit="Pa", hyp=hyp, formula=r"p = F / (\tfrac{\sqrt3}{2} s^2 - \tfrac{\pi}{4} d_h^2)",
-              detail=det + f"; nut s = 5.5 mm on Ø3.5 hole → {nut_area * 1e6:.1f} mm²"),
+        Check("lower eye screw (low_chute_ret)", "nut washer bearing on the printed plate", "LC5",
+              F / nut_area, Jt.bear_z(), unit="Pa", hyp=hyp, formula=r"p = F / (\tfrac{\pi}{4}(d_w^2 - d_h^2))",
+              detail=det + f"; Ø9 washer on Ø3.5 hole → {nut_area * 1e6:.1f} mm²"),
         Check("lower eye screw (low_chute_ret)", "nut punching through the plate", "LC5", F,
-              Jt.tau_z() * punch_perim * t_eff, hyp=hyp, formula=r"F \le \tau\, \pi s\, t_{eff}",
+              Jt.tau_z() * punch_perim * t_eff, hyp=hyp, formula=r"F \le \tau\, \pi d_w\, t_{eff}",
               detail=det + f"; plate {t * 1e3:.1f} mm, skins 2 × {sk * 1e3:.1f} + 15 % core → t_eff = "
                            f"{t_eff * 1e3:.2f} mm"),
     ]
@@ -131,7 +133,7 @@ def recovery_checks(v: float = R["v_open"]) -> list[Check]:
     # e-bay bar path: J5 tension (largest in the upper half) shared by the 2 bars of the lower bay
     from .rods import head_limited_preload
     T5 = worst["J5"][1]
-    out.append(Check("e-bay bars as tension path (lower bay)", "M3 head pulling through the closure (no washer)",
+    out.append(Check("e-bay bars as tension path (lower bay)", "M3 head + Ø7 washer pulling through the closure",
                      "LC5", T5 / 2, head_limited_preload(), hyp=("H7", "H8"), formula=r"T/2 \le A_{head} \sigma_{bear}",
                      detail=f"T(J5) = {T5:.0f} N on 2 bars; A_head = {I.M3_HEAD_BEARING_AREA.v * 1e6:.1f} mm²"))
     # motor on the aft retainer

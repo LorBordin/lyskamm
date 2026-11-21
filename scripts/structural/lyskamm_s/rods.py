@@ -159,7 +159,7 @@ def ebay_checks(lc_name: str) -> list[Check]:
 
 
 def head_limited_preload() -> float:
-    """Preload the M3 head can hold on the printed closure without crushing it (no washer)."""
+    """Preload the M3 head (on its Ø7 washer) can hold on the printed closure without crushing it."""
     return I.M3_HEAD_BEARING_AREA.v * Jt.bear_z()
 
 
@@ -171,9 +171,9 @@ def preload_checks() -> list[Check]:
               min(_sigma_cr(I.GEOMETRY.body_wall.v), Jt.bear_z()), unit="Pa", hyp=("H8",),
               formula=r"\sigma = 2 F_0 / A_{contact}", detail=f"F0 = {pre:.0f} N per bar (assumed); SF 1 (assembly)",
               sf=1.0),
-        Check("e-bay M3 screw heads", "head bearing on the printed closure (limits the preload)", "assembly", pre,
+        Check("e-bay M3 screw heads", "head + washer bearing on the printed closure (limits the preload)", "assembly", pre,
               head_limited_preload(), hyp=("H8",), formula=r"F_0 \le A_{head} \sigma_{bear}",
-              detail=f"A_head = {I.M3_HEAD_BEARING_AREA.v * 1e6:.1f} mm² (no washer); SF 1 (assembly)", sf=1.0),
+              detail=f"A_head = {I.M3_HEAD_BEARING_AREA.v * 1e6:.1f} mm² (Ø7 washer; without: {I.M3_HEAD_BEARING_AREA_NO_WASHER.v * Jt.bear_z():.0f} N); SF 1 (assembly)", sf=1.0),
     ]
 
 

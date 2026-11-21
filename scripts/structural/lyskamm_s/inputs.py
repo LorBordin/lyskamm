@@ -122,8 +122,18 @@ KNOCKDOWN = {
 
 # E-bay bar M3 screws "tightened firmly" (Lorenzo): preload unknown.
 BAR_PRELOAD = N(500, "assumption: M3 hand-tightened 'firmly' (≈0.3 N·m → F ≈ T/(0.2 d) ≈ 500 N)")
-M3_HEAD_BEARING_AREA = mm2(3.14159 / 4 * (5.5 ** 2 - 3.5 ** 2), "M3 socket head Ø5.5 on Ø3.5 clearance (no washer)",
-                           "assumed")
+# Washers (Lorenzo 2026-11-21: "I can insert washers under every piece", some parts redesigned) → design baseline.
+WASHERS = {
+    "bar_screw": mm(7.0, "Lorenzo 2026-11-21: washers everywhere; DIN 125 M3 (Ø7 × 0.5) under the bar-screw heads",
+                    "assumed"),
+    "eye_nut": mm(9.0, "Lorenzo 2026-11-21: washers everywhere; DIN 9021 M3 (Ø9 × 0.8) under the eye-screw nut",
+                  "assumed"),
+}
+M3_HEAD_BEARING_AREA_NO_WASHER = mm2(3.14159 / 4 * (5.5 ** 2 - 3.5 ** 2),
+                                     "M3 socket head Ø5.5 on Ø3.5 clearance (as built, no washer)", "derived")
+M3_HEAD_BEARING_AREA = mm2(3.14159 / 4 * (7.0 ** 2 - 3.5 ** 2),
+                           "Ø7 washer on Ø3.5 clearance (washer assumed stiff enough to bear over its whole face)",
+                           "derived")
 # Thin walls: local buckling of a thin cylinder σ_cr = 0.6 E t / R × knock-down (imperfections, NASA SP-8007 style)
 BUCKLING_KNOCKDOWN = num(0.3, "assumption (thin printed cylinders, imperfect): 0.3 on the classical value",
                          "literature")
