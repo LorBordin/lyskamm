@@ -154,7 +154,7 @@ def ebay_checks(lc_name: str) -> list[Check]:
     out.append(Check("e-bay aluminium bars", "tension: preload + bending (bars carry all bending in their plane)",
                      lc_name, (pre + F_bar) / A_bar, AL.sigma_t_xy.v, unit="Pa", hyp=("H4", "H8"),
                      formula=r"\sigma = (F_0 + M/(2 r)) / A_{bar}",
-                     detail=f"F0 = {pre:.0f} N (assumed), M/(2r) = {F_bar:.1f} N"))
+                     detail=f"F0 = {pre:.0f} N (assumed), M/(2r) = {F_bar:.1f} N", fixed=pre / A_bar))
     return out
 
 

@@ -36,6 +36,7 @@ class Check:
     formula: str = ""         # LaTeX, for the report
     detail: str = ""          # numbers plugged in
     sf: float = SF            # safety factor on the load (1.0 for assembly preloads, which are not flight loads)
+    fixed: float = 0.0        # part of `load` that does not scale with the motor (e.g. a preload), envelope only
 
     @property
     def ms(self) -> float:

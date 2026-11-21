@@ -209,4 +209,9 @@ Appendix: all inputs with source and confidence.
   **Task 8 done** (recovery LC5 at 30 m/s → 621 N on each anchor: negative margins on the e-bay/J8 joint screws
   (outer-wall bearing), the lower eye nut (no washer) and the upper eye insert; the structure holds opening speeds up
   to ≈ 17–22 m/s, i.e. deployment within ≈ 2 s of apogee. Sim.java got a chute-delay sweep.)
-  Next: Task 9 (margin table and motor envelope).
+- 2026-11-21: Lorenzo: keep 30 m/s for LC5 and report the max opening speed per joint; **washers under every
+  piece** (baseline now: Ø9 under the eye nut, Ø7 under the bar-screw heads; some parts will need a redesign).
+  **Task 9 done** (`envelope.md`): flight loads — lowest MS 0.62 (flutter), 0.85 (J5 bearing, LC2); motor
+  envelope k_a 5.9, k_q 1.85, k_v 2.6 → q ≤ 19.7 kPa binds: **≈ 205–220 Ns** at 100–300 N average still pass;
+  stability (< 1 cal above ≈ 175 Ns with 50 g ballast) limits before the structure. Recovery: items below 30 m/s
+  listed with their v_lim (lowest 16.6 m/s, J5). Next: Task 10 (FEM on the tightest parts).

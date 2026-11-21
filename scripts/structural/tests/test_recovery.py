@@ -46,3 +46,12 @@ def test_recovery_checks():
     assert any("pull-out" in m for m in modes) and any("nut" in m for m in modes)
     assert any(c.item.startswith("J9") for c in cs) and not any(c.item.startswith("J6") for c in cs)
     assert all(c.load > 0 and c.allowable > 0 for c in cs)
+
+
+def test_speed_limits_per_item():
+    rows = Rc.speed_limits()
+    items = [r[0] for r in rows]
+    assert len(items) == len(set(items)) and any(i.startswith("J8") for i in items)
+    assert [r[1] for r in rows] == sorted(r[1] for r in rows) and all(r[1] > 0 for r in rows)
+    # the limit does not depend on the reference speed (load ∝ v²)
+    assert Rc.speed_limits(20.0)[0][1] == pytest.approx(rows[0][1])

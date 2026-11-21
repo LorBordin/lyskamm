@@ -150,3 +150,13 @@ def recovery_checks(v: float = R["v_open"]) -> list[Check]:
                      detail=f"{worst_cfg}: case {m_mot * 1e3:.0f} g, a = {a / 9.80665:.0f} g; each M2 at the 150 N "
                             f"insert pull-out (orientation unknown)"))
     return out
+
+
+def speed_limits(v: float = R["v_open"]) -> list[tuple[str, float, str]]:
+    """Per item (joint, anchor, retainer): the opening speed at which its weakest mode reaches MS = 0, ascending."""
+    best: dict[str, tuple[float, str]] = {}
+    for c in recovery_checks(v):
+        vl = speed_limit(c, v)
+        if c.item not in best or vl < best[c.item][0]:
+            best[c.item] = (vl, c.mode)
+    return sorted(((k, *val) for k, val in best.items()), key=lambda r: r[1])
