@@ -68,6 +68,24 @@ time and by the shock cord's elasticity.
 | 30 m/s | ≈ 3 s late / backup | 340 N | ≈ 610 N |
 | 50 m/s | deployment near max speed (fault) | 940 N | ≈ 1.7 kN |
 
+**Late deployment, simulated** (`Sim.java … plugged 200 <ballast> 0,0.5,1,2,3,5,8`, last argument = chute delay
+after apogee, OpenRocket default wind; 2026-11-21):
+
+| Delay after apogee | G154 +200 g / 50 g: height below apogee, speed | F35 +200 g: height below apogee, speed |
+|---|---|---|
+| 0 s | 0 m, 1.7 m/s (horizontal only) | 0 m, 5.1 m/s |
+| 0.5 s | 1 m, 5 m/s | 1 m, 7 m/s |
+| 1 s | 5 m, 9.5 m/s | 4.5 m, 10 m/s |
+| 2 s | 19 m, 18 m/s | 19 m, 20 m/s |
+| 3 s | 39 m, 23 m/s | 43 m, 29 m/s |
+| 5 s | 85 m, 28 m/s | 117 m, 45 m/s |
+
+Free fall from rest gives v = √(2 g h): 30 m/s ≈ 46 m below apogee, ≈ 3 s. (After apogee OpenRocket lets the
+G154 configuration fall partly sideways, which slows it to ≈ 28 m/s; a nose-down fall keeps accelerating, as the
+F35 run shows. The design case uses the plain v² law.) With an altimeter the realistic opening speed is
+≈ 10–13 m/s (detection ≈ 0.5–1 s + ejection and inflation); stronger wind adds horizontal speed at apogee
+(weathercocking).
+
 At apogee the load is small. The structure (shock-cord anchor, screw eye, piston, chute retainers) should be sized
 for a **late deployment**: which speed to assume is a D-project decision (altimeter logic, backup). Ejection
 pressure is S pass 2.

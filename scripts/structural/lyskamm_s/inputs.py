@@ -228,6 +228,24 @@ INSERT_PULLOUT = {
                                    "replace by a pull test"),
 }
 
+# Recovery (LC5): parachute opening shock, F = ½ ρ v² Cd S Ck
+_REC = "design.md LC5 / docs/analysis/flight_loads.md (opening-load table)"
+RECOVERY = {
+    "v_open": Value(30.0, "m/s", "placeholder (design.md): late deployment, ≈3 s / ≈45 m below apogee "
+                    "(Sim.java chute-delay sweep); final value from project D", "assumed"),
+    "d": Value(1.0, "m", "CLAUDE.md: parachute Ø1 m", "measured"),
+    "d_spill": Value(0.065, "m", "lyskamm.ork parachute spill hole", "measured"),
+    "cd": num(0.8, "flat circular canopy, typical Cd (Knacke)", "literature"),
+    "ck": num(1.8, "opening-shock factor, solid flat canopy, infinite-mass case (Knacke) — upper bound", "literature"),
+    "rho": Value(1.225, "kg/m3", "ISA sea level (conservative: 1.16 at 600 m)", "literature"),
+}
+M3_NUT_AF = mm(5.5, "ISO 4032 M3 nut, width across flats", "literature")
+M3_CLEAR_D = mm(3.5, "CLAUDE.md: M3 clearance Ø3.5 (eye-screw hole in low_chute_ret 'larger': assumed Ø3.5)", "assumed")
+LOW_CHUTE_RET_PLATE_T = mm(12.5, _LP + ": low_chute_ret full disc x595-607.5 (sections.json)", "CAD")
+PLATE_SKINS = mm(0.6, _MASSES + ": 3 top / 3 bottom layers × 0.2 (as the bulkhead)", "assumed")
+# G10 aft motor retainer (answer B): 2 × M2 screws; orientation unknown → each taken at the M2 insert pull-out
+AFT_RETAINER_SCREWS = num(2, "Lorenzo 2026-11-20 (answer B)", "measured")
+
 # --------------------------------------------------------------------------------------------------
 # Joints (station table, load_path.md)
 # --------------------------------------------------------------------------------------------------

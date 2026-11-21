@@ -206,4 +206,7 @@ Appendix: all inputs with source and confidence.
   breakdown; LC2 gust α × 2 overshoot). **Task 5 done** (joint failure modes; weakest: outer-wall bearing at the e-bay joints, MS 0.85,
   conservative). **Task 6 done** (rods, shells, e-bay, bulkhead, motor tube; finding: M3 bar-screw head bearing
   limits the preload to ≈300 N without a washer). **Task 7 done** (flutter: upper fins V_f 323 m/s, MS 0.62 → needs G ≥ ≈150 MPa; root bending MS ≥ 3).
-  Next: Task 8 (recovery LC5).
+  **Task 8 done** (recovery LC5 at 30 m/s → 621 N on each anchor: negative margins on the e-bay/J8 joint screws
+  (outer-wall bearing), the lower eye nut (no washer) and the upper eye insert; the structure holds opening speeds up
+  to ≈ 17–22 m/s, i.e. deployment within ≈ 2 s of apogee. Sim.java got a chute-delay sweep.)
+  Next: Task 9 (margin table and motor envelope).

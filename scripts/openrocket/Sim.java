@@ -1,7 +1,8 @@
 // F35/G115 flight check with OpenRocket 24.12 (headless).
-// Run: java -Djava.awt.headless=true -cp ~/OpenRocket/jar/OpenRocket-24.12.jar scripts/openrocket/Sim.java lyskamm.ork scripts/motor_data/TSP_F35.eng [rod_m=2.0] [adapter_g=0] [delays: plugged | 4,6,8] [extras_g=0,150,200,250] [nose_ballast_g=0]
+// Run: java -Djava.awt.headless=true -cp ~/OpenRocket/jar/OpenRocket-24.12.jar scripts/openrocket/Sim.java lyskamm.ork scripts/motor_data/TSP_F35.eng [rod_m=2.0] [adapter_g=0] [delays: plugged | 4,6,8] [extras_g=0,150,200,250] [nose_ballast_g=0] [chute_delays_s=0]
 // Second line per run = flight loads: peak axial acceleration, max dynamic pressure q, max Mach, burnout, CG/CP.
-// Parachute deployment follows the .ork (currently: at apogee, by the altimeter).
+// Parachute deployment follows the .ork (currently: at apogee, by the altimeter); chute_delays_s adds a delay after
+// apogee (late deployment). Third line per run = recovery: speed at apogee (horizontal), speed and height at deployment.
 // Uses system Java (>=17) source launcher. Adds an extra mass in the lower e-bay tube to bracket the unknown masses.
 import info.openrocket.core.file.GeneralRocketLoader;
 import info.openrocket.core.document.*;
@@ -25,9 +26,10 @@ public class Sim {
     System.out.printf("motor %s Ø%.0f len %.0f total impulse %.1f Ns, launch mass %.0f g%n", motor.getDesignation(), motor.getDiameter()*1000, motor.getLength()*1000, motor.getTotalImpulseEstimate(), motor.getLaunchMass()*1000);
     double[] extra = Arrays.stream((a.length>5 ? a[5] : "0,150,200,250").split(",")).mapToDouble(Double::parseDouble).toArray();
     double nose = a.length>6 ? Double.parseDouble(a[6]) : 0.0;
+    double[] chuteDelays = Arrays.stream((a.length>7 ? a[7] : "0").split(",")).mapToDouble(Double::parseDouble).toArray();
     String[] delays = (a.length>4 ? a[4] : "plugged").split(","); // "plugged" = no ejection charge (altimeter deployment)
     double rod = a.length>2 ? Double.parseDouble(a[2]) : 2.0; double adapter = a.length>3 ? Double.parseDouble(a[3]) : 0.0;
-    for (double ex : extra) for (String dl : delays) {
+    for (double ex : extra) for (String dl : delays) for (double cdl : chuteDelays) {
       OpenRocketDocument d = new GeneralRocketLoader(new File(ork)).load();
       Rocket r = d.getRocket();
       InnerTube mount=null; BodyTube ebay=null;
@@ -40,6 +42,7 @@ public class Sim {
       mc.setMotor(motor); mc.setEjectionDelay(dl.equals("plugged") ? Motor.PLUGGED_DELAY : Double.parseDouble(dl));
       mount.setMotorMount(true); mount.setMotorConfig(mc, fc.getId());
       fc.update();
+      for (RocketComponent c : r) if (c instanceof RecoveryDevice) ((RecoveryDevice)c).getDeploymentConfigurations().get(fc.getId()).setDeployDelay(cdl);
       Simulation sim = new Simulation(d, r);
       sim.setFlightConfigurationId(fc.getId());
       sim.getOptions().setLaunchRodLength(rod);
@@ -61,6 +64,13 @@ public class Sim {
       int ir=0; for (int i=0;i<t.size();i++) if (v.get(i)>=fd.getLaunchRodVelocity()*0.999){ir=i;break;}
       System.out.printf("   loads: a_max %5.1f m/s2 (%4.1f g) @ %.2f s | q_max %5.0f Pa @ %.2f s (v %5.1f) | Mach_max %.3f | drag_max %4.1f N | burnout %.2f s v %5.1f m/s h %5.1f m | CG %.0f / CP %.0f mm @rail | mass burnout %4.0f g%n",
         aMax, aMax/9.80665, taMax, qMax, tq, vq, mMax, dMax, tBo, vBo, hBo, cg.get(ir)*1000, cp.get(ir)*1000, mass.get(Math.min(t.size()-1, t.indexOf(t.stream().filter(x->x>motor.getBurnTimeEstimate()).findFirst().orElse(t.get(t.size()-1)))))*1000);
+      List<Double> vxy=br.get(FlightDataType.TYPE_VELOCITY_XY), vz=br.get(FlightDataType.TYPE_VELOCITY_Z);
+      int ia=0; for (int i=0;i<t.size();i++) if (t.get(i)<=fd.getTimeToApogee()) ia=i;
+      double tDep=Double.NaN, hDep=Double.NaN, vDep=Double.NaN, vzDep=Double.NaN;
+      for (var ev : br.getEvents()) if (ev.getType()==info.openrocket.core.simulation.FlightEvent.Type.RECOVERY_DEVICE_DEPLOYMENT && Double.isNaN(tDep)) tDep=ev.getTime();
+      for (int i=0;i<t.size();i++) if (!Double.isNaN(tDep) && t.get(i)<=tDep){hDep=h.get(i);vDep=v.get(i);vzDep=vz.get(i);}
+      System.out.printf("   recovery: chute delay %.1f s | apogee v %4.1f m/s (horizontal %4.1f) | deploy @ %.2f s, h %5.1f m (%.1f m below apogee), v %4.1f m/s (vertical %5.1f)%n",
+        cdl, v.get(ia), vxy.get(ia), tDep, hDep, fd.getMaxAltitude()-hDep, vDep, vzDep);
     }
     System.exit(0);
   }
