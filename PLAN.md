@@ -83,8 +83,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 
 ## Status
 - **Current stage:** stage 0 done; **stage 1 — project S (structural, pass 1) active** (2026-11-20).
-- **Next step:** S Task 11 (PDF report), after Lorenzo's answer to question 8 —
-  `docs/projects/S_structural/plan.md` (Tasks 0–10 done; Status there).
+- **Next step:** S Task 12 — Lorenzo reviews `docs/projects/S_structural/report/structural_pass1.pdf`; corrections,
+  question 8, which tests (T1–T4) to run — `docs/projects/S_structural/plan.md` (Tasks 0–11 done).
 - **Open questions:**
   1. ~~G115 design margin~~ → decided: G154 × 1.5 (session 10).
   2. Deployment method: black-powder charge? (D session.) Also the late-deployment speed to design for (LC5).
@@ -126,4 +126,6 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   transparency changes in `lower_fuselage_v1` / `mid_fuselage`.
 - **Findings:** FEM confirms the joint picture (outer walls negative at 30 m/s opening, flight positive); with the
   screw on the straight hole only, flight MS 0.64 instead of 0.85 and v_lim 15.7 m/s instead of 16.6.
-- **Left:** open question 8, then S Task 11 (report) and 12.
+- **Also done:** S Task 11 — pass-1 report `docs/projects/S_structural/report/structural_pass1.pdf` (generated tables,
+  figures and numbers from `lyskamm_s/report.py`; hand-written text).
+- **Left:** Lorenzo's review of the PDF (Task 12), open question 8, tests T1–T4.

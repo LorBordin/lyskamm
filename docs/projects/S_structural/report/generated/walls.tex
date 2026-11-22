@@ -1,0 +1,21 @@
+\begin{table}[H]\centering
+\footnotesize
+\caption{Airframe sections, carbon rods, e-bay, thrust bulkhead and motor tube (worst load case per mode).}\label{tab:walls}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.2\linewidth} X l r r r}
+\toprule
+Item & Mode & LC & load & allowable & MS \\
+\midrule
+e-bay M3 screw heads & head + washer bearing on the printed closure (limits the preload) & assembly & 500.0 N & 609.6 N & \textcolor{tight}{\textbf{+0.22}} \\
+e-bay aluminium bars & tension: preload + bending (bars carry all bending in their plane) & LC2 & 42 MPa & 145 MPa & +1.28 \\
+e-bay half-shells & compression from the 2 bar preloads & assembly & 3.30 MPa & 21 MPa & +5.40 \\
+upper\_\allowbreak{}retainer bulkhead & punching shear at the motor-case ring & LC1 & 0.96 MPa & 10 MPa & +6.10 \\
+upper\_\allowbreak{}retainer bulkhead & plate bending (motor thrust) & LC1 & 3.99 MPa & 50 MPa & +7.29 \\
+e-bay half-shells & bending, halves independent (bars on the neutral axis) & LC2 & 1.13 MPa & 18 MPa & +9.34 \\
+airframe section & shell compression /\allowbreak{} local buckling & LC3 & 0.34 MPa & 11 MPa & +20.83 \\
+airframe section & shell tension (layer adhesion) & LC2 & 0.41 MPa & 18 MPa & +27.35 \\
+e-bay half-shells & bending, halves composite (bars on the neutral axis) & LC2 & 0.35 MPa & 18 MPa & +32.54 \\
+airframe section & carbon rods carry all bending & LC2 & 3.00 MPa & 1000 MPa & $>$99 \\
+motor tube 0.9 mm & lateral motor inertia (bearing on the tube) & LC2 & 0.00 MPa & 27 MPa & $>$99 \\
+\bottomrule
+\end{tabularx}
+\end{table}

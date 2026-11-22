@@ -223,3 +223,8 @@ Appendix: all inputs with source and confidence.
   m/s (hand 16.6). Inserts: hand checks conservative. Hand checks **not changed** — open question for Lorenzo:
   adopt the FEM factors (A) or take B as realistic? Run_fem got a memory guard (first run OOM at 1.05 M nodes) and a
   fix for inverted curved tets. Next: Lorenzo's answer, then Task 11 (PDF report).
+- 2026-11-22: **Task 11 done**: `report/structural_pass1.pdf` (41 pages: summary, 12 chapters, inputs appendix).
+  `lyskamm_s/report.py` writes every table (`report/generated/*.tex`, incl. `numbers.tex` macros for every number in
+  the text) and figure (`report/figures/`); the text `structural_pass1.tex` is hand-written. Hypotheses H1–H10 (load
+  path) + H11–H23 (modelling) listed in ch. 2. FEM case-A factors shown, not adopted (open point 1). Next: Task 12 —
+  Lorenzo reads the PDF; corrections; tests T1–T4.

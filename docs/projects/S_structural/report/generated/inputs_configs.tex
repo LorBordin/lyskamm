@@ -1,0 +1,59 @@
+{\footnotesize
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}X >{\raggedright\arraybackslash}p{0.09\linewidth}}
+\caption{Flight configurations (stage-0 OpenRocket runs).}\label{tab:inputs-configs}\\
+\toprule
+Configuration input & Value & Source & Confidence \\
+\midrule
+\endfirsthead
+\toprule
+Configuration input & Value & Source & Confidence \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+g154\_\allowbreak{}b50 motor\_\allowbreak{}mass & 291 g & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b50 prop\_\allowbreak{}mass & 134 g & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b50 motor\_\allowbreak{}x\_\allowbreak{}start & 710 mm & CAD: motor case bears on upper\_\allowbreak{}retainer bulkhead at x710 (Lorenzo, answer F) & CAD \\
+g154\_\allowbreak{}b50 motor\_\allowbreak{}len & 155 mm & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b50 peak\_\allowbreak{}thrust & 206.3 N & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b50 extra & 200 g & planned extra (electronics, deployment), lumped in the lower e-bay --- Lorenzo & assumed \\
+g154\_\allowbreak{}b50 ballast & 50 g & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20): ballast for \ensuremath{\ge} 1 cal & assumed \\
+g154\_\allowbreak{}b50 a\_\allowbreak{}max & 18.9 g (185.3 m/\allowbreak{}s\textsuperscript{2}) & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b50 v\_\allowbreak{}max & 132.5 m/\allowbreak{}s & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b50 q\_\allowbreak{}max & 10.68 kPa & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b50 mach\_\allowbreak{}max & 0.39 & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b50 alt\_\allowbreak{}q\_\allowbreak{}max & 6.42e+04 mm & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b50 drag\_\allowbreak{}max & 13.9 N & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b50 v\_\allowbreak{}rail & 22.2 m/\allowbreak{}s & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b50 stability\_\allowbreak{}cal & 1.03 cal & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 motor\_\allowbreak{}mass & 291 g & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b100 prop\_\allowbreak{}mass & 134 g & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b100 motor\_\allowbreak{}x\_\allowbreak{}start & 710 mm & CAD: motor case bears on upper\_\allowbreak{}retainer bulkhead at x710 (Lorenzo, answer F) & CAD \\
+g154\_\allowbreak{}b100 motor\_\allowbreak{}len & 155 mm & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b100 peak\_\allowbreak{}thrust & 206.3 N & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}EXP\_\allowbreak{}G154.eng (projected; 134 g propellant = Lorenzo's upper bound) & datasheet \\
+g154\_\allowbreak{}b100 extra & 200 g & planned extra (electronics, deployment), lumped in the lower e-bay --- Lorenzo & assumed \\
+g154\_\allowbreak{}b100 ballast & 100 g & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20): ballast for \ensuremath{\ge} 1 cal & assumed \\
+g154\_\allowbreak{}b100 a\_\allowbreak{}max & 18 g (176.5 m/\allowbreak{}s\textsuperscript{2}) & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 v\_\allowbreak{}max & 126.4 m/\allowbreak{}s & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 q\_\allowbreak{}max & 9.731 kPa & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 mach\_\allowbreak{}max & 0.372 & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 alt\_\allowbreak{}q\_\allowbreak{}max & 6.09e+04 mm & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 drag\_\allowbreak{}max & 12.6 N & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 v\_\allowbreak{}rail & 22.8 m/\allowbreak{}s & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+g154\_\allowbreak{}b100 stability\_\allowbreak{}cal & 1.37 cal & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 motor\_\allowbreak{}mass & 118 g & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}TSP\_\allowbreak{}F35.eng & datasheet \\
+f35 prop\_\allowbreak{}mass & 90 g & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}TSP\_\allowbreak{}F35.eng & datasheet \\
+f35 motor\_\allowbreak{}x\_\allowbreak{}start & 710 mm & CAD: motor case bears on upper\_\allowbreak{}retainer bulkhead at x710 (Lorenzo, answer F) & CAD \\
+f35 motor\_\allowbreak{}len & 95 mm & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}TSP\_\allowbreak{}F35.eng & datasheet \\
+f35 peak\_\allowbreak{}thrust & 55 N & scripts/\allowbreak{}motor\_\allowbreak{}data/\allowbreak{}TSP\_\allowbreak{}F35.eng & datasheet \\
+f35 extra & 200 g & planned extra (electronics, deployment), lumped in the lower e-bay --- Lorenzo & assumed \\
+f35 ballast & 0 g & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20): ballast for \ensuremath{\ge} 1 cal & assumed \\
+f35 a\_\allowbreak{}max & 5.3 g (51.98 m/\allowbreak{}s\textsuperscript{2}) & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 v\_\allowbreak{}max & 56.1 m/\allowbreak{}s & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 q\_\allowbreak{}max & 1.915 kPa & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 mach\_\allowbreak{}max & 0.166 & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 alt\_\allowbreak{}q\_\allowbreak{}max & 6.83e+04 mm & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 drag\_\allowbreak{}max & 2.4 N & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 v\_\allowbreak{}rail & 13.2 m/\allowbreak{}s & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+f35 stability\_\allowbreak{}cal & 1.26 cal & docs/\allowbreak{}analysis/\allowbreak{}flight\_\allowbreak{}loads.md (Sim.java, 2026-11-20) & simulation \\
+\end{xltabular}}

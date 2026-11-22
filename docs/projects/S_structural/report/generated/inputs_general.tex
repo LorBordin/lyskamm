@@ -1,0 +1,82 @@
+{\footnotesize
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}X >{\raggedright\arraybackslash}p{0.09\linewidth}}
+\caption{General inputs (geometry, print settings, knock-downs, recovery).}\label{tab:inputs-general}\\
+\toprule
+Input & Value & Source / note & Confidence \\
+\midrule
+\endfirsthead
+\toprule
+Input & Value & Source / note & Confidence \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+body\_\allowbreak{}od & 60 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md & CAD \\
+body\_\allowbreak{}wall & 2 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md & CAD \\
+ref\_\allowbreak{}area & 2827 mm\textsuperscript{2} & \ensuremath{\pi}\ensuremath{\cdot}(Ø60/\allowbreak{}2)\textsuperscript{2}, OpenRocket reference area & derived \\
+length & 868 mm & assembly lyskamm\_\allowbreak{}asm (CAD, nose tip to rear\_\allowbreak{}transition end) & CAD \\
+rod\_\allowbreak{}r & 23.43 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md & CAD \\
+rod\_\allowbreak{}od & 5 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md & CAD \\
+rod\_\allowbreak{}id & 3 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md & CAD \\
+m2\_\allowbreak{}d & 2 mm & ISO M2 nominal & literature \\
+m2\_\allowbreak{}stress\_\allowbreak{}area & 2.07 mm\textsuperscript{2} & ISO 898-1 stress area M2 & literature \\
+m2\_\allowbreak{}clear\_\allowbreak{}d & 2.2 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md & CAD \\
+countersink\_\allowbreak{}depth & 1.2 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md; CAD: straight hole r 28.0-28.8 & CAD \\
+outer\_\allowbreak{}bearing\_\allowbreak{}t & 0.8 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey): straight part of the Ø2.2 hole in the 2 mm wall & CAD \\
+insert\_\allowbreak{}od & 3.2 mm & M2 heat-set insert (hardware list, docs/\allowbreak{}inventory/\allowbreak{}masses.md) & literature \\
+insert\_\allowbreak{}len & 3 mm & Lorenzo 2026-11-20 (answer E) & measured \\
+m3\_\allowbreak{}stress\_\allowbreak{}area & 5.03 mm\textsuperscript{2} & ISO 898-1 stress area M3 & literature \\
+eye\_\allowbreak{}wire\_\allowbreak{}d & 3 mm & Lorenzo 2026-11-20 (answer C) & measured \\
+eye\_\allowbreak{}inner\_\allowbreak{}d & 7.3 mm & Lorenzo 2026-11-20 (answer C) & measured \\
+eye\_\allowbreak{}engagement\_\allowbreak{}lower\_\allowbreak{}closure & 20 mm & Lorenzo 2026-11-20 (answer C) & measured \\
+eye\_\allowbreak{}engagement\_\allowbreak{}low\_\allowbreak{}chute\_\allowbreak{}ret & 15 mm & Lorenzo 2026-11-20 (answer C) & measured \\
+sep\_\allowbreak{}fit\_\allowbreak{}length & 25 mm & Lorenzo (answer A) + CAD x352.5-377.5 & CAD \\
+bulkhead\_\allowbreak{}t & 5 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey): upper\_\allowbreak{}retainer bulkhead x705-710 & CAD \\
+bulkhead\_\allowbreak{}support\_\allowbreak{}r & 25 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey): bulkhead face r < 24.95, rim on mid\_\allowbreak{}fuselage & CAD \\
+motor\_\allowbreak{}case\_\allowbreak{}od & 35 mm & Lorenzo 2026-11-20 (answer F) & measured \\
+motor\_\allowbreak{}case\_\allowbreak{}id & 31 mm & Lorenzo 2026-11-20 (answer F) & measured \\
+print line\_\allowbreak{}w & 0.42 mm & Bambu Studio default line width, 0.4 mm nozzle & assumed \\
+print walls\_\allowbreak{}asa & 2 & docs/\allowbreak{}inventory/\allowbreak{}masses.md (Lorenzo-confirmed print settings): 2 walls in most ASA-CF parts & measured \\
+print walls\_\allowbreak{}fin & 6 & docs/\allowbreak{}inventory/\allowbreak{}masses.md (Lorenzo-confirmed print settings): fins 6 walls & measured \\
+print infill & 0.15 & docs/\allowbreak{}inventory/\allowbreak{}masses.md (Lorenzo-confirmed print settings): 15 \% infill & measured \\
+knock-down k\_\allowbreak{}print & 0.8 & assumption: no annealing, real settings vs data-sheet specimens & assumed \\
+knock-down n\_\allowbreak{}sigma & 2 & assumption: mean - 2 x data-sheet scatter & assumed \\
+knock-down shear\_\allowbreak{}ratio & 0.58 & von Mises \ensuremath{\tau} = \ensuremath{\sigma}/\allowbreak{}\ensuremath{\surd}3 & literature \\
+knock-down bearing\_\allowbreak{}ratio & 1.2 & assumption (plastics: bearing \ensuremath{\approx} compressive \ensuremath{\approx} 1.0-1.5 \ensuremath{\times} tensile) & assumed \\
+knock-down ins31 & 0.6 & assumption: oversized Ø3.1 insert hole (v1 mistake); replace by test T2 & assumed \\
+knock-down screw\_\allowbreak{}shear & 0.6 & \ensuremath{\tau} \ensuremath{\approx} 0.6 \ensuremath{\times} yield (ductile metals) & literature \\
+bar\_\allowbreak{}preload & 500 N & assumption: M3 hand-tightened 'firmly' (\ensuremath{\approx}0.3 N\ensuremath{\cdot}m \ensuremath{\rightarrow} F \ensuremath{\approx} T/\allowbreak{}(0.2 d) \ensuremath{\approx} 500 N) & assumed \\
+m3\_\allowbreak{}head\_\allowbreak{}bearing\_\allowbreak{}area\_\allowbreak{}no\_\allowbreak{}washer & 14.14 mm\textsuperscript{2} & M3 socket head Ø5.5 on Ø3.5 clearance (as built, no washer) & derived \\
+m3\_\allowbreak{}head\_\allowbreak{}bearing\_\allowbreak{}area & 28.86 mm\textsuperscript{2} & Ø7 washer on Ø3.5 clearance (washer assumed stiff enough to bear over its whole face) & derived \\
+buckling\_\allowbreak{}knockdown & 0.3 & assumption (thin printed cylinders, imperfect): 0.3 on the classical value & literature \\
+fin\_\allowbreak{}section\_\allowbreak{}shell\_\allowbreak{}t & 1 mm & CLAUDE.md: fin sections have a 1 mm outer shell (Ø58 inner) & CAD \\
+motor\_\allowbreak{}tube\_\allowbreak{}t & 0.9 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md: motor tube Ø37/\allowbreak{}35.2 & CAD \\
+separation\_\allowbreak{}friction & 5 N & assumption; simple test: hang weights from the aft half until the fit slides & assumed \\
+fin\_\allowbreak{}t & 3 mm & lyskamm.ork fin thickness = CAD max thickness & CAD \\
+airfoil\_\allowbreak{}i\_\allowbreak{}coef & 0.036 & I \ensuremath{\approx} 0.036 c t\textsuperscript{3} for a thin symmetric airfoil (NACA 00xx); rectangle would be 0.083 & literature \\
+m3\_\allowbreak{}nut\_\allowbreak{}af & 5.5 mm & ISO 4032 M3 nut, width across flats & literature \\
+m3\_\allowbreak{}clear\_\allowbreak{}d & 3.5 mm & CLAUDE.md: M3 clearance Ø3.5 (eye-screw hole in low\_\allowbreak{}chute\_\allowbreak{}ret 'larger': assumed Ø3.5) & assumed \\
+low\_\allowbreak{}chute\_\allowbreak{}ret\_\allowbreak{}plate\_\allowbreak{}t & 12.5 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey): low\_\allowbreak{}chute\_\allowbreak{}ret full disc x595-607.5 (sections.json) & CAD \\
+plate\_\allowbreak{}skins & 0.6 mm & docs/\allowbreak{}inventory/\allowbreak{}masses.md (Lorenzo-confirmed print settings): 3 top /\allowbreak{} 3 bottom layers \ensuremath{\times} 0.2 (as the bulkhead) & assumed \\
+aft\_\allowbreak{}retainer\_\allowbreak{}screws & 2 & Lorenzo 2026-11-20 (answer B) & measured \\
+gust & 9 m/\allowbreak{}s & design.md: horizontal gust /\allowbreak{} crosswind for LC2 and LC3 (Claude's call, Lorenzo can change) & assumed \\
+gust\_\allowbreak{}overshoot & 2 & assumption: a sharp-edged gust makes \ensuremath{\alpha} overshoot while the rocket weathercocks (\ensuremath{\approx} 2 \ensuremath{\times} the static gust angle, upper bound); applied to LC2 only & assumed \\
+safety\_\allowbreak{}factor & 1.5 & Lorenzo 2026-11-20: 1.5 on loads (design case G154) & measured \\
+flutter\_\allowbreak{}speed\_\allowbreak{}factor & 1.5 & design.md: flutter speed \ensuremath{\ge} 1.5 \ensuremath{\times} max speed (usual criterion) & assumed \\
+washer bar\_\allowbreak{}screw & 7 mm & Lorenzo 2026-11-21: washers everywhere; DIN 125 M3 (Ø7 \ensuremath{\times} 0.5) under the bar-screw heads & assumed \\
+washer eye\_\allowbreak{}nut & 9 mm & Lorenzo 2026-11-21: washers everywhere; DIN 9021 M3 (Ø9 \ensuremath{\times} 0.8) under the eye-screw nut & assumed \\
+bulkhead skin top & 0.6 mm & docs/\allowbreak{}inventory/\allowbreak{}masses.md (Lorenzo-confirmed print settings): upper\_\allowbreak{}retainer 3 top layers \ensuremath{\times} 0.2 & measured \\
+bulkhead skin bottom & 0.6 mm & docs/\allowbreak{}inventory/\allowbreak{}masses.md (Lorenzo-confirmed print settings): 3 bottom layers \ensuremath{\times} 0.2 & measured \\
+insert pull-out m2 & 150 N & assumption from published M2/\allowbreak{}M3 insert tests in PLA/\allowbreak{}PETG (several hundred N at 100 \% walls), reduced for ASA-CF, 2 walls, 15 \% infill; replace by test T2 & assumed \\
+insert pull-out m3\_\allowbreak{}eye\_\allowbreak{}lower\_\allowbreak{}closure & 500 N & assumption: M3 heat-set insert, \ensuremath{\approx}20 mm engagement (glue not counted); replace by a pull test & assumed \\
+recovery v\_\allowbreak{}open & 30 m/\allowbreak{}s & placeholder (design.md): late deployment, \ensuremath{\approx}3 s /\allowbreak{} \ensuremath{\approx}45 m below apogee (Sim.java chute-delay sweep); final value from project D & assumed \\
+recovery d & 1000 mm & CLAUDE.md: parachute Ø1 m & measured \\
+recovery d\_\allowbreak{}spill & 65 mm & lyskamm.ork parachute spill hole & measured \\
+recovery cd & 0.8 & flat circular canopy, typical Cd (Knacke) & literature \\
+recovery ck & 1.8 & opening-shock factor, solid flat canopy, infinite-mass case (Knacke) --- upper bound & literature \\
+recovery rho & 1.225 kg/\allowbreak{}m3 & ISA sea level (conservative: 1.16 at 600 m) & literature \\
+upper\_\allowbreak{}fins tab\_\allowbreak{}depth & 12 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey) (fin tab r 18 \ensuremath{\rightarrow} 30 mm) & CAD \\
+upper\_\allowbreak{}fins tab\_\allowbreak{}chord & 80 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey) (at r 18.3) & CAD \\
+lower\_\allowbreak{}fins tab\_\allowbreak{}depth & 11 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey) (fin tab r 19 \ensuremath{\rightarrow} 30 mm) & CAD \\
+lower\_\allowbreak{}fins tab\_\allowbreak{}chord & 60 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey) (at r 19.3) & CAD \\
+\end{xltabular}}

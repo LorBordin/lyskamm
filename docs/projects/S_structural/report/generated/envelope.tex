@@ -1,0 +1,13 @@
+\begin{table}[H]\centering
+\footnotesize
+\caption{Motor envelope: the largest factor $k$ on each motor-driven load with all margins $\ge 0$.}\label{tab:envelope}
+\begin{tabularx}{\linewidth}{l l X r r}
+\toprule
+Driver & $k$ & set by & G154 value & largest allowed \\
+\midrule
+a (boost, rail exit) & 5.86 & J10 upper\_\allowbreak{}retainer/\allowbreak{}lower\_\allowbreak{}fuselage\_\allowbreak{}v1, outer wall bearing (LC3) & 18.9 g & 111 g, $\approx$ 1208 N \\
+q (max q + gust) & 1.85 & J5 fuselage/\allowbreak{}lower\_\allowbreak{}closure\_\allowbreak{}v2, outer wall bearing (LC2) & 10.7 kPa & 19.7 kPa \\
+v (flutter) & 2.64 on q (1.62 on v) & upper\_\allowbreak{}fins, flutter speed vs max speed & 132 m/\allowbreak{}s & 215 m/\allowbreak{}s \\
+\bottomrule
+\end{tabularx}
+\end{table}
