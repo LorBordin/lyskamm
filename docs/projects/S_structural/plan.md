@@ -215,3 +215,11 @@ Appendix: all inputs with source and confidence.
   envelope k_a 5.9, k_q 1.85, k_v 2.6 → q ≤ 19.7 kPa binds: **≈ 205–220 Ns** at 100–300 N average still pass;
   stability (< 1 cal above ≈ 175 Ns with 50 g ballast) limits before the structure. Recovery: items below 30 m/s
   listed with their v_lim (lowest 16.6 m/s, J5). Next: Task 10 (FEM on the tightest parts).
+- 2026-11-22: **Task 10 done** (`fem/summary.md`, `results.md`, figures). FEM (gmsh + CalculiX, Z properties) of the
+  J5/J8 outer walls (screw on the straight hole = A, + countersink = B) and the J5/J8 insert bosses; refinement
+  h 0.4/0.2/0.1, governing modes < 10 %. Confirms Task 8/9: outer walls negative at LC5 in every variant, all LC2
+  margins positive. Case A: bearing ×1.13–1.26 and tear-out shear ×2.3 over the hand formulas, plus a net-tension
+  mode across the layers not in the hand checks → lowest LC2 MS +0.64 (hand +0.85; k_q 1.85 → ≈ 1.64), v_lim 15.7
+  m/s (hand 16.6). Inserts: hand checks conservative. Hand checks **not changed** — open question for Lorenzo:
+  adopt the FEM factors (A) or take B as realistic? Run_fem got a memory guard (first run OOM at 1.05 M nodes) and a
+  fix for inverted curved tets. Next: Lorenzo's answer, then Task 11 (PDF report).

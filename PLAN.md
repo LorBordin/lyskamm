@@ -83,8 +83,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 
 ## Status
 - **Current stage:** stage 0 done; **stage 1 — project S (structural, pass 1) active** (2026-11-20).
-- **Next step:** S Task 0 (scaffold) and Task 1 (geometry/load-path survey, confirmed with Lorenzo) —
-  `docs/projects/S_structural/plan.md`.
+- **Next step:** S Task 11 (PDF report), after Lorenzo's answer to question 8 —
+  `docs/projects/S_structural/plan.md` (Tasks 0–10 done; Status there).
 - **Open questions:**
   1. ~~G115 design margin~~ → decided: G154 × 1.5 (session 10).
   2. Deployment method: black-powder charge? (D session.) Also the late-deployment speed to design for (LC5).
@@ -93,6 +93,9 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   5. Other known v1 issues besides the ones listed (old Q2)?
   6. G motors need nose ballast ≈ 50–100 g on top of the planned +200 g (≥ 1 cal) — confirm in project I.
   7. Launch-site altitude limit vs G154 apogee ≈ 600–630 m.
+  8. S: adopt the FEM outer-wall factors in the hand checks (screw on the straight hole only: bearing ×1.13–1.26,
+     tear-out ×2.3, new net-tension check → lowest flight MS 0.64, k_q 1.64) or take the countersink-bearing case as
+     realistic (hand checks conservative)? See `docs/projects/S_structural/fem/summary.md`.
 
 ## Session log
 ### 2026-11-20 — Session 9 (cont.): roadmap
@@ -114,3 +117,13 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   **PDF report** explaining every hypothesis and calculation, opening with the definition of every quantity (q first).
 - **Findings:** G154 flyable config ≈ 19 g, 133 m/s, Mach 0.39, q 10.7 kPa; G motors need ≈ 50–100 g nose ballast.
 - **Left:** S Task 0 → 12.
+
+### 2026-11-22 — Session: S Task 10 (FEM)
+- **Done:** FEM of the J5/J8 outer walls and insert bosses (`scripts/structural/fem/`, results in
+  `docs/projects/S_structural/fem/`). The first attempt ran out of memory (SPOOLES, 1.05 M nodes, > 22 GB):
+  `run_fem.py` now refines only the evaluated hole, estimates solver memory, falls back to the iterative solver and
+  runs ccx under a systemd memory cap; inverted curved 2nd-order tets are straightened. Committed Lorenzo's
+  transparency changes in `lower_fuselage_v1` / `mid_fuselage`.
+- **Findings:** FEM confirms the joint picture (outer walls negative at 30 m/s opening, flight positive); with the
+  screw on the straight hole only, flight MS 0.64 instead of 0.85 and v_lim 15.7 m/s instead of 16.6.
+- **Left:** open question 8, then S Task 11 (report) and 12.
