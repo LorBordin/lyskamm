@@ -228,3 +228,7 @@ Appendix: all inputs with source and confidence.
   the text) and figure (`report/figures/`); the text `structural_pass1.tex` is hand-written. Hypotheses H1–H10 (load
   path) + H11–H23 (modelling) listed in ch. 2. FEM case-A factors shown, not adopted (open point 1). Next: Task 12 —
   Lorenzo reads the PDF; corrections; tests T1–T4.
+- 2026-11-24: **Task 12 step 1 in progress** — review with Lorenzo: Summary, ch. 1–3 done; resume at ch. 4. All
+  corrections collected in `report/review_notes.md` (apply at the end of the review). New inputs: e-bay threaded
+  rods M3 inox 25 mm + 5 mm alu standoff (add checks), insert length 2.5 mm for existing parts, H3 holds, H19 very
+  conservative (→ question 8).

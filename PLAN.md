@@ -83,8 +83,10 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 
 ## Status
 - **Current stage:** stage 0 done; **stage 1 — project S (structural, pass 1) active** (2026-11-20).
-- **Next step:** S Task 12 — Lorenzo reviews `docs/projects/S_structural/report/structural_pass1.pdf`; corrections,
-  question 8, which tests (T1–T4) to run — `docs/projects/S_structural/plan.md` (Tasks 0–11 done).
+- **Next step:** S Task 12 — review of `docs/projects/S_structural/report/structural_pass1.pdf` with Lorenzo, in
+  progress: Summary and ch. 1–3 done, **resume at ch. 4** (C4.1–C4.4 to confirm), then ch. 5–12 + appendix.
+  Corrections are collected in `docs/projects/S_structural/report/review_notes.md` and applied **only at the end**
+  of the review; then question 8, which tests (T1–T4) to run — `docs/projects/S_structural/plan.md`.
 - **Open questions:**
   1. ~~G115 design margin~~ → decided: G154 × 1.5 (session 10).
   2. Deployment method: black-powder charge? (D session.) Also the late-deployment speed to design for (LC5).
@@ -129,3 +131,17 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Also done:** S Task 11 — pass-1 report `docs/projects/S_structural/report/structural_pass1.pdf` (generated tables,
   figures and numbers from `lyskamm_s/report.py`; hand-written text).
 - **Left:** Lorenzo's review of the PDF (Task 12), open question 8, tests T1–T4.
+
+### 2026-11-24 — Session: S Task 12 (report review, part 1)
+- **Done:** walked through the Summary and ch. 1–3 of the pass-1 PDF with Lorenzo (in Italian); ch. 4 presented.
+  Every correction is logged in `docs/projects/S_structural/report/review_notes.md` (nothing applied yet, by
+  Lorenzo's choice: apply all at the end).
+- **New facts from Lorenzo:** e-bay bars of the two bays are joined inside `mid_closure` by **M3 stainless threaded
+  rods, 25 mm**, screwed ≈ 12.5 mm into each aluminium bar, with a **5 mm aluminium hex standoff** → bar line
+  continuous, `mid_closure` carries no bar load (shell bending ⟂ to the bars still goes J3 → `mid_closure` → J4).
+  Heat-set inserts are always M2 / Ø3.2 OD but **2.5, 3 or 4 mm long**, not recorded per part → assume **2.5 mm** in
+  every existing part; record the length in future redesigns. Carbon rods are tight in the printed holes (sanded,
+  dry lubricant) → H3 "no slack" holds. Countersink cone bears well on the screw head (designed tight) → H19 very
+  conservative; input to question 8 (FEM case B looks realistic).
+- **Left:** review ch. 4 (resume) → ch. 12 + appendix; then apply `review_notes.md`, re-run, re-compile; tests.
+
