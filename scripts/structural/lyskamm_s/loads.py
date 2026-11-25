@@ -119,6 +119,21 @@ def distribution(lc: LoadCase) -> dict[str, np.ndarray]:
     return {"x": X.copy(), "P": P, "V": V, "M": M, "x_cg": x_cg, "a_y": a_y, "theta_dd": th, "N": n_tot}
 
 
+def coast_halves(config: str) -> dict[str, dict[str, float]]:
+    """Coast at max q (LC2, burnout): mass m, drag D and free deceleration a = D/m + g of the parts ahead of / behind
+    the separation joint J6, if each flew alone (why J6 is in tension, review C5.5)."""
+    lc = load_case("LC2", config)
+    x6 = next(j for j in I.JOINTS if j.name == "J6").x.v
+    mu = _mu(I.mass_items(config, burnout=True))
+    xc = 0.5 * (X[:-1] + X[1:])
+    out = {}
+    for name, sel in (("front", xc < x6), ("aft", xc >= x6)):
+        m = float(mu[sel].sum())
+        D = sum(d for x, d in aero.drag_forces(lc.drag_q) if (x < x6) == (name == "front"))
+        out[name] = {"m": m, "D": D, "a": D / m + G0}
+    return out
+
+
 @dataclass(frozen=True)
 class AtJoint:
     P: float   # compression +

@@ -42,6 +42,14 @@ def opening_force(v: float, ck: float = R["ck"], cd: float = R["cd"], d: float =
     return 0.5 * rho * v * v * cd * S * ck
 
 
+def mass_ratio(m: float, cd: float = R["cd"], d: float = R["d"], d_spill: float = R["d_spill"],
+               rho: float = R["rho"]) -> float:
+    """Knacke's canopy-to-payload mass ratio R_m = ρ (C_D S)^1.5 / m: ≪ 1 infinite-mass regime (C_k ≈ 1.5-2),
+    ≳ 1 finite-mass regime (C_k < 1)."""
+    S = math.pi / 4 * (d * d - d_spill * d_spill)
+    return rho * (cd * S) ** 1.5 / m
+
+
 def halves(config: str) -> tuple[list[tuple[float, float, float]], list[tuple[float, float, float]]]:
     """(x_start, x_end, mass) items of the upper and lower half after separation (motor at burnout)."""
     c = I.CONFIGS[config]

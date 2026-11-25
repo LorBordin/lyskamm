@@ -443,6 +443,22 @@ def joint_tables():
     NUM["AllowInsBear"] = num(ia["insert bearing"], 0)
     NUM["AllowInsTear"] = num(ia["insert tear-out"], 0)
     NUM["AllowScrew"] = num(Jt.screw_shear_allowable(), 0)
+    # worked example: the five screw modes of J5 in LC2 (review C5.4)
+    modes = {"M2 screw shear": Jt.screw_shear_allowable(), **oa, **ia}
+    rows = [[tex(m), num(F, 1) + " N", num(a, 1) + " N", ms_cell(a / (SF * F) - 1)] for m, a in modes.items()]
+    table("j5_example", "X r r r", ["J5, LC2: mode", "screw force", "allowable", "MS"], rows,
+          caption=f"Worked example: the most loaded screw of J5 in LC2 against every failure mode "
+                  f"(MS = allowable / ({SF:g} × force) − 1).", label="tab:j5-example")
+    # why J6 is in tension in the coast (review C5.5)
+    h = Ld.coast_halves("g154_b100")
+    rows = [[n, num(h[k]["m"] * 1e3, 0) + " g", num(h[k]["D"], 2) + " N", num(h[k]["a"], 1) + r" m/s\textsuperscript{2}"]
+            for n, k in ((r"ahead of J6 (nose … lower\_closure)", "front"), ("behind J6 (parachute seat … tail)", "aft"))]
+    table("j6_halves", "X r r r", [r"LC2, g154\_b100, burnout", "mass", "drag", "D/m + g"], rows,
+          caption="Each half of the rocket in the coast at max q, as if it flew alone: the aft half has more drag per "
+                  "unit mass, decelerates more and pulls away from the front half — J6 is in tension.",
+          label="tab:j6-halves")
+    m = h["front"]["m"] + h["aft"]["m"]
+    NUM["JsixTension"] = num(-(h["front"]["D"] - h["front"]["m"] / m * (h["front"]["D"] + h["aft"]["D"])), 2)
 
 
 def allowables_table():
@@ -827,6 +843,9 @@ def main():
     NUM["massA"] = f"{I.total_mass('g154_b50') * 1e3:.0f}"
     NUM["massB"] = f"{I.total_mass('g154_b100') * 1e3:.0f}"
     NUM["massF"] = f"{I.total_mass('f35') * 1e3:.0f}"
+    NUM["Fnominal"] = num(R.opening_force(6.0), 0)
+    NUM["Rm"] = num(R.mass_ratio(I.total_mass("g154_b50", burnout=True)), 2)
+    NUM["RmF"] = num(R.mass_ratio(I.total_mass("f35", burnout=True)), 2)
     inputs_tables()
     stations_table()
     aero_tables()

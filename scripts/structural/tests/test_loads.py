@@ -63,3 +63,12 @@ def test_lc2_burnout_mass():
     fin = (d["x"] > 0.60) & (d["x"] < 0.70)
     assert float(np.min(d["M"][fin])) == pytest.approx(-1.28, rel=0.03)
     assert abs(Ld.joint_loads(Ld.load_case("LC2", "g154_b100"))["J5"].M) == pytest.approx(1.44, rel=0.03)
+
+
+def test_coast_halves_explain_j6_tension():
+    """J6 tension in the coast = D_front − (m_front/m)·D_tot (review C5.5)."""
+    h = Ld.coast_halves("g154_b100")
+    p = h["front"]["D"] - h["front"]["m"] / (h["front"]["m"] + h["aft"]["m"]) * (h["front"]["D"] + h["aft"]["D"])
+    j6 = Ld.joint_loads(Ld.load_case("LC2", "g154_b100"))["J6"].P
+    assert -j6 == pytest.approx(-p, rel=0.05) and p < 0          # tension (P compression +)
+    assert h["aft"]["a"] > h["front"]["a"]                         # the aft half decelerates more

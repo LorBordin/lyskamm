@@ -55,3 +55,9 @@ def test_speed_limits_per_item():
     assert [r[1] for r in rows] == sorted(r[1] for r in rows) and all(r[1] > 0 for r in rows)
     # the limit does not depend on the reference speed (load ∝ v²)
     assert Rc.speed_limits(20.0)[0][1] == pytest.approx(rows[0][1])
+
+
+def test_mass_ratio():
+    # R_m = ρ (C_D S)^1.5 / m (Knacke): ≈ 0.67 for the Ø1 m canopy and 0.9 kg (review C8.2)
+    assert Rc.mass_ratio(0.9) == pytest.approx(0.67, abs=0.02)
+    assert Rc.opening_force(6.0) == pytest.approx(24.8, rel=0.02)
