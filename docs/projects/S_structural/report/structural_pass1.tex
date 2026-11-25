@@ -17,6 +17,7 @@
 \usepackage[shortlabels]{enumitem}
 \usepackage{titlesec}
 \usepackage[most]{tcolorbox}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
 
 \definecolor{fail}{HTML}{C62828}
@@ -48,7 +49,7 @@
   \large Flight loads, joints, fins, recovery and the motor envelope\\[0.2em]
   \normalsize Project S, design case G154 with a safety factor of \SF}
 \author{Lorenzo Bordin \and analysis with Claude}
-\date{22 November 2026 — draft for review}
+\date{v2 — 25 November 2026 (v1: 22 November 2026; changes in appendix~\ref{app:changes})}
 
 \begin{document}
 \maketitle
@@ -62,34 +63,44 @@
 take the projected \textbf{G154} (154~Ns, 206~N peak thrust) with a \textbf{safety factor of \SF{} on the loads}?
 If not, where does it give way, and what is the strongest motor it accepts?
 
-\textbf{Answer for flight.} Yes. Under every flight load (boost, maximum dynamic pressure with a gust, rail exit in a
-crosswind) every check has a positive margin (\Nchecks{} item/failure-mode pairs are checked in total, flight and recovery). The lowest flight margin is the upper fins'
-flutter (MS \MSflutUpper: flutter speed \VfUpper~m/s against a maximum speed of \Vmax~m/s, with the 1.5 factor on
-speed). The lowest margin of a joint in flight is the outer wall of J5 (lower e-bay / \file{lower_closure_v2}) under
-the screw, MS \MSfiveLCtwo.
+\textbf{First flight (F35).} Every check passes with a large margin: the F35 gives 5.3~g, \VfF~m/s and
+1.9~kPa, far below every limit of this report (flutter margin on speed \MSflutFthirtyfive).
 
-\textbf{Motor envelope.} The binding limit for a bigger motor is the dynamic pressure: the structure accepts
-$q \le \qlim$~kPa (the G154 reaches \qdesign~kPa), i.e.\ about \textbf{205--220~Ns} of total impulse at any average
-thrust between 100 and 300~N. Peak thrust and acceleration are far from any limit (≈~\thrustlim~N). Above
-≈~175~Ns the rocket needs more nose ballast to stay above 1 caliber of stability: \textbf{stability, not
-the structure, limits a bigger motor.} No grain redesign is needed for structural reasons.
+\textbf{Answer for the G154, flight.} Every joint, wall, rod, bar, bulkhead and fin root holds under the flight loads
+(boost, maximum dynamic pressure with a gust, rail exit in a crosswind; \Nchecks{} item/failure-mode pairs are checked
+in total, flight, assembly and recovery). The lowest joint margin in flight is the outer wall of J5 (lower e-bay /
+\file{lower_closure_v2}) under the screw, MS \MSfiveLCtwo; the thrust bulkhead has MS \MSbulk. The exception is
+\textbf{flutter}: with the shear modulus assumed for the printed fins, the upper fins reach their flutter speed at
+\VfUpper~m/s (lower fins \VfLower~m/s); against the G154's \Vmax~m/s and the usual factor 1.5 on speed the margin is
+\MSflutUpper{} (\MSflutLower{} for the lower fins; on the dynamic pressure \MSflutUpperQ). The criterion holds up to a
+maximum speed of about \VflutLim~m/s. This is \emph{not} a measured limit: it rests on the fins' shear modulus, the
+least certain input, and Lorenzo has decided to re-evaluate it once the real motor has been tested and its real
+maximum speed is known (options: fins printed flat, or a lower speed).
 
-\textbf{Recovery is the weak point.} If the parachute opens late, at the \Vopen~m/s design case (\Fopen~N on the
-anchor), \Nfail{} checks fail: the screwed joints between the anchors and the far ends of each half (lowest MS
-\MSrecMin, J5 outer wall bearing), the M3 insert of the upper eye screw and the nut of the lower one. Each item holds
-up to a maximum opening speed; the lowest is \VlimMin~m/s (J5) — an opening less than 2~s after apogee. Deploying close to apogee
-(1--5~m/s, as the altimeter does) loads the structure lightly. \emph{Which opening speed to design for is decided in
-project D (deployment); the report lists the speed limit of every item.}
+\textbf{Motor envelope.} Apart from flutter, a bigger motor is limited by the dynamic pressure,
+$q \le \qlim$~kPa (the G154 reaches \qdesign~kPa; about 200~Ns of total impulse at 154~N average thrust), and by the
+acceleration through the thrust bulkhead, $k_a$ = \ka{} (peak thrust about \thrustlim~N). Above ≈~175~Ns the rocket
+also needs more nose ballast to stay above 1 caliber of stability.
 
-\textbf{FEM.} A finite-element model of the two weakest joints (J5, J8) confirms the picture. If the screw bears on
-the straight part of the hole only (bound A), the wall is more loaded than the hand formulas say: the lowest flight
-margin of J5 becomes \FEMmsTwo{} instead of \MSfiveLCtwo, and its opening-speed limit \FEMvlim~m/s instead of
-\VlimMin. Whether to adopt these factors is an open point (chapter~\ref{ch:open}).
+\textbf{Recovery: requirement for project D.} At a nominal opening near apogee (1--6~m/s) the parachute pulls
+\Fnominal~N or less and every item has a large margin. The force grows with $v^2$; the first item to reach its limit
+is the J5 outer wall, at an opening speed of \VlimMin~m/s (about 1.5~s after apogee). \textbf{The parachute must open
+below ≈~\VlimMin~m/s} — the input for project D. At the \Vopen~m/s fault case (\Fopen~N) \Nfail{} checks fail; above
+the limit the weakest joint tears, not the cord. The opening factor used ($C_k = 1.8$) is an upper bound.
+
+\textbf{E-bay assembly rule.} The aluminium bars bottom in their closure pockets: the M3 bar screws only squeeze the
+closure floor between the washer and the bar end. The bar end bears on a 10~mm² ring and holds about \PreFloor~N:
+\textbf{tighten the bar screws snug (≈~\Preload~N), not hard}, and re-tighten before each flight.
+
+\textbf{FEM.} A finite-element model of the two weakest joints (J5, J8) confirms the picture. With the countersunk
+head bearing on its cone (case B, the realistic one) the joints are stronger than the hand formulas say; with the
+screw bearing on the straight part of the hole only (case A, a lower bound) the flight margin of J5 becomes \FEMmsTwo{}
+and its opening-speed limit \FEMvlim~m/s.
 
 \textbf{How sure are these numbers?} The geometry and masses are measured; the loads come from OpenRocket and
 textbook formulas. The weak inputs are the printed-material strengths (data sheet × knock-downs), the heat-set
-insert pull-out values and the fin shear modulus. Four simple tests (chapter~\ref{ch:tests}) replace the most
-important ones.
+insert pull-out values and the fin shear modulus. Five simple tests (chapter~\ref{ch:tests}) replace the most
+important ones; the measured thrust curve of the real motor closes the envelope.
 
 \textbf{How to read this report.} Chapter~\ref{ch:quantities} defines every quantity. Chapter~\ref{ch:path} describes
 the rocket and lists every hypothesis (\Hy{1}--\Hy{23}); each later chapter refers to them by number. Each chapter
@@ -119,21 +130,33 @@ $q$ peaks at burnout: \qdesign~kPa at 133~m/s. This is why the maximum-$q$ momen
 motor envelope is expressed as a limit on $q$.
 
 \section{\texorpdfstring{Acceleration $a$, in g}{Acceleration a, in g}}
-The axial acceleration of the rocket, given in multiples of $g_0 = 9.81$~m/s². During the boost each part of the
-rocket must be pushed by the part below it with a force $m\,(a + g_0)$ (its own inertia plus its weight, in vertical
+The axial acceleration of the rocket, given in multiples of $g = 9.81$~m/s². During the boost each part of the
+rocket must be pushed by the part below it with a force $m\,(a + g)$ (its own inertia plus its weight, in vertical
 flight). The G154 gives a peak of \accOneA~g.
 
 \section{\texorpdfstring{Angle of attack $\alpha$}{Angle of attack alpha}}
-The angle between the rocket axis and the air flow it sees. A side wind (gust) of speed $w$ hitting a rocket
-flying at $v$ gives $\alpha \approx \arctan(w/v)$: large at low speed (rail exit), small at high speed. The rocket
-turns into the new wind direction (weathercocking) within a fraction of a second, but while it does, the aerodynamic
-forces push it sideways and bend it.
+The angle between the rocket axis and the air flow it sees. Where $\alpha = \arctan(w/v)$ comes from: a gust of
+speed $w$ blows \emph{perpendicular} to the rocket axis, while the axis still points along the flight path. In the
+rocket's frame the air then arrives with two components, $v$ along the axis and $w$ across it (a right triangle), so
+$\tan\alpha = w/v$ and the relative speed is $\sqrt{v^2 + w^2} \approx v$. The angle is large at low speed (rail
+exit) and small at high speed. Assumptions: the gust is sudden and perpendicular, and the axis has not turned yet;
+at rail exit the rail keeps the axis vertical, so there the assumption is nearly exact. The rocket then turns into
+the new wind direction (weathercocking) within a fraction of a second; while it does, the aerodynamic forces push it
+sideways and bend it.
 
 \section{\texorpdfstring{Normal force and its slope $C_{N\alpha}$}{Normal force and its slope C_{Nalpha}}}
 The normal force is the aerodynamic force perpendicular to the rocket axis: $N = q\,A_{ref}\,C_{N\alpha}\,\alpha$
 for small $\alpha$. $A_{ref}$ is the reference area, here the cross-section of the Ø60 body (2827~mm²).
-$C_{N\alpha}$ (per radian) says how much normal force a component makes per unit of angle: the nose cone gives 2,
-each fin set \CNaUpper{} or \CNaLower, the boat-tail a \emph{negative} value (\CNaBoat: it pushes the other way).
+$C_N$ is dimensionless; to get a feel for the scale, $q\,A_{ref} \approx 30$~N at maximum $q$, so $C_N = 1$ would
+be 30~N. For small angles $C_N$ grows linearly with $\alpha$, and $C_{N\alpha}$ is that slope, per radian ($\alpha$
+in radians). Since every component uses the same $A_{ref}$, their $C_{N\alpha}$ simply add (total \CNatot), and the
+CP is the $C_{N\alpha}$-weighted mean of their positions (next section). Slender-body theory says that a section
+makes normal force only where its cross-section \emph{changes}: $C_{N\alpha} = 2\,\Delta A / A_{ref}$. Hence the
+nose cone gives 2 whatever its shape (the area grows from 0 to $A_{ref}$); a constant-diameter body gives 0 at small
+angles (it only adds a "body lift" growing with $\sin^2\alpha$ at larger angles); the boat-tail, where the area
+shrinks from Ø60 to Ø40, gives a \emph{negative} value, $2[(40/60)^2 - 1]$ = \CNaBoat{} (it pushes the other way and
+moves the CP forward). The fins follow Barrowman's formula (chapter~\ref{ch:loads}) and give the largest
+contributions: \CNaUpper{} and \CNaLower.
 
 \section{CP, CG and the caliber}
 The \textbf{centre of pressure (CP)} is where the total normal force acts; the \textbf{centre of gravity (CG)} is
@@ -150,7 +173,10 @@ part behind it:
   \item a \textbf{bending moment} $M$ (N\,m) that keeps it from rotating.
 \end{itemize}
 These are the loads every joint and every section must carry. Plotted along $x$ they make the load diagrams of
-chapter~\ref{ch:loads}.
+chapter~\ref{ch:loads}. $V$ is a \emph{transverse} force: it tries to slide one side of the cut sideways relative to
+the other. It is not a rotation about the rocket axis — that would be torsion (roll), which is zero here (symmetric
+rocket, fins not canted). The rotation that appears in chapter~\ref{ch:loads}, $\ddot\theta$, is the pitching of the
+whole rocket about its CG.
 
 \section{\texorpdfstring{Stress $\sigma$ and $\tau$}{Stress sigma and tau}}
 Force per unit area, in MPa. $\sigma$ is a \textbf{normal stress} (pulling or pushing on a surface: tension,
@@ -170,7 +196,9 @@ criterion — this does not mean it breaks at the nominal load, which needs MS $
 Above a certain speed a thin fin can start to oscillate in bending and twisting at once, taking energy from the air
 flow; the oscillation grows until the fin breaks. That speed is the flutter speed. It grows with the fin's torsional
 stiffness (shear modulus $G$, thickness) and falls with its size and the air pressure. The usual criterion is
-$V_f \ge 1.5\,V_{max}$: a factor on \emph{speed}, not on load.
+$V_f \ge 1.5\,V_{max}$: a factor on \emph{speed}, not on load. Since aerodynamic loads grow with $v^2$, a margin on
+speed corresponds to a larger one on $q$: $(1 + \text{MS}_v)^2 - 1$. Both are given, so that flutter can be compared
+with the other checks.
 
 \section{\texorpdfstring{Young's modulus $E$ and shear modulus $G$}{Young's modulus E and shear modulus G}}
 $E$ (MPa) is the stiffness of a material in tension: stress divided by strain. $G$ (MPa) is its stiffness in shear,
@@ -194,8 +222,8 @@ list of hypotheses \Hy{1}--\Hy{23} used in the analysis.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/rocket.pdf}
-\caption{The stack from nose to tail (CAD extents), the joints J1--J11 (red: the two weakest, J5 and J8), the carbon
-rods and aluminium bars, CG and CP (G154, 50~g ballast) and where the motor pushes.}
+\caption{The stack from nose to tail (outer profile; part boundaries from the CAD), the joints J1--J11 (red: the two
+weakest, J5 and J8), the carbon rods and aluminium bars, CG and CP (G154, 50~g ballast) and where the motor pushes.}
 \label{fig:rocket}
 \end{figure}
 
@@ -204,7 +232,11 @@ Lyskamm is a stack of 3D-printed ASA-CF parts. Neighbouring parts slide into eac
 coupling} and are held by \textbf{8 radial M2 screws} (every 45°), 3.75~mm from the end of the outer part. The
 screws pass through a Ø2.2 countersunk hole in the 2~mm outer wall and bite into a heat-set insert in the inner part
 (Ø2.6 hole; Ø3.1 in some v1 parts, an oversize mistake). Four carbon tubes Ø5/3 run through the aft airframe
-(x 383.5--833.5~mm) in closed-ended channels; the e-bay has two aluminium bars Ø5/3 per bay instead. The rocket opens
+(x 383.5--833.5~mm) in closed-ended channels. The e-bay has instead two aluminium bars per bay (Ø5, threaded M3 at
+the ends, bought ready-made). The bars of the two bays are joined inside \file{mid_closure} by an M3 stainless threaded
+rod (25~mm, screwed ≈ 12.5~mm into each bar) and a 5~mm aluminium hex standoff, so each side has one continuous bar
+line from \file{upper_closure} to \file{lower_closure}; \file{mid_closure} carries no bar load. The bar ends bottom in
+their pockets in the closures and M3 screws hold them from outside. The rocket opens
 in two at J6 (a 25~mm sliding fit without screws) to release the parachute. Table~\ref{tab:stations} lists every
 joint.
 
@@ -214,10 +246,14 @@ joint.
 \begin{description}[style=nextline,leftmargin=1.2em]
 \item[Thrust.] The motor case pushes on the 5~mm bulkhead of \file{upper_retainer} (x~710). From there the thrust
 goes up the stack as compression through the end faces. The parts aft of the bulkhead (lower fuselage, lower fins,
-rear transition) hang from it: during the boost J10 and J11 are in tension.
+rear transition) hang from it: during the boost J10 and J11 are in tension. The numbers of this report are for the
+Ø35 G154 case bearing directly on the bulkhead. The Ø29 F35 sits in an adapter (project M): its thrust reaches the
+bulkhead through the adapter, which must bear on it; its loads are about 3.6 times smaller.
 \item[Compression.] Every part sits on the part below; the screws carry almost nothing in compression.
-\item[Bending.] Aft of the parachute seat, the printed shell and the four carbon rods bend together; in the e-bay the
-aluminium bars and the half-shells; across J6 only the sliding fit.
+\item[Bending.] Aft of the parachute seat, the printed shell and the four carbon rods bend together. In the e-bay the
+continuous bar lines carry the bending in their own plane (one bar in tension, the other in compression); in the
+plane perpendicular to it the bars lie on the neutral axis and the half-shells carry the bending, through the J3
+screws into \file{mid_closure} and out through the J4 screws. Across J6 only the sliding fit carries it.
 \item[Recovery.] The parachute pulls on two eye screws: one in a heat-set insert in \file{lower_closure_v2} (upper
 half), one through \file{low_chute_ret} with a nut (lower half).
 \end{description}
@@ -231,21 +267,28 @@ The load-path hypotheses \Hy{1}--\Hy{10} were written from the CAD survey and co
 \item[\Hy{1}] Axial compression passes part to part through the end faces and shoulders; the screws carry ≈ 0 in
 compression. Screws carry tension, and the bending share of each joint.
 \item[\Hy{2}] The motor thrust enters at the forward face of the motor case on the \file{upper_retainer} bulkhead. The
-G10 aft retainer only holds the motor's own inertia (deceleration, recovery, landing).
-\item[\Hy{3}] Aft of the parachute seat, bending is shared by the printed shell and the 4 tight carbon rods in
-proportion to their stiffness $EI$ (no slack).
-\item[\Hy{4}] In the e-bay, the 4 aluminium bars (2 per bay, M3 at the ends) carry the axial load and the bending in
-their plane; the half-shells are counted only where they act alone.
+G10 aft retainer is loaded only when the airframe is pulled forward relative to the motor (parachute opening,
+ejection, tail-first landing); in the coast the motor pushes forward on the bulkhead.
+\item[\Hy{3}] Aft of the parachute seat, bending is shared by the printed shell and the 4 carbon rods in proportion to
+their stiffness $EI$. No radial slack: the CAD holes are Ø5.15--5.25 for a Ø5 rod, but the \emph{printed} channels are
+tight — the rods needed light sanding and dry lubricant and still need some force to slide in (Lorenzo). How much
+axial force the rods pick up is not known (friction only; chapter~\ref{ch:rods}): the stiffness share is given
+between two bounds.
+\item[\Hy{4}] In the e-bay, the two continuous bar lines (bars, threaded rods, standoffs) carry the axial load and the
+bending in their plane; the half-shells are counted only where they act alone.
 \item[\Hy{5}] The separation joint J6 has no screws, rods or bars: a 25~mm sliding fit. Compression by bearing, shear
 and bending by contact pressure along the fit, tension by friction only.
 \item[\Hy{6}] A fin's normal force is carried by its socket (bending at the root); its axial load by contact with the
 part below.
 \item[\Hy{7}] The parachute opening load goes to the two eye screws: lower half through a nut on
 \file{low_chute_ret}, upper half through a heat-set insert in \file{lower_closure_v2} (glue not counted).
-\item[\Hy{8}] The e-bay is a clamped stack: the preloaded M3 bar screws clamp the half-shells between the closures
-(shells in compression, bars in tension). The half-shells are joined only at their ends.
-\item[\Hy{9}] The motor load bends the 5~mm \file{upper_retainer} bulkhead as a plate simply supported at its rim,
-under a ring load at the motor case radius.
+\item[\Hy{8}] The bar lines bottom in the closure pockets: they are spacers and ties between \file{upper_closure} and
+\file{lower_closure}. The half-shells are slightly longer than the gap the bars fix and are slightly compressed when
+the closures are screwed on (Lorenzo). The M3 screw force $F_0$ splits at each closure floor into $S$ (half-shell
+compression, small and unknown; the bar carries $S$ in tension) and $F_0 - S$ (bar end on the floor). Every check
+uses the bound $S \le F_0$. The half-shells are joined only at their ends.
+\item[\Hy{9}] The motor load bends the 5~mm \file{upper_retainer} bulkhead — an annular plate with a Ø15 central hole
+(CAD) — simply supported at its rim, under a ring load at the motor case radius.
 \item[\Hy{10}] During the boost J10 and J11 carry the inertia of the parts below the thrust face through the screws
 (friction on the rods not counted).
 \end{description}
@@ -267,22 +310,29 @@ settings); shear = 0.58 × tension (von Mises); bearing = 1.2 × tension.
 \item[\Hy{16}] Body parts printed standing (rocket axis vertical): axial and bending stresses act across the layers
 → $z$ strengths; radial contact acts in the layer plane → $xy$ strengths. Fins printed standing on the root edge →
 root bending across the layers.
-\item[\Hy{17}] A printed wall carries load with its 2 solid perimeters per face plus the 15~\% infill of the core:
+\item[\Hy{17}] Printed walls: the e-bay half-shells and the parachute seat are fully solid (5 perimeters, no infill;
+Lorenzo, slicer); \file{mid_fuselage} and \file{lower_fuselage_v1} are solid over ≈ 20~mm at each end and have 2
+walls in the middle. Walls not known to be solid count their 2 perimeters per face plus 15~\% of the core:
 efficiency \WallEff{} for a 2~mm wall.
 \item[\Hy{18}] Bolt group: the 8 screws share a joint's tension equally and its moment linearly with their distance
 from the bending axis ($F = P_t/n + 2M/(n r)$). The transverse shear goes through the contact of the 7.5~mm coupling,
-not the screws.
+not the screws. Screws and coupling are two parallel paths for the moment; each is checked as if it carried all of
+it (a bound for both). The couplings are a snug fit (Lorenzo: no play), so in reality they share it.
 \item[\Hy{19}] The screw bears only on the 0.8~mm straight part of the Ø2.2 hole (the 1.2~mm countersink is
-ignored; conservative). Tear-out runs along two shear planes to the part end through the straight part plus half
-the cone.
+ignored). This is very conservative: the countersink was designed tight and the screw heads visibly seat on the
+cone (Lorenzo), which is FEM case B (chapter~\ref{ch:fem}). Tear-out runs along two shear planes to the part end
+through the straight part plus half the cone.
 \item[\Hy{20}] Bending of a section is checked twice, each time with one path (shell only, rods only) carrying all
 of it: an upper bound for each.
-\item[\Hy{21}] Recovery: opening force $F = \tfrac12\rho v^2 C_D S C_k$ with $C_k = 1.8$ (infinite-mass upper bound) at
-\Vopen~m/s; the full force can act on either anchor; each half is a rigid body; the rods carry no tension.
-\item[\Hy{22}] Flutter: NACA TN~4197 formula (Martin); $G$ of the PETG-CF fins from $E_z$ (torsion shears across the
-layers), to be measured (test T4).
-\item[\Hy{23}] FEM: linear-elastic, isotropic with the weakest ($z$) properties; the screw is replaced by a bearing
-pressure; no contact, no preload.
+\item[\Hy{21}] Recovery: opening force $F = \tfrac12\rho v^2 C_D S C_k$ with $C_k = 1.8$ (infinite-mass upper bound;
+mass ratio \Rm, chapter~\ref{ch:recovery}); each item is given the opening speed at which it reaches MS = 0
+(\Vopen~m/s is a fault case); the full force can act on either anchor; each half is a rigid body; the rods carry no
+tension.
+\item[\Hy{22}] Flutter: Martin's NACA TN~4197 formula (flat plate, clamped root — the fins lock into their sockets with
+no play, Lorenzo), with the torsion constant of the real NACA 00xx section (\Jratio{} × the flat plate's, CAD); $G$
+of the PETG-CF fins from $E_z$ (torsion shears across the layers), to be measured (test T4).
+\item[\Hy{23}] FEM: linear-elastic, isotropic with the weakest ($z$) properties; solid material (the modelled walls are
+solid); the screw is replaced by a bearing pressure; no contact, no preload.
 \end{description}
 \end{hyp}
 
@@ -307,16 +357,19 @@ aerodynamic load is about 5.6 times smaller than with the G154, the acceleration
 
 \section{The load cases}
 \begin{description}[style=nextline,leftmargin=1.2em]
-\item[LC1 — Boost.] Peak acceleration (\accOneA~g, t ≈ 0.6~s), with the largest drag added (conservative), no angle
-of attack. Loads the joints in compression above the thrust face and in tension below it.
+\item[LC1 — Boost.] Peak acceleration (\accOneA~g, t ≈ 0.6~s, at low speed), with the largest drag added
+(conservative), no angle of attack. Loads the joints in compression above the thrust face and in tension below it.
+In Table~\ref{tab:loadcases} $v$ and $q$ are left blank for LC1: $v_{max}$ is used only for the drag, and $\alpha = 0$
+means no normal force.
 \item[LC2 — Maximum $q$ with a gust.] At burnout (133~m/s, \qTwoA~kPa) a 9~m/s gust: $\alpha$ = \alphaTwoA° (\Hy{13}).
-The motor has stopped pushing: the rocket decelerates by drag and gravity (\accTwoA~g). This case bends the rocket
-most.
+The motor has stopped pushing and its case is empty (157~g instead of 291~g): the rocket decelerates by drag and
+gravity (\accTwoA~g). This case bends the rocket most.
 \item[LC3 — Rail exit with crosswind.] At 22~m/s a 9~m/s crosswind gives $\alpha$ = \alphaThreeA° but $q$ is only
 \qThreeA~kPa. Peak acceleration is used (conservative).
 \item[LC4 — Fin flutter.] Maximum speed \Vmax~m/s near the ground, against the fins' flutter speed (chapter~\ref{ch:fins}).
-\item[LC5 — Parachute opening.] A late opening at \Vopen~m/s (≈ 3~s after apogee, placeholder until project D):
-\Fopen~N on the shock-cord anchor (chapter~\ref{ch:recovery}).
+\item[LC5 — Parachute opening.] Nominal near apogee (1--6~m/s, \Fnominal~N or less). Every item is given the opening
+speed at which it reaches its limit; \Vopen~m/s (≈ 3~s after apogee, \Fopen~N) is kept as a fault case
+(chapter~\ref{ch:recovery}).
 \item[LC6 — Landing.] 5--6~m/s under the parachute: discussed, not sized.
 \end{description}
 
@@ -329,9 +382,39 @@ All loads in the tables are \emph{unfactored}; the factor \SF{} is applied in th
 
 \begin{inshort}
 The forces acting on the rocket in LC1--LC3 and the axial force, shear and bending moment they produce along it.
-Bending peaks in LC2 at about \MmaxTwoA~N\,m in the e-bay; the boost compresses the stack with up to
-\PmaxOneB~N.
+In LC2 the bending moment has two lobes: +\MposTwoA~N\,m in the lower e-bay (x ≈ \MposxTwoA~mm) and \MnegTwoA~N\,m at
+the root of the upper fins (x ≈ \MnegxTwoA~mm, inside \file{lower_fuselage_v1}, between joints). The boost compresses
+the stack with up to \PmaxOneB~N.
 \end{inshort}
+
+\textbf{Which parts make lateral force.} In slender-body theory a section makes normal force only where its
+cross-section changes ($C_{N\alpha} = 2\,\Delta A/A_{ref}$, chapter~\ref{ch:quantities}): the nose, the fins and the
+boat-tail. The constant-diameter body adds only the small $\sin^2\alpha$ body lift. A shear force $V$ exists only if
+there is a lateral force, i.e.\ $\alpha \ne 0$ (here a gust or crosswind; in reality also the pitch oscillation after
+a gust — covered by the factor 2 of \Hy{13} — thrust or fin misalignment, launch-rod tip-off). With $\alpha = 0$ and a
+symmetric rocket $V = M = 0$ (LC1). Gravity on an inclined rocket gives no $V$: it acts on every gram in proportion,
+like the inertia. Even with $\alpha \ne 0$ the net lateral force is balanced by the inertia of the whole rocket; $V$
+and $M$ exist only because the aerodynamic forces are \emph{concentrated} (nose, fins) while the mass is
+\emph{spread} along the rocket.
+
+\textbf{Where the mass is.} Every weighed part (Table~\ref{tab:inputs-masses}) is spread uniformly over its CAD extent;
+parachute and piston come from the \file{.ork}; the motor (lift-off mass, or the empty case at burnout in LC2), the
+planned +200~g (a 50~mm block at x 270) and the nose ballast (30~mm at x 87.5) are added per configuration. The
+uniform spread ignores where each part's own CoM is (a small effect).
+
+\textbf{How the load cases differ.} The same calculation is run for each case; only four inputs change:
+
+\begin{center}\small
+\begin{tabular}{l l l l l}
+\toprule
+& axial acceleration $a$ & $q$ for $\alpha$ & $\alpha$ & drag at \\
+\midrule
+LC1 & $a_{max}$ (boost) & -- & 0 & $q_{max}$ \\
+LC2 & $-D/m - g$ (coast, burnout) & $q_{max}$ & $2\arctan(w/v_{max})$ & $q_{max}$ \\
+LC3 & $a_{max}$ & rail exit & $\arctan(w/v_{rail})$ & rail exit \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section{Normal force: Barrowman}
 Each component makes a normal force $N_i = q\,A_{ref}\,C_{N\alpha,i}\,\alpha$ at its own centre of pressure
@@ -358,25 +441,35 @@ push the tail sideways; the inertia of the heavy nose/e-bay and motor resists.}
 
 \section{\texorpdfstring{From forces to $P$, $V$, $M$}{From forces to P, V, M}}
 The rocket is treated as a rigid body in equilibrium with its inertia (\Hy{11}). Each piece of mass $\mathrm{d}m$ at
-$x$ needs a force $\mathrm{d}m\,(a + g_0)$ along the axis and $\mathrm{d}m\,(a_y + \ddot\theta\,(x - x_{CG}))$ across it,
-where $a_y = \sum N_i / m$ is the lateral acceleration and $\ddot\theta = \sum N_i (x_i - x_{CG}) / I$ the angular
-acceleration produced by the normal forces. Cutting at $x$:
+$x$ needs a force $\mathrm{d}m\,(a + g)$ along the axis and $\mathrm{d}m\,(a_y + \ddot\theta\,(x - x_{CG}))$ across it,
+where $N_i = q\,A_{ref}\,C_{N\alpha,i}\,\alpha$ is the normal force of component $i$ (previous section) acting at its
+CP $x_i$, $a_y = \sum N_i / m$ is the lateral acceleration and $\ddot\theta = \sum N_i (x_i - x_{CG}) / I$ the angular
+(pitch) acceleration they produce. Cutting at $x$:
 \begin{align*}
-P(x) &= \sum_{\text{ahead of } x} \big[m_i (a + g_0) + D_i\big] - F_b\,[x_b < x] \\
-V(x) &= \sum_{x_i < x} N_i - \int_0^x \mu(\xi)\,\big[a_y + \ddot\theta\,(\xi - x_{CG})\big]\,\mathrm{d}\xi, \qquad
-M(x) = \int_0^x V\,\mathrm{d}\xi
+P(x) &= \sum_{\text{ahead of } x} \big[m_i (a + g) + D_i\big] - F_b\,[x_b < x] \\
+V(x) &= \sum_{x_i < x} N_i - \int_0^x \mu(\xi)\,\big[a_y + \ddot\theta\,(\xi - x_{CG})\big]\,\mathrm{d}\xi \\
+M(x) &= \int_0^x V\,\mathrm{d}\xi
 \end{align*}
+The sums are cumulative from the nose on a 1~mm grid.
 $\mu$ is the mass per unit length (each weighed part spread over its length), $D_i$ the drag of the pieces ahead
 (OpenRocket drag breakdown), $F_b$ the push of the motor on the bulkhead at $x_b$ = 710~mm: the thrust minus what the
 motor needs to accelerate itself (\Hy{2}). Because the whole rocket is in equilibrium, $V$ and $M$ return exactly to
-zero at the tail — a check the tests make for every case.
+zero at the tail — a check the tests make for every case. For a feel of the size: at J5 in LC2, $M$ =
+\MfiveLCtwo~N\,m gives $2M/(n r)$ ≈ \FfiveLCtwo~N on the most loaded screw (chapter~\ref{ch:joints}); with the factor
+\SF{} that is about 22~N against the 34~N the outer wall holds.
 
-\begin{figure}[p]\centering
-\includegraphics[width=0.92\linewidth]{figures/loads_LC1.pdf}\\[0.6em]
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/loads_LC1.pdf}
+\caption{LC1 (boost): axial force — compression up to the thrust face at 710~mm, tension below it. $V = M = 0$
+($\alpha = 0$).}
+\label{fig:loads-lc1}
+\end{figure}
+
+\begin{figure}[H]\centering
 \includegraphics[width=0.92\linewidth]{figures/loads_LC2.pdf}
-\caption{Load diagrams for LC1 (boost: compression up to the thrust face at 710~mm, tension below it; no bending)
-and LC2 (maximum $q$ + gust: the largest bending, \MmaxTwoA~N\,m, in the e-bay and at the separation joint).}
-\label{fig:loads12}
+\caption{LC2 (maximum $q$ + gust): the bending moment has two lobes, +\MposTwoA~N\,m in the lower e-bay (x ≈
+\MposxTwoA) and \MnegTwoA~N\,m at the upper-fin root (x ≈ \MnegxTwoA, between J8 and J9: no joint there).}
+\label{fig:loads-lc2}
 \end{figure}
 
 \begin{figure}[H]\centering
@@ -393,45 +486,84 @@ and LC2 (maximum $q$ + gust: the largest bending, \MmaxTwoA~N\,m, in the e-bay a
 \begin{inshort}
 Every screwed joint is checked for seven failure modes. In flight all margins are positive; the lowest is the outer
 wall bearing at J5 (MS \MSfiveLCtwo, LC2). The separation joint J6 holds by friction only: its tension load in flight
-is small.
+is small (≈ \JsixTension~N) but friction is the one thing that holds it.
 \end{inshort}
 
 \section{Allowables of the printed material}
-The data sheet gives the strength of test bars printed at 100~\% infill and annealed. Lorenzo's parts are printed
-with 15~\% infill and 2 walls, not annealed, and loaded across the layers. The design allowable is therefore
-(\Hy{15}, \Hy{16}):
+The strengths come from the manufacturer's data sheets, kept in \file{docs/references/}: \emph{Bambu ASA-CF Technical
+Data Sheet V1.0} (\url{https://store.bblcdn.com/s7/default/44b0a48ab1d84e819647c980eb179ae9/Bambus_ASA-CF_Technical_Data_Sheet.pdf})
+and \emph{Bambu PETG-CF Technical Data Sheet V3.0} (\url{https://store.bblcdn.com/626e4f424bf345ae965ad0ddfcaf2459.pdf}),
+both accessed 24 November 2026. Their test bars are printed at 100~\% infill, then annealed and dried (ASA-CF 80~°C
+12~h, PETG-CF 65~°C 8~h). The sheets do not say what the ± means (standard deviation or range), how many specimens
+were tested, or how the XY bars were oriented; the ASA-CF sheet also gives two different print temperatures
+(table 220/35~°C, footnote 275/90~°C). Lorenzo's parts are not annealed and are loaded across the layers. The design
+allowable is therefore (\Hy{15}, \Hy{16}):
 \[ \sigma_{allow} = (\bar\sigma - 2 s)\times k_p , \qquad k_p = \kprint , \]
-with $\bar\sigma$ the data-sheet mean and $s$ its scatter (taken as one standard deviation). Shear and bearing
-allowables follow from the tensile one.
+with $\bar\sigma$ the data-sheet mean and $s$ its scatter. What each factor covers, and how sure it is:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{l X X l}
+\toprule
+Factor & What it covers & Basis & Replaced by \\
+\midrule
+$-2s$ & scatter between specimens & data-sheet ± taken as one standard deviation (not stated); mean $- 2s$ ≈ the lower
+2.5~\% of a normal distribution. Sample count unknown: not a statistical A/B-basis value & T1, T3 \\
+$k_p = \kprint$ & no annealing; Lorenzo's settings vs the test bars & engineering judgement, \emph{not} derived from
+data. The joint checks load the solid perimeters (and the walls are solid, \Hy{17}), so $k_p$ does not have to cover
+the 15~\% infill there; it matters for the insert bosses and the bulkhead & T1--T3 \\
+$\tau = 0.58\,\sigma$ & shear from tension & von Mises, an isotropic rule applied to a layered material; the shear
+between layers could differ & T2 \\
+$\sigma_{br} = 1.2\,\sigma$ & bearing (a pin pressing on a hole) & assumption: for plastics bearing ≈ compressive
+strength ≈ 1.0--1.5 × tensile & T1, T2 \\
+\bottomrule
+\end{tabularx}
+\end{center}
 
 \input{generated/allowables}
 
 \section{How a screwed joint carries load}
-In compression the parts bear on each other (\Hy{1}). In tension and bending, the screws do the work (\Hy{18}): the
-most loaded screw of the ring of $n$ = 8 screws at radius $r$ = 29~mm carries
+In compression the parts bear on each other (\Hy{1}). In tension and bending, the screws do the work (\Hy{18}). The
+screws are radial, so an axial load on the joint loads them in \emph{shear}: each screw shank is pushed sideways by
+the wall of the outer part and pushes back on the insert in the inner part. Under a moment $M$ the joint rotates
+about its neutral axis, and each screw takes a force proportional to its distance $y_i$ from that axis:
+$F_i = M y_i / \sum y_j^2$. For $n$ screws evenly spaced on a circle of radius $r$, $\sum y_j^2 = n r^2/2$, so the
+most loaded screw ($y = r$) carries
 \[ F = \frac{P_t}{n} + \frac{2M}{n\,r} \]
-($P_t$ = tension of the joint, $M$ = bending moment; the factor 2 comes from $\sum r_i^2 = n r^2/2$ for screws evenly
-spaced on a circle). This screw force is then checked in five ways:
+($P_t$ = tension of the joint; $n$ = 8, $r$ = 29~mm). The worst orientation is a bending plane through a screw;
+between two screws the force is × cos 22.5° = 0.92. This is a bound: the coupling carries part of the moment in
+parallel (\Hy{18}), and with the end faces in contact the joint pivots on the compressed edge rather than on the axis,
+which would give $M/(6r)$ instead of $M/(4r)$ on the worst screw. The screw force is then checked in five ways (the
+outer part is a 2~mm wall: 0.8~mm straight Ø2.2 hole + 1.2~mm countersink; the insert sits in the inner part; the
+screw is $e$ = 3.75~mm from the end of the outer part):
 \begin{description}[style=nextline,leftmargin=1.2em,itemsep=2pt]
 \item[M2 screw shear] $F \le 0.6\,\sigma_y A_s$ (A2-70 stainless assumed, $A_s$ = 2.07~mm²): \AllowScrew~N.
 \item[Outer wall bearing] the screw shank pushes on the wall of the outer part: $F \le d\,t_b\,\sigma_{br,z}$ with
 $d$ = 2~mm, $t_b$ = 0.8~mm of straight hole (\Hy{19}): \AllowBearOuter~N.
 \item[Outer wall tear-out] the screw pushes a block of wall out toward the part end along two shear planes:
-$F \le 2\,(e - d/2)\,t\,\tau_z$, $e$ = 3.75~mm, $t$ = 0.8 + 0.6~mm: \AllowTearOuter~N.
-\item[Insert bearing / tear-out] the same in the inner part, around the Ø3.2 insert (3~mm long): \AllowInsBear~N and
-\AllowInsTear~N for J5. The oversize Ø3.1 holes (J7--J10) get a factor 0.6 (the knurls barely bite; test T2).
+$F \le 2\,(e - d/2)\,t\,\tau_z$, $e$ = 3.75~mm, $t$ = 0.8 + 0.6~mm (the straight part plus half of the 1.2~mm
+countersink): \AllowTearOuter~N.
+\item[Insert bearing / tear-out] the same in the inner part, around the Ø3.2 insert. The inserts are 2.5, 3 or
+4~mm long and the length of each part was not recorded: the shortest, 2.5~mm, is assumed everywhere (capped by the
+hole depth): \AllowInsBear~N and \AllowInsTear~N for J5. The oversize Ø3.1 holes (J7--J10) get a factor 0.6 (same
+insert, the knurls bite less; test T2).
 \end{description}
 Two more checks do not go through the screws: the \textbf{contact bearing} of the end faces under compression
 ($\sigma = P/A_{contact}$) and the \textbf{coupler fit pressure}: the shear and moment carried by the contact of the
-7.5~mm coupling, $p = 6M/(D L^2) + V/(D L)$ (a rigid spigot of diameter $D$ and length $L$ rocking in its bore).
+7.5~mm coupling, $p = 6M/(D L^2) + V/(D L)$. The transverse shear $V$ goes through this contact, not through the
+screws. The formula assumes a rigid spigot of diameter $D$ and length $L$ in its bore with no clearance (true: the
+couplings are a snug fit) and a pressure varying linearly along $L$; its moment about the centre of the fit is
+$p_{max} D L^2/6$, hence the $6M/(DL^2)$ term.
 
 \begin{example}{Worked example: J5, outer wall bearing, LC2}
 At J5 (screw row x = 343.75~mm) LC2 gives $M$ = \MfiveLCtwo~N\,m and a small tension $P_t$ = \PtfiveLCtwo~N
 (Table~\ref{tab:joint-loads}). The most loaded screw:
 $F = \PtfiveLCtwo/8 + 2 \times \MfiveLCtwo / (8 \times 0.029) = \FfiveLCtwo$~N.
 The wall allows $2.0 \times 0.8 \times \BearZ = \AllowBearOuter$~N. Margin:
-$\text{MS} = \AllowBearOuter / (1.5 \times \FfiveLCtwo) - 1 = \MSfiveBear$.
+$\text{MS} = \AllowBearOuter / (1.5 \times \FfiveLCtwo) - 1 = \MSfiveBear$. The same screw force against all five
+modes (Table~\ref{tab:j5-example}): the outer wall is the weak point by far.
 \end{example}
+
+\input{generated/j5_example}
 
 \input{generated/joints_ms}
 
@@ -440,9 +572,21 @@ $\text{MS} = \AllowBearOuter / (1.5 \times \FfiveLCtwo) - 1 = \MSfiveBear$.
 The e-bay joints (J3--J5) carry the largest bending moment and have the lowest margins.
 
 \section{The separation joint J6}
-J6 has no screws (\Hy{5}). Its 25~mm fit carries the bending as a contact pressure, with a large margin. In the
-coast the aft half (with the fins) decelerates more than the front half, so the joint is pulled apart a little; the
-required holding force is compared with an assumed friction of 5~N (to be tested by hanging weights on the aft half).
+J6 has no screws (\Hy{5}). Its 25~mm fit carries the bending as a contact pressure, $p = 6M/(D L^2) + V/(D L)$ with
+$D$ = 56~mm and $L$ = 25~mm, against $\sigma_{br,xy}$ = \BearXY~MPa (the radial pressure acts in the layer plane):
+a large margin. Its compression limit (contact bearing of the Ø60/56 ring end face, 364~mm² × $\sigma_{br,z}$) is a
+local crushing limit, large because compression never sizes this airframe; the real compression limit is shell
+buckling (chapter~\ref{ch:rods}).
+
+\textbf{Why J6 is in tension in the coast.} If each half flew alone it would decelerate by its own drag over its own
+mass, plus $g$. The aft half carries most of the drag (fins, boat-tail, base) on a smaller share of the mass, so it
+decelerates more (Table~\ref{tab:j6-halves}) and pulls away from the front half. The joint holds them together with
+$P_{J6} = D_{front} - (m_{front}/m)\,D_{tot}$ ≈ \JsixTension~N. Burnout is a sudden step (thrust → 0), so the load is
+applied suddenly: a dynamic factor up to ≈ 2 is possible. The holding force is friction only, assumed 5~N. Lorenzo
+checked that J6 holds the aft half when the rocket is lifted by the front half (≈ 4.5~N); a weight test will give
+the real value (chapter~\ref{ch:tests}).
+
+\input{generated/j6_halves}
 
 \input{generated/j6}
 
@@ -450,37 +594,83 @@ required holding force is compared with an assumed friction of 5~N (to be tested
 \chapter{Rods, walls, e-bay and the thrust bulkhead}\label{ch:rods}
 
 \begin{inshort}
-The airframe sections, the carbon rods, the e-bay and the bulkhead the motor pushes on all have large margins in
-flight. The only tight item is an assembly limit: the M3 bar screws can be tightened to about 610~N (with a Ø7
-washer) before the head dents the printed closure; the assumed 500~N preload leaves MS \MSheads.
+The airframe sections, the carbon rods, the e-bay bar lines and the thrust bulkhead hold in flight; the bulkhead,
+an annular plate, has the smallest margin (MS \MSbulk). The tight item is an assembly limit: the e-bay bars bottom in
+the closures, and the bar end bears on a small ring of the closure floor that holds about \PreFloor~N — the bar
+screws must be tightened snug (≈~\Preload~N), not hard.
 \end{inshort}
 
 \section{Bending of the airframe: shell and rods}
-Aft of the parachute seat the printed shell and the carbon rods bend together; each takes a share of the moment in
-proportion to its stiffness $EI$ (\Hy{3}). With $E$ of carbon about 60 times that of the printed shell, the rods take
-\RodShareBay--\RodShareFin~\% of the bending (Figure~\ref{fig:share}). The checks use two bounds (\Hy{20}): the shell
-alone carries everything ($\sigma = M c/I \pm P/A$, tension side against layer adhesion, compression side against
-local buckling $\sigma_{cr} = 0.3 \times 0.6\,E t/R$), and the rods alone carry everything. Both hold with large
-margins.
+Aft of the parachute seat the printed shell and the carbon rods bend together (\Hy{3}). How the moment is shared
+depends on how well the rods are tied to the shell:
+\begin{itemize}[nosep]
+\item \textbf{fully bonded} (the rods stretch and shorten with the shell, as if glued): each rod works at its distance
+from the axis, and with $E$ of carbon about 60 times that of the printed shell the rods take \RodShareBay--\RodShareFin~\%
+of the moment away from the joints, down to \RodShareMin~\% at J7/J8 where the coupling makes the shell thicker;
+\item \textbf{free to slide} (no axial force reaches them): each rod only bends about its own axis and takes
+\RodShareUnbMin--\RodShareUnbMax~\%.
+\end{itemize}
+The rods sit in tight holes but are not glued; axial force reaches them only by friction along the channel and, in
+compression, by bearing on the closed end holes (the real rods are cut slightly shorter than the channel). The real
+share lies between the two curves of Figure~\ref{fig:share} and is not known. The checks do not depend on it: each
+path is checked as if it carried the whole moment (\Hy{20}) — the shell ($\sigma = M c/I \pm P/A$, tension side
+against layer adhesion, compression side against local buckling $\sigma_{cr} = 0.3 \times 0.6\,E t/R$) and the rods.
+Both hold with large margins. Where the rods really help — at the joints J7--J11, which they cross like dowels,
+carrying shear and part of the moment past the coupling — is not counted anywhere in this report (chapter~\ref{ch:joints}
+gives the whole moment to the screws); quantifying it would need the friction of the rods (FEM or test).
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.9\linewidth]{figures/bending_share.pdf}
-\caption{Share of the bending moment carried by the 4 carbon rods along the aft airframe (by stiffness, \Hy{3}).}
+\caption{Share of the bending moment carried by the 4 carbon rods along the aft airframe, by stiffness: rods fully
+bonded to the shell (upper bound) and free to slide (lower bound, \Hy{3}).}
 \label{fig:share}
 \end{figure}
 
 \section{E-bay}
-The e-bay half-shells are joined only at their ends (\Hy{8}). In the plane of the bars, the bars carry the bending;
-in the other plane, the half-shells do, either working together (upper bound of stiffness) or as two independent
-halves (lower bound). The bars also carry the preload of the M3 screws, assumed 500~N each (``tightened firmly''):
-their margin is MS \MSbars. That preload is limited by the M3 head pressing on the printed closure: with the Ø7
-washer the closure takes about 610~N (MS \MSheads{} at 500~N, safety factor 1 for an assembly load); without the
-washer only ≈ 300~N.
+The e-bay half-shells are joined only at their ends; the two bar lines (bar -- threaded rod -- standoff -- threaded
+rod -- bar) run from \file{upper_closure} to \file{lower_closure} and bottom in their pockets (\Hy{8}).
+\textbf{In flight}, in the plane of the bars the bar lines carry the bending: one bar in tension, the other in
+compression, $\pm M/(2r)$. In the other plane the bars sit on the neutral axis ($I$ ≈ 50~mm⁴, negligible) and the
+half-shells carry the bending, either working together (upper bound of stiffness) or as two independent halves
+(lower bound). The bars, the threaded rods (stress area 5.03~mm², stainless A2-70) and the thread engagement (12.5~mm
+in the bar, 2.5~mm per side in the standoff) all have large margins; the bars' alloy is unknown (bought anodized,
+RoHS), so its strength is taken as 110~MPa, the low end of common tube alloys.
+
+\textbf{At assembly} the M3 screw force $F_0$ squeezes the closure floor between the washer and the bar end; the
+half-shells receive only $S \le F_0$ (\Hy{8}). Three printed contacts limit $F_0$:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{X r r}
+\toprule
+Contact & area & holds about \\
+\midrule
+bar end (ring Ø3.5--5) on the closure floor & 10.0~mm² & \PreFloor~N \\
+head + Ø7 washer on \file{lower_closure} (only the 3 solid perimeters around the Ø3.5 hole) & 18.8~mm² & \PreLowHead~N \\
+head + Ø7 washer on \file{upper_closure} (solid) & 28.9~mm² & \PreUpHead~N \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The design preload is therefore an \textbf{assembly rule}: tighten until the bar is seated, then a small turn —
+about \Preload~N, ≈ 0.09~N\,m — and re-tighten before each flight, because ASA slowly creeps under a sustained
+pressure. MS at \Preload~N: \MSfloor{} (bar end, safety factor 1 for an assembly load). The v1 assumption of a
+"firmly" tightened screw (\PreloadFirm~N) would crush the floor under the bar end on paper (the allowable is
+conservative, 1.2 × the across-layer tensile strength with the knock-downs, not a measured compressive strength):
+worth a look at the floors at the next disassembly. The minimum preload is small: it only has to keep the bars
+seated (≈ 45~N per bar in flight with the factor 1.5, plus the recovery load if it goes through the bars,
+chapter~\ref{ch:recovery}). The half-shell compression check uses the closed-cylinder buckling stress, which is only
+indicative for an open half-shell; at these stresses (bound \Preload~N per bar) it does not matter.
 
 \section{Thrust bulkhead and motor tube}
-The motor case (Ø35/31) pushes a ring load on the 5~mm \file{upper_retainer} bulkhead, simply supported at its rim
-(\Hy{9}). Plate bending (Roark), with the bulkhead taken as two 0.6~mm solid skins and a 15~\% core, gives MS
-\MSbulk; punching shear is also fine. The 0.9~mm motor tube only carries the sideways inertia of the motor in LC2.
+The motor case (Ø35/31) pushes a ring load on the 5~mm \file{upper_retainer} bulkhead (\Hy{9}). The bulkhead has a
+Ø15 central hole: it is an annular plate, simply supported at its rim, with a free inner edge. Its largest moment is
+the hoop moment at the hole edge, about twice that of a solid plate under the same load (axisymmetric plate theory;
+the solid case reproduces Roark's formula). The bulkhead is modelled as two 0.6~mm solid skins and a 15~\% core; the
+skins work in tension and compression, so they are checked against the tensile strength $\sigma_{t,xy}$, not the
+bending strength of a solid bar: MS \MSbulk. Conservative: the rim is partly clamped by the rings above and below,
+and the 2 solid perimeters at the hole edge carry the hoop moment where it peaks; the rod holes near the rim are
+not modelled. Punching shear is fine. The 0.9~mm motor tube only carries the sideways inertia of the empty motor case
+in LC2 (a few kPa).
 
 \input{generated/walls}
 
@@ -488,25 +678,45 @@ The motor case (Ø35/31) pushes a ring load on the 5~mm \file{upper_retainer} bu
 \chapter{Fins}\label{ch:fins}
 
 \begin{inshort}
-Flutter is the lowest flight margin of the whole rocket: upper fins MS \MSflutUpper, lower fins \MSflutLower. The
-result rests on the fins' shear modulus $G$, the most uncertain input — test T4 measures it. Root bending is fine.
+Root bending is fine. Flutter is not, for the G154: with the shear modulus assumed for the printed fins the upper
+fins flutter at \VfUpper~m/s, the lower ones at \VfLower~m/s; against \Vmax~m/s and the factor 1.5 on speed the
+margins are \MSflutUpper{} and \MSflutLower. The criterion holds up to ≈~\VflutLim~m/s, so the F35 (\VfF~m/s) is far
+inside it. The result rests on $G$, the least certain input: it will be re-evaluated after the real motor tests
+(test T4 measures $G$).
 \end{inshort}
 
 \section{Flutter}
-The NACA TN~4197 formula, as simplified by Martin and widely used in amateur rocketry (\Hy{22}):
-\[ V_f = a \sqrt{\dfrac{G}{\dfrac{1.337\,AR^3\,P\,(\lambda + 1)}{2\,(AR + 2)\,(t/c)^3}}} \]
-$a$ = speed of sound, $P$ = air pressure (both at the altitude of maximum speed, ≈ 64~m), $AR$ = span²/area of one
-fin, $\lambda$ = tip/root chord, $t/c$ = thickness/root chord (3~mm fins). $G$ and $P$ in the same unit.
+Martin's formula from NACA TN~4197 (1958), widely used in amateur rocketry (\Hy{22}):
+\[ \left(\frac{V_f}{a}\right)^2 = \frac{G}{\dfrac{39.3\,AR^3}{(t/c)^3\,(AR + 2)}\cdot\dfrac{\lambda + 1}{2}\cdot\dfrac{P}{P_0}}
+\quad\Longleftrightarrow\quad
+V_f = a \sqrt{\dfrac{G}{\dfrac{1.337\,AR^3\,P\,(\lambda + 1)}{(AR + 2)\,(t/c)^3}}} \]
+$a$ = speed of sound, $P$ = air pressure (both at the altitude of maximum speed, ≈ 64~m), $P_0$ = 14.696~psi, $AR$ =
+span²/area of one fin, $\lambda$ = tip/root chord, $t/c$ = maximum thickness / root chord (3~mm fins); in the second
+form $G$ and $P$ are in the same unit and $1.337 = 39.3/14.696/2$. The form printed in Apogee \emph{Peak of Flight}
+291 (and used in v1 of this report) has an extra factor 2 in the denominator — the ½ of $(\lambda+1)/2$ applied
+twice — and gives a flutter speed $\sqrt2$ too high; the correction is in \emph{Peak of Flight} 615.
+
+The formula is written for a flat plate of thickness $t$. The fins are a NACA 00xx airfoil (Rocket WB, maximum
+thickness 3~mm at 30~\% of the chord; checked on the CAD): their torsion constant $J = \tfrac13\int t^3\,\mathrm{d}x$
+is \Jratio{} times that of a flat plate of the same maximum thickness, and the flutter speed scales with
+$\sqrt{GJ}$. The 3~mm is the CAD (and \file{.ork}) maximum thickness, also measured on the printed fins; the CAD fins
+are enlarged on purpose so that the slicer's loss on the thin edges leaves the design planform, and those edges
+contribute almost nothing to $J$. The root is clamped: the fins lock into their sockets with no play.
 
 The fins are printed standing, so twisting them shears the layers against each other: $G$ is taken from the
 across-layer modulus, $G = E_z k_p / (2(1+\nu))$ = \Gfin~MPa. This gives $V_f$ = \VfUpper~m/s (upper fins) and
-\VfLower~m/s (lower), against $V_{max}$ = \Vmax~m/s. With the in-plane modulus ($G$ = \Gxy~MPa) $V_f$ would be about
-50~\% higher. The criterion $V_f \ge 1.5\,V_{max}$ is met as long as $G \ge$ \Gneeded~MPa.
+\VfLower~m/s (lower), against $V_{max}$ = \Vmax~m/s: margin \MSflutUpper{} on speed, \MSflutUpperQ{} on $q$. The
+criterion $V_f \ge 1.5\,V_{max}$ needs $G \ge$ \Gneeded~MPa for the G154. Fins printed flat would twist within their
+layers ($G$ from the in-plane modulus, \Gxy~MPa, $V_f$ about 50~\% higher), at the cost of a stepped airfoil surface;
+Lorenzo will decide after the motor tests, when the real maximum speed is known.
 
 \section{Root bending and socket}
-Each fin set's normal force (Barrowman, at the LC2 or LC3 angle) is taken by the two fins perpendicular to the flow,
-acting at the spanwise centre of area. The root section (an airfoil, $I \approx 0.036\,c\,t^3$) is checked against the
-across-layer bending strength of PETG-CF, and the tab against the socket walls of ASA-CF as a contact couple.
+Each fin set's normal force (Barrowman, at the LC2 angle) is taken by the two fins perpendicular to the flow, acting
+at the spanwise centre of area. The root section (an airfoil, $I \approx 0.036\,c\,t^3$) is checked against the
+across-layer bending strength of PETG-CF (the data sheet's Z bars are bent across the layers, as the fin root is),
+and the tab against the socket walls of ASA-CF as a contact couple. At the root the airfoil meets the rectangular
+3~mm tab without a fillet: flush at 30~\% of the chord, with a small step elsewhere, where the airfoil is thin and
+close to the neutral axis — a small stress concentration.
 
 \input{generated/fins}
 
@@ -514,23 +724,43 @@ across-layer bending strength of PETG-CF, and the tab against the socket walls o
 \chapter{Recovery and landing}\label{ch:recovery}
 
 \begin{inshort}
-At a \Vopen~m/s opening the parachute pulls \Fopen~N: several joints and both shock-cord anchors fail the criterion.
-Every item has a maximum opening speed; the lowest is \VlimMin~m/s (\VlimMinItem). Opening near apogee is safe.
-The design opening speed is project D's decision.
+At a nominal opening near apogee (1--6~m/s) the parachute pulls \Fnominal~N or less and every item has a large
+margin. The force grows with $v^2$: every item is given the opening speed at which it reaches its limit. The lowest
+is \VlimMin~m/s (\VlimMinItem, outer wall bearing) — the requirement for project D: \textbf{the canopy must open below
+≈~\VlimMin~m/s}, i.e.\ within about 1.5~s of apogee. Above that the weakest joint tears, not the cord. At the
+\Vopen~m/s fault case (\Fopen~N) several joints and both anchors fail.
 \end{inshort}
 
 \section{Opening force}
 \[ F = \tfrac12 \rho v^2\, C_D\, S\, C_k , \qquad S = \tfrac{\pi}{4}(D^2 - D_{spill}^2) \]
-Ø1~m canopy with a 65~mm spill hole, $C_D$ = 0.8, opening-shock factor $C_k$ = 1.8: the infinite-mass case, in which
-the rocket does not slow down while the canopy inflates — an upper bound for a light rocket (\Hy{21}). At \Vopen~m/s
-(the placeholder for a late opening, ≈ 3~s after apogee) $F$ = \Fopen~N. The force grows with $v^2$: at 10~m/s it is
-only 69~N.
+Ø1~m canopy with a 65~mm spill hole, $C_D$ = 0.8, opening-shock factor $C_k$ = 1.8 (\Hy{21}).
+
+\textbf{What $C_k$ means.} While the canopy inflates (a few tenths of a second) its drag area grows and the rocket
+slows down. In the \emph{infinite-mass} case the payload is so heavy that it does not slow down during inflation: the
+canopy reaches full size at the initial speed and overshoots (it over-inflates and must accelerate the air it
+captures), $C_k$ ≈ 1.5--2. In the \emph{finite-mass} case a light payload slows down a lot during inflation, the peak
+comes before full inflation at a lower speed, and $C_k$ drops below 1. Knacke's mass ratio
+$R_m = \rho\,(C_D S)^{3/2}/m$ compares the air mass the canopy grabs with the payload: $R_m \ll 1$ infinite mass,
+$R_m \gtrsim 1$ finite mass (indicative thresholds). Lyskamm has $R_m$ ≈ \Rm{} (G154 at burnout; \RmF{} with the F35):
+in between, so the real $C_k$ is probably around 1 or less; the elastic shock cord lowers the peak further. $C_k$ = 1.8
+is kept as an upper bound. Every speed limit below scales with $\sqrt{1.8/C_k}$: with $C_k$ = 1 they would be 34~\%
+higher. A better $C_k$, or a measured force, is project D's.
+
+At a nominal opening (6~m/s) $F$ = \Fnominal~N; at 10~m/s 69~N; at the \Vopen~m/s fault case (≈ 3~s after apogee)
+\Fopen~N.
 
 \section{Load path}
 The rocket separates at J6; the shock cord holds both halves (\Hy{7}). Either anchor can see the full force (the
-canopy may snatch on one half while the other cord is slack). Each half accelerates as a rigid body: a joint between
-the anchor and the far end of its half carries the inertia of the mass beyond it, in tension, through the screws
-(the carbon rods are only captured between closed holes: they carry no tension).
+canopy may snatch on one half while the other cord is slack). Each half accelerates as a rigid body with $a = F/m_{half}$:
+a joint between the anchor and the far end of its half carries the inertia of the mass beyond it,
+$T = F\,m_{beyond}/m_{half}$, in tension through the screws (the carbon rods are only captured between closed holes:
+they carry no tension). The force on a joint therefore depends on \emph{where the anchor is}, not on how heavy the half
+is: a heavier half receives the same $F$ and accelerates less. In the upper half the anchor is at the aft end
+(\file{lower_closure_v2}) and J5 is right next to it: 94~\% of the half hangs from J5. In the lower half the anchor
+(\file{low_chute_ret}) is in the middle: the parachute seat ahead of it is pushed (J7 in compression) and only the
+76~\% behind it pulls on J8. With the same strength per screw, J5 is the first to give way, J8 the second. J2--J5
+are checked as if the M2 screws carried the whole tension; the e-bay bar lines are a stiffer parallel path, so this
+is a bound.
 
 \input{generated/recovery_anchors}
 \input{generated/recovery_joints}
@@ -538,14 +768,14 @@ the anchor and the far end of its half carries the inertia of the mass beyond it
 \begin{figure}[H]\centering
 \includegraphics[width=0.92\linewidth]{figures/recovery_vlim.pdf}
 \caption{Largest parachute opening speed each item holds with MS $\ge 0$ (force $\propto v^2$:
-$v_{lim} = 30\sqrt{\text{allowable}/(1.5\,F)}$). For reference: about 10~m/s if the opening is 1~s late, 18--20~m/s
-if 2~s late (OpenRocket).}
+$v_{lim} = 30\sqrt{\text{allowable}/(1.5\,F)}$). Green band: nominal opening at apogee. For reference: about 10~m/s
+if the opening is 1~s late, 18--20~m/s if 2~s late (OpenRocket).}
 \label{fig:vlim}
 \end{figure}
 
 \section{Landing}
-Under the parachute the rocket lands at 5--6~m/s. The fins and the rear transition touch first; the loads depend on
-the ground and the attitude and are not sized here. Experience with model rockets of this size says a fin can break
+Under the parachute the rocket lands at 5--6~m/s, with about ½ × 0.9~kg × 5.5² ≈ 14~J of kinetic energy. The fins and
+the rear transition touch first; the loads depend on the ground and the attitude and are not sized here. Experience with model rockets of this size says a fin can break
 on hard ground; Lorenzo's modular design lets him replace it.
 
 % =====================================================================================================
@@ -553,16 +783,46 @@ on hard ground; Lorenzo's modular design lets him replace it.
 
 \begin{inshort}
 A FEM model (gmsh + CalculiX) of the walls and insert bosses at J5 and J8 confirms the hand checks: negative margins
-at the \Vopen~m/s opening, positive in flight. If the screw bears only on the straight part of its hole, the wall is
-more loaded than the formulas say (bearing ×\FEMbearA--\FEMbearAeight, tear-out shear ×\FEMtearA, plus a tension mode
-across the layers): the lowest flight margin drops from \MSfiveLCtwo{} to \FEMmsTwo.
+at the \Vopen~m/s opening, positive in flight. With the countersunk head seated on its cone (case B, the realistic
+one) J5 is stronger than the hand check says: flight margin \FEMmsTwoB, opening-speed limit \FEMvlimB~m/s. If the
+screw bears only on the straight part of the hole (case A, a lower bound) the wall is more loaded than the formulas say
+(bearing ×\FEMbearA--\FEMbearAeight, tear-out shear ×\FEMtearA, plus a tension mode across the layers): flight
+margin \FEMmsTwo, limit \FEMvlim~m/s. Case B is adopted as the best estimate, case A as the lower bound.
 \end{inshort}
+
+\begin{example}{How to read a finite-element analysis}
+The hand formulas of chapter~\ref{ch:joints} are simple recipes ("force / (diameter × thickness)"). They do not see
+where the stress concentrates — around a hole, at an edge. A finite-element model (FEM) solves the same problem on the
+real shape:
+\begin{enumerate}[nosep,leftmargin=1.4em]
+\item \textbf{Mesh}: the part, taken from the CAD, is divided into hundreds of thousands of small tetrahedra (the
+\emph{elements}), down to 0.1~mm near the hole of interest.
+\item \textbf{Material}: each element gets a stiffness ($E$) and a Poisson's ratio ($\nu$).
+\item \textbf{Boundary conditions}: a face far from the holes is held fixed (the rest of the rocket).
+\item \textbf{Load}: the push of the screw on the hole.
+\item \textbf{Solution}: the solver (CalculiX) finds how every element deforms so that all stay connected and in
+equilibrium, and from the deformations the stress at every point.
+\end{enumerate}
+The model is \emph{linear}: twice the force gives twice the stress, so results are given per newton of screw force and
+multiplied by the force of each load case. In this frame (parts printed standing, layers perpendicular to the rocket
+axis) $\sigma_{zz}$ is the stress that pulls the layers apart, $\tau_z$ the one that slides them over each other, and
+$-\sigma_3$ (the largest compression) is the crushing where the screw presses. A FEM finds stress peaks on spots
+smaller than a printed line; the values are therefore averaged over a 0.4~mm sphere, one extrusion line — a judgement
+(the idea of a "critical distance"), not a measured length; the raw peaks are about 1.5 times higher. The model is run
+with finer and finer meshes until the results stop changing (\emph{convergence}).
+\end{example}
 
 \section{Model}
 The parts with the lowest margins are the outer walls at J5 (e-bay lower half-shell) and J8 (\file{mid_fuselage}), and
 the insert bosses on the inner side of the same joints. Each was cut from the CAD around its screw row, meshed with
 second-order tetrahedra (refined to 0.1~mm at the worst hole) and solved as linear-elastic and isotropic with the
-across-layer properties of ASA-CF (\Hy{23}). The screw is replaced by a bearing pressure on the loaded half of each
+across-layer properties of ASA-CF (\Hy{23}). The modelled walls are solid (the e-bay half-shells and the ends of
+\file{mid_fuselage} are printed with 5 perimeters and no infill; the slicer adds perimeters around every hole), so a
+solid model is right there; it is less exact for the thicker insert bosses, but the loaded material next to the hole
+is perimeters too. (Parts with infill could still be modelled, with a homogenized core of reduced stiffness, separate
+skin and core regions, or the explicit infill — not needed here.) Treating the printed material as isotropic changes
+the stress pattern only mildly: in a problem driven by a given load, stresses depend little on the stiffness. The
+inserts are taken 2.5~mm long, like in the hand checks. The screw is replaced by a bearing pressure on the loaded half of each
 hole (cosine distribution), 1~N per hole; the results scale linearly with the screw force of each load case. Two
 bounds for the outer wall:
 \begin{description}[nosep,leftmargin=1.2em]
@@ -588,15 +848,20 @@ Top: tension across the layers beside the hole; bottom: shear across the layers.
 the pressure peaks where the cosine distribution is highest — and far below it in case B.
 \item \textbf{Tear-out shear}: in case A the shear at the hole flank is \FEMtearA{} times the hand value; the formula
 spreads it over two shear planes, the FEM concentrates it at the hole edge. In case B the formula matches.
-\item \textbf{Tension across the layers beside the hole}: the wall between the holes carries the joint's load across
-the layers; the hand checks do not have this mode. Its margins are close to the bearing ones.
-\item \textbf{Insert bosses}: the shear matches the hand tear-out; the bearing peak is 1.3--1.55 times the hand value
-but the margins stay positive even at \Vopen~m/s. The J8 hand check, with its 0.6 factor for the Ø3.1 hole, remains
-the more conservative.
+\item \textbf{Tension across the layers beside the hole}: the classic stress concentration at the flanks of a loaded
+hole — beside the hole the local stress is 2--3 times the average one ($K_t$ ≈ 2--3). The hand checks have no such
+mode because, on average, the ring of wall between the holes is very strong; but this local peak pulls across the
+layers, the weak direction. Its margins are close to the bearing ones. In Figure~\ref{fig:fem-j5} the black line
+encloses the zone where MS < 0 at \Vopen~m/s.
+\item \textbf{Insert bosses} (2.5~mm inserts): the shear is close to the hand tear-out; the J5 boss reaches MS = 0
+at an opening of about 30~m/s, well above the wall's limit. The J8 hand check, with its 0.6 factor for the Ø3.1 hole,
+remains the more conservative. The bearing value is averaged like the others for the bosses; for the walls the table
+gives the raw peak (conservative).
 \end{itemize}
 Mesh refinement (0.4 → 0.2 → 0.1~mm at the hole): every governing value changes by less than 5~\% on the last step
-(Figure~\ref{fig:fem-ref}). The hand checks were \emph{not} changed; whether to adopt the case-A factors is open
-point 1 in chapter~\ref{ch:open}.
+(Figure~\ref{fig:fem-ref}). \textbf{Decision} (Lorenzo): the countersink is tight and the screw heads visibly seat
+on the cone (\Hy{19}), so case B is the best estimate and case A the lower bound; the hand checks, which lie between
+the two, are kept as they are. Test T1 will confirm it.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/fem_refinement.pdf}
@@ -608,38 +873,46 @@ point 1 in chapter~\ref{ch:open}.
 \chapter{Margin table and motor envelope}\label{ch:margins}
 
 \begin{inshort}
-All checks in one table, weakest first. Under flight loads everything passes. The motor envelope is set by the
-dynamic pressure: $q \le \qlim$~kPa, which means up to about 205--220~Ns total impulse; stability limits a bigger
-motor before the structure does.
+All flight and assembly checks in one table, weakest first; recovery is ranked by opening speed. With the G154 every
+structural check holds in flight; flutter does not (with the assumed $G$). The motor envelope is set, in this order,
+by flutter ($v_{max} \le$ \vlimflut~m/s, pending the motor tests), by the dynamic pressure ($q \le \qlim$~kPa, about
+200~Ns at 154~N average) and by the acceleration through the thrust bulkhead ($k_a$ = \ka). The F35 is well inside
+every limit.
 \end{inshort}
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.95\linewidth]{figures/margins.pdf}
-\caption{The 20 lowest margins of all checks. Every negative margin belongs to the recovery case LC5 (\Vopen~m/s).}
+\caption{The 20 lowest margins of the flight and assembly checks (recovery: Table~\ref{tab:margins-rec} and
+Figure~\ref{fig:vlim}). The two negative ones are the fins' flutter margins on speed.}
 \label{fig:margins}
 \end{figure}
 
 \input{generated/margins}
-\input{generated/margins_flight}
+\input{generated/margins_rec}
 
 \section{Motor envelope}
 A bigger motor scales the loads of each check through one quantity, its \emph{driver}: the acceleration $a$ (LC1, LC3),
 the dynamic pressure $q$ (LC2), or the speed $v$ (flutter). If every load driven by $a$ is multiplied by $k$, a check's
 margin becomes $\text{allowable}/(1.5\,k\,\text{load}) - 1$; the largest $k$ that keeps every margin $\ge 0$ is
 $k = \min(1 + \text{MS})$ over the checks of that driver (a constant part of a load, like the bar preload, is kept
-constant). For flutter the margin is on speed, so $k_q = (1 + \text{MS})^2$.
+constant). For flutter the margin is on speed, so $k_q = (1 + \text{MS})^2$. A $k$ below 1 means the design motor is
+already outside: that is the case of flutter ($k$ = \kv{} on $q$).
 
 \input{generated/envelope}
 
-To translate the limits into motors, the G154 curve was scaled in impulse and average thrust and flown in OpenRocket
-(+200~g, 50~g ballast). Every curve up to ≈ 205--220~Ns stays inside the envelope (Figure~\ref{fig:envelope},
-Table~\ref{tab:sweep}); none comes near the acceleration limit. Above ≈ 175~Ns the stability drops below 1 caliber
-with 50~g of ballast: more ballast or a longer nose would be needed first.
+The acceleration limit is set by the thrust bulkhead: $k_a$ = \ka{} on the force the motor puts on it, i.e.\ a peak
+thrust of about \thrustlim~N for a G154-like motor (\ka{} × its 206~N peak; v1 quoted 1208~N with the solid-plate
+model). To translate the limits into motors, the G154 curve was scaled in impulse and average thrust and flown in
+OpenRocket (+200~g, 50~g ballast; Figure~\ref{fig:envelope}, Table~\ref{tab:sweep}). With the assumed $G$ every
+curve, the G154 included, is above the flutter limit — the open point of chapter~\ref{ch:fins}. Ignoring flutter,
+curves up to about 200~Ns pass at 154~N average; the 300~N-average curves exceed the acceleration limit. Above
+≈ 175~Ns the stability also drops below 1 caliber with 50~g of ballast: more ballast or a longer nose would be needed.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/envelope.pdf}
-\caption{Scaled G154 motors: maximum dynamic pressure against the structural limit (left) and stability at rail exit
-(right), for average thrusts from 100 to 300~N.}
+\caption{Scaled G154 motors: maximum dynamic pressure against the structural limit (left), maximum speed against the
+flutter limit with the assumed $G$ (centre) and stability at rail exit (right), for average thrusts from 100 to
+300~N.}
 \label{fig:envelope}
 \end{figure}
 
@@ -649,50 +922,82 @@ with 50~g of ballast: more ballast or a longer nose would be needed first.
 \chapter{Tests proposed}\label{ch:tests}
 
 \begin{inshort}
-Four simple tests replace the weakest inputs. Print every specimen with the same \file{.3mf} settings as the real
-parts. Each result goes into \file{inputs.py} (confidence ``test'') and the report is regenerated.
+Five simple tests replace the weakest inputs. Print every specimen with the same \file{.3mf} settings as the real
+parts. Each result goes into \file{inputs.py} (confidence ``test'') and the report is regenerated. For the F35 the
+flight margins are large: what matters for \emph{every} flight is the recovery chain, so the tests come in this order.
 \end{inshort}
 
 \begin{description}[style=nextline,leftmargin=1.2em,itemsep=6pt]
-\item[T1 — Joint coupon, pull and bend.] Two short rings joined like a real joint (7.5~mm coupling, 8 M2 screws, real
-insert holes; one coupon with Ø2.6 holes, one with the v1 Ø3.1). Hang weights in steps (or pull with a luggage
-scale) until it fails; note the load and how it failed (screw tearing out of the outer wall, insert pulling out,
-layers splitting). \emph{Changes:} the outer-wall bearing and tear-out allowables of every joint — the modes that
-set the recovery speed limits and the flight margin of J5. Also settles FEM bound A vs B.
-\item[T2 — Single screw in a wall.] One M2 insert in a flat printed strip (2~mm, same walls and infill), screw
-3.75~mm from the edge, loaded toward the edge until it tears out. Cheap: repeat 5 times; once also with a Ø3.1
-hole. \emph{Changes:} the tear-out and insert allowables, the Ø3.1 factor (0.6 assumed), the M2 insert pull-out
-(150~N assumed, used for the G10 aft retainer).
-\item[T3 — Layer adhesion.] Strips printed standing (layers across the strip), broken in three-point bending in a
-vice or with weights. \emph{Changes:} the across-layer strength $\sigma_z$ behind every printed-part allowable (now
-data sheet × \kprint).
-\item[T4 — Fin torsion.] Clamp a spare fin at its root, hang a known weight on a lever at the tip, measure the twist
-angle (a mirror or a long pointer helps). $G = T L / (J \varphi)$ with $J \approx c\,t^3/3$ of the root section.
-\emph{Changes:} $G$ and therefore the flutter speed — the lowest flight margin.
+\item[1 — M3 eye-screw insert pull-out and T1 (recovery chain).] Pull the eye screw out of a spare
+\file{lower_closure_v2}-like print (500~N assumed, glue not counted). \textbf{T1 — Joint coupon, pull and bend:} two
+short rings joined like a real joint (7.5~mm coupling, real insert holes, 2.5~mm inserts; one coupon with Ø2.6
+holes, one with the v1 Ø3.1). With all 8 screws a joint should fail at about 400--900~N (40--90~kg), beyond a luggage
+scale: screw only \textbf{2 of the 8 holes} (same geometry, each screw takes half the load, failure at about
+100--200~N) or use a lever. Note the load and how it failed (screw tearing out of the outer wall, insert pulling out,
+layers splitting) and compare with FEM cases A and B. \emph{Changes:} the outer-wall bearing and tear-out allowables
+of every joint — the modes that set the opening-speed limits and the flight margin of J5.
+\item[2 — T5: closure floor under the bar end (assembly rule).] A coupon printed like \file{lower_closure} (6.5~mm
+floor, Ø3.5 hole), loaded through the end of a Ø5 tube by weights in steps; the estimated limit is about \PreFloor~N
+(21~kg). Look for the ring the tube leaves. Cheaper first step: look at the real floors under the bar ends at the next
+disassembly. \emph{Changes:} the preload limit and the tightening rule.
+\item[3 — T2: single screw in a wall.] One M2 insert in a flat printed strip (2~mm, printed solid like the fuselage
+walls: 5 perimeters), screw 3.75~mm from the edge, loaded toward the edge until it tears out. Cheap: repeat 5 times;
+once also with a Ø3.1 hole and once with the 2-wall middle zone of \file{mid_fuselage}. \emph{Changes:} the tear-out
+and insert allowables, the Ø3.1 factor (0.6 assumed), the M2 insert pull-out (150~N assumed, used for the G10 aft
+retainer).
+\item[4 — T3: layer adhesion.] Strips printed standing (layers across the strip), broken in three-point bending in a
+vice or with weights; ASA-CF, and PETG-CF for the fin root. Optional: an annealed and an as-printed ASA-CF pair.
+\emph{Changes:} the across-layer strengths behind every printed-part allowable (now data sheet × \kprint).
+\item[5 — T4: fin torsion (G154 only, after the motor tests).] Clamp a spare fin at its root, hang a known weight on
+a lever at the tip, measure the twist angle $\varphi$ at the tip (a mirror or a long pointer helps). The fin is a
+tapered NACA airfoil, so do not use the flat-plate $J = c\,t^3/3$ of a single section; instead compute the
+\emph{equivalent flat-plate} shear modulus, which goes straight into the flutter formula:
+\[ G_{eq} = \frac{3\,T}{t^3\,\varphi} \int_0^s \frac{\mathrm{d}z}{c(z)}, \qquad
+\int_0^s \frac{\mathrm{d}z}{c(z)} = \frac{s\,\ln(c_r/c_t)}{c_r - c_t} \]
+($T$ = torque, $s$ = span, $c(z)$ linear from the root chord $c_r$ to the tip chord $c_t$). It includes the airfoil,
+the shear between layers and the print quality in one number. If fins printed flat are considered, test one of each.
+\emph{Changes:} the flutter speed.
 \end{description}
-Also useful and quick: a \textbf{pull test of the M3 eye-screw insert} in \file{lower_closure_v2} (500~N assumed, glue
-not counted) and a \textbf{friction test of the separation fit} J6 (5~N assumed; hang weights on the aft half until
-it slides).
+Also useful and quick: a \textbf{friction test of the separation fit} J6. Lorenzo already checked that it holds the
+aft half when the rocket is lifted by the front (≈ 4.5~N); hang weights on the aft half until it slides to get the
+real value. Not a structural test, but now the input that closes chapter~\ref{ch:margins}: the \textbf{measured thrust
+curve of the real motor} (maximum speed and acceleration → flutter and envelope).
 
 % =====================================================================================================
 \chapter{Open points}\label{ch:open}
 
 \begin{enumerate}[itemsep=4pt]
-\item \textbf{FEM factors for the outer wall.} Adopt the case-A factors in the hand checks (lowest flight MS
-\FEMmsTwo, $k_q$ about 1.64 instead of \kq, $q$ limit about 17.5~kPa instead of \qlim, lowest recovery speed limit
-\FEMvlim~m/s), or take case B (countersink bearing) as realistic? Test T1 decides it.
-\item \textbf{Design opening speed (LC5).} Project D: altimeter logic, backup charge timing. The structure holds an
-opening up to \VlimMin~m/s; a redesign of the weak joints (thicker outer wall at the screw row, longer edge
-distance, more screws) or a shock absorber in the cord raises the limit.
+\item \textbf{FEM factors for the outer wall — decided.} Case B (countersink bearing) is the best estimate, case A
+the lower bound, the hand checks lie between (chapter~\ref{ch:fem}); test T1 confirms.
+\item \textbf{Design opening speed (project D).} The parachute must open below ≈ \VlimMin~m/s (about 1.5~s after
+apogee; altimeter logic, backup charge timing). A refined $C_k$ (mass ratio \Rm, elastic cord) would raise every
+limit by $\sqrt{1.8/C_k}$; a redesign of the weak joints (thicker outer wall at the screw row, longer edge distance,
+more screws) or a shock absorber in the cord would too.
+\item \textbf{Flutter for the G154.} With the corrected formula and the real airfoil, $V_f$ ≈ \VfUpper~m/s: the 1.5
+criterion holds only up to ≈ \VflutLim~m/s. Deferred to the real motor tests (Lorenzo); options: fins printed flat
+(in-plane $G$), or a lower maximum speed from the grain design. F35 and G115 are not affected.
+\item \textbf{Thrust bulkhead.} The annular plate has MS \MSbulk{} and sets the acceleration limit ($k_a$ = \ka).
+\item \textbf{E-bay assembly rule.} Preload ≲ \PreFloor~N (bar end on the closure floor): snug, re-tighten before
+each flight (project F checklist); redesign options for project D: a metal spacer under the bar end, more walls
+around the Ø3.5 hole. Test T5 or an inspection.
 \item \textbf{Washers.} The baseline assumes washers under the eye nut (Ø9) and the bar-screw heads (Ø7); some parts
 need a redesign to fit them.
 \item \textbf{Heat of the motor case} on the 0.9~mm ASA-CF motor tube (softening during and after the burn): not
-analysed.
+analysed. With the F35 the adapter (project M) sits between case and tube.
 \item \textbf{Ejection pressure} on the bulkheads, piston and screws: pass 2, after project D sizes the charge.
-\item \textbf{Assumed values} with no test yet: bar preload (500~N), M3 eye insert pull-out (500~N), separation-fit
-friction (5~N), Ø3.1 insert factor (0.6), knock-down $k_p$ = \kprint.
+\item \textbf{Assumed values} with no test yet: M3 eye-insert pull-out (500~N), M2 insert pull-out (150~N), Ø3.1
+insert factor (0.6), knock-down $k_p$ = \kprint, insert length 2.5~mm everywhere (to be recorded in every redesigned
+part), aluminium bar alloy (110~MPa), J6 friction (≥ 4.5~N checked by hand), bar preload (now only an upper limit,
+\Preload~N by the assembly rule).
 \item \textbf{Stability with a bigger motor}: nose ballast (project I) and the launch-site altitude limit
 (apogee ≈ 600--630~m with the G154).
+\item \textbf{Carbon rods.} Their real share of the bending lies between \RodShareUnbMin--\RodShareUnbMax~\% (free to
+slide) and \RodShareMin--\RodShareFin~\% (fully bonded); their dowel effect at J7--J11 is not counted. FEM or a test
+only if a joint margin becomes decisive.
+\item \textbf{How the closures are printed} (solid or 2 walls + infill) is still to be checked in the slicer; they are
+taken with 2 walls + infill.
+\item \textbf{Coupler vs screws.} Each path is checked alone (a bound); no FEM of the real split unless a joint
+margin becomes decisive (Lorenzo).
 \end{enumerate}
 
 % =====================================================================================================
@@ -701,11 +1006,48 @@ friction (5~N), Ø3.1 insert factor (0.6), knock-down $k_p$ = \kprint.
 
 Confidence levels: \emph{measured} (weighed or measured by Lorenzo), \emph{CAD}, \emph{datasheet}, \emph{literature},
 \emph{simulation} (OpenRocket), \emph{assumed} (engineering assumption, to be replaced by a test when it matters),
-\emph{derived}. Source of every value: \file{scripts/structural/lyskamm_s/inputs.py}.
+\emph{derived}. Source of every value: \file{scripts/structural/lyskamm_s/inputs.py}. The G154 motor data are
+\emph{assumed}: they come from Lorenzo's projected \file{.eng} curve, not from a data sheet, and become
+\emph{measured} after the motor tests. The F35 sits on the bulkhead at x 710 only in the model: with its adapter
+(project M) its real position depends on the adapter. In the mass table the masses are weighed; the positions of the
+parachute and the piston are assumed (from the \file{.ork}). Quantities derived in the text (Knacke's mass ratio,
+the FEM averaging radius, the NACA torsion factor) are listed with their sources where they are used.
 
 \input{generated/inputs_general}
 \input{generated/inputs_materials}
 \input{generated/inputs_configs}
 \input{generated/inputs_masses}
+
+% =====================================================================================================
+\chapter{Changes from v1}\label{app:changes}
+
+v1 (22 November 2026) was reviewed with Lorenzo on 24--25 November 2026; every item has an ID in
+\file{docs/projects/S_structural/report/review_notes.md}. The changes that move numbers:
+\begin{description}[style=nextline,leftmargin=1.2em,itemsep=3pt]
+\item[Flutter formula (C7.1).] The \emph{Peak of Flight} 291 form had an extra factor 2 ($V_f$ $\sqrt2$ too high);
+now Martin's TN~4197 form, checked by a test.
+\item[NACA airfoil (C7.2).] Torsion constant \Jratio{} × the flat plate's (CAD): $V_f$ × 0.69. Upper fins 323 →
+\VfUpper~m/s; flutter now fails the 1.5 criterion for the G154 (deferred to the motor tests).
+\item[LC2 at burnout (C4.8).] The empty motor case (157~g, was 291~g): J5 moment +18~\% (J5 MS 0.85 → \MSfiveLCtwo),
+J6 tension → \JsixTension~N; aft joints lighter.
+\item[PETG-CF data sheet V3.0 (C5.1).] Strengths 15--40~\% lower than the values used in v1 (origin unknown): fin root
+bending margins lower, still large.
+\item[Inserts 2.5~mm (C2.2).] Was 3~mm; insert allowables −17~\%; FEM insert cases re-run (J5 boss MS at 30~m/s
++0.15 → −0.02).
+\item[Thrust bulkhead (C6.5, C6.6).] Annular plate (Ø15 hole, CAD) and skins in tension: MS 7.3 → \MSbulk; it now sets
+the acceleration limit ($k_a$ 5.9 → \ka).
+\item[E-bay (C2.1, C6.7--C6.10).] Bar lines bottom in the closures and run through \file{mid_closure} (threaded rods,
+standoff): new checks (bar-end floor, washer per closure, threaded rods, thread stripping, bar buckling); design
+preload 500 → \Preload~N (assembly rule); recovery bar path MS 0.39 → about $-0.09$.
+\item[Walls (C9.7).] Fuselage walls solid (5 perimeters): shell stresses −14~\%. Rod share given between bonded
+(\RodShareMin--\RodShareFin~\%) and unbonded (\RodShareUnbMin--\RodShareUnbMax~\%) bounds (C6.1).
+\item[Aluminium bars (C6.12).] Alloy unknown: 110~MPa instead of 145~MPa.
+\item[FEM (C9.1).] Case B adopted as the best estimate, case A as the lower bound.
+\item[Motor envelope (C10.1).] $k_a$ 5.86 → \ka, $k_q$ 1.85 → \kq, $k_v$ 2.64 → \kv{} on $q$; flutter governs.
+\end{description}
+Presentation changes: recovery framed around the opening-speed requirement (C8.1), $C_k$ and mass ratio explained
+(C8.2), margin tables split into flight/assembly and recovery (C10.5), new explanations in chapters 1, 4, 5 and 9
+(C1.2, C1.3, C4.5--C4.9, C5.2--C5.5, C9.4--C9.6), figures redrawn (F2.1--F2.3, C4.2, C4.4, C6.3, C8.4, C10.2), tests
+re-ordered and T5 added (C11).
 
 \end{document}

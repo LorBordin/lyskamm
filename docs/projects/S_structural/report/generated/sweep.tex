@@ -1,6 +1,6 @@
-{\footnotesize
+{\scriptsize
 \begin{xltabular}{\linewidth}{r r r r r r r r l}
-\caption{Scaled G154 curves flown in OpenRocket (Sim.java; +200 g, 50 g ballast, 2 m rail). Amber: stability below 1 caliber.}\label{tab:sweep}\\
+\caption{Scaled G154 curves flown in OpenRocket (Sim.java; +200 g, 50 g ballast, 2 m rail). Structure: acceleration and dynamic-pressure limits (red if exceeded); (flutter): $v_{max}$ above the flutter limit $V_f/1.5$ with the assumed $G$ (deferred to the motor tests). Amber stability: below 1 caliber.}\label{tab:sweep}\\
 \toprule
 impulse (Ns) & average (N) & $a_{max}$ (g) & $q_{max}$ (kPa) & $v_{max}$ & Mach & stab. (cal) & apogee (m) & structure \\
 \midrule
@@ -11,39 +11,39 @@ impulse (Ns) & average (N) & $a_{max}$ (g) & $q_{max}$ (kPa) & $v_{max}$ & Mach 
 \endhead
 \bottomrule
 \endlastfoot
-154 & 100 & 11.8 & 9.6 & 126 & 0.37 & \textcolor{tight}{0.95} & 616 & OK \\
-154 & 154 & 18.9 & 10.7 & 132 & 0.39 & 1.02 & 626 & OK \\
-154 & 200 & 24.9 & 11.2 & 136 & 0.40 & 1.10 & 630 & OK \\
-154 & 250 & 31.5 & 11.6 & 138 & 0.41 & 1.14 & 633 & OK \\
-154 & 300 & 38.1 & 11.8 & 139 & 0.41 & 1.19 & 635 & OK \\
-175 & 100 & 11.6 & 11.8 & 139 & 0.41 & \textcolor{tight}{0.82} & 719 & OK \\
-175 & 154 & 18.6 & 13.3 & 148 & 0.43 & \textcolor{tight}{0.99} & 729 & OK \\
-175 & 200 & 24.6 & 14.0 & 152 & 0.45 & 1.02 & 732 & OK \\
-175 & 250 & 31.2 & 14.5 & 154 & 0.45 & 1.04 & 734 & OK \\
-175 & 300 & 37.7 & 14.8 & 156 & 0.46 & 1.10 & 735 & OK \\
-200 & 100 & 11.3 & 14.5 & 155 & 0.46 & \textcolor{tight}{0.80} & 837 & OK \\
-200 & 154 & 18.3 & 16.5 & 165 & 0.49 & \textcolor{tight}{0.88} & 844 & OK \\
-200 & 200 & 24.2 & 17.5 & 170 & 0.50 & \textcolor{tight}{0.94} & 846 & OK \\
-200 & 250 & 30.7 & 18.2 & 173 & 0.51 & \textcolor{tight}{0.95} & 846 & OK \\
-200 & 300 & 37.3 & 18.7 & 175 & 0.52 & \textcolor{tight}{0.97} & 847 & OK \\
-225 & 100 & 11.1 & 17.2 & 169 & 0.50 & \textcolor{tight}{0.70} & 948 & OK \\
-225 & 154 & 17.9 & 19.9 & 181 & 0.53 & \textcolor{tight}{0.78} & 950 & \textcolor{fail}{over q} \\
-225 & 200 & 23.8 & 21.2 & 187 & 0.55 & \textcolor{tight}{0.83} & 950 & \textcolor{fail}{over q} \\
-225 & 250 & 30.3 & 22.1 & 191 & 0.56 & \textcolor{tight}{0.91} & 950 & \textcolor{fail}{over q} \\
-225 & 300 & 36.7 & 22.8 & 194 & 0.57 & \textcolor{tight}{0.90} & 950 & \textcolor{fail}{over q} \\
-250 & 100 & 10.9 & 19.9 & 182 & 0.54 & \textcolor{tight}{0.60} & 1051 & \textcolor{fail}{over q} \\
-250 & 154 & 17.6 & 23.2 & 196 & 0.58 & \textcolor{tight}{0.76} & 1049 & \textcolor{fail}{over q} \\
-250 & 200 & 23.4 & 24.9 & 203 & 0.60 & \textcolor{tight}{0.79} & 1047 & \textcolor{fail}{over q} \\
-250 & 250 & 29.8 & 26.1 & 208 & 0.61 & \textcolor{tight}{0.79} & 1045 & \textcolor{fail}{over q} \\
-250 & 300 & 36.2 & 27.0 & 211 & 0.62 & \textcolor{tight}{0.81} & 1043 & \textcolor{fail}{over q} \\
-275 & 100 & 10.6 & 22.5 & 194 & 0.57 & \textcolor{tight}{0.54} & 1148 & \textcolor{fail}{over q} \\
-275 & 154 & 17.3 & 26.6 & 210 & 0.62 & \textcolor{tight}{0.63} & 1140 & \textcolor{fail}{over q} \\
-275 & 200 & 23.0 & 28.7 & 218 & 0.64 & \textcolor{tight}{0.64} & 1135 & \textcolor{fail}{over q} \\
-275 & 250 & 29.3 & 30.2 & 223 & 0.66 & \textcolor{tight}{0.74} & 1131 & \textcolor{fail}{over q} \\
-275 & 300 & 35.7 & 31.4 & 227 & 0.67 & \textcolor{tight}{0.72} & 1128 & \textcolor{fail}{over q} \\
-300 & 100 & 10.4 & 25.0 & 205 & 0.60 & \textcolor{tight}{0.44} & 1240 & \textcolor{fail}{over q} \\
-300 & 154 & 16.9 & 29.8 & 223 & 0.66 & \textcolor{tight}{0.53} & 1224 & \textcolor{fail}{over q} \\
-300 & 200 & 22.6 & 32.4 & 232 & 0.68 & \textcolor{tight}{0.62} & 1216 & \textcolor{fail}{over q} \\
-300 & 250 & 28.9 & 34.3 & 238 & 0.70 & \textcolor{tight}{0.60} & 1209 & \textcolor{fail}{over q} \\
-300 & 300 & 35.1 & 35.7 & 243 & 0.71 & \textcolor{tight}{0.69} & 1204 & \textcolor{fail}{over q} \\
+154 & 100 & 11.8 & 9.6 & 126 & 0.37 & \textcolor{tight}{0.95} & 616 & OK \textcolor{tight}{(flutter)} \\
+154 & 154 & 18.9 & 10.7 & 132 & 0.39 & 1.02 & 626 & OK \textcolor{tight}{(flutter)} \\
+154 & 200 & 24.9 & 11.2 & 136 & 0.40 & 1.10 & 630 & OK \textcolor{tight}{(flutter)} \\
+154 & 250 & 31.5 & 11.6 & 138 & 0.41 & 1.14 & 633 & OK \textcolor{tight}{(flutter)} \\
+154 & 300 & 38.1 & 11.8 & 139 & 0.41 & 1.19 & 635 & \textcolor{fail}{over a} \textcolor{tight}{(flutter)} \\
+175 & 100 & 11.6 & 11.8 & 139 & 0.41 & \textcolor{tight}{0.82} & 719 & OK \textcolor{tight}{(flutter)} \\
+175 & 154 & 18.6 & 13.3 & 148 & 0.43 & \textcolor{tight}{0.99} & 729 & OK \textcolor{tight}{(flutter)} \\
+175 & 200 & 24.6 & 14.0 & 152 & 0.45 & 1.02 & 732 & OK \textcolor{tight}{(flutter)} \\
+175 & 250 & 31.2 & 14.5 & 154 & 0.45 & 1.04 & 734 & OK \textcolor{tight}{(flutter)} \\
+175 & 300 & 37.7 & 14.8 & 156 & 0.46 & 1.10 & 735 & \textcolor{fail}{over a} \textcolor{tight}{(flutter)} \\
+200 & 100 & 11.3 & 14.5 & 155 & 0.46 & \textcolor{tight}{0.80} & 837 & OK \textcolor{tight}{(flutter)} \\
+200 & 154 & 18.3 & 16.5 & 165 & 0.49 & \textcolor{tight}{0.88} & 844 & OK \textcolor{tight}{(flutter)} \\
+200 & 200 & 24.2 & 17.5 & 170 & 0.50 & \textcolor{tight}{0.94} & 846 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+200 & 250 & 30.7 & 18.2 & 173 & 0.51 & \textcolor{tight}{0.95} & 846 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+200 & 300 & 37.3 & 18.7 & 175 & 0.52 & \textcolor{tight}{0.97} & 847 & \textcolor{fail}{over a, q} \textcolor{tight}{(flutter)} \\
+225 & 100 & 11.1 & 17.2 & 169 & 0.50 & \textcolor{tight}{0.70} & 948 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+225 & 154 & 17.9 & 19.9 & 181 & 0.53 & \textcolor{tight}{0.78} & 950 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+225 & 200 & 23.8 & 21.2 & 187 & 0.55 & \textcolor{tight}{0.83} & 950 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+225 & 250 & 30.3 & 22.1 & 191 & 0.56 & \textcolor{tight}{0.91} & 950 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+225 & 300 & 36.7 & 22.8 & 194 & 0.57 & \textcolor{tight}{0.90} & 950 & \textcolor{fail}{over a, q} \textcolor{tight}{(flutter)} \\
+250 & 100 & 10.9 & 19.9 & 182 & 0.54 & \textcolor{tight}{0.60} & 1051 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+250 & 154 & 17.6 & 23.2 & 196 & 0.58 & \textcolor{tight}{0.76} & 1049 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+250 & 200 & 23.4 & 24.9 & 203 & 0.60 & \textcolor{tight}{0.79} & 1047 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+250 & 250 & 29.8 & 26.1 & 208 & 0.61 & \textcolor{tight}{0.79} & 1045 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+250 & 300 & 36.2 & 27.0 & 211 & 0.62 & \textcolor{tight}{0.81} & 1043 & \textcolor{fail}{over a, q} \textcolor{tight}{(flutter)} \\
+275 & 100 & 10.6 & 22.5 & 194 & 0.57 & \textcolor{tight}{0.54} & 1148 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+275 & 154 & 17.3 & 26.6 & 210 & 0.62 & \textcolor{tight}{0.63} & 1140 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+275 & 200 & 23.0 & 28.7 & 218 & 0.64 & \textcolor{tight}{0.64} & 1135 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+275 & 250 & 29.3 & 30.2 & 223 & 0.66 & \textcolor{tight}{0.74} & 1131 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+275 & 300 & 35.7 & 31.4 & 227 & 0.67 & \textcolor{tight}{0.72} & 1128 & \textcolor{fail}{over a, q} \textcolor{tight}{(flutter)} \\
+300 & 100 & 10.4 & 25.0 & 205 & 0.60 & \textcolor{tight}{0.44} & 1240 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+300 & 154 & 16.9 & 29.8 & 223 & 0.66 & \textcolor{tight}{0.53} & 1224 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+300 & 200 & 22.6 & 32.4 & 232 & 0.68 & \textcolor{tight}{0.62} & 1216 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+300 & 250 & 28.9 & 34.3 & 238 & 0.70 & \textcolor{tight}{0.60} & 1209 & \textcolor{fail}{over q} \textcolor{tight}{(flutter)} \\
+300 & 300 & 35.1 & 35.7 & 243 & 0.71 & \textcolor{tight}{0.69} & 1204 & \textcolor{fail}{over a, q} \textcolor{tight}{(flutter)} \\
 \end{xltabular}}

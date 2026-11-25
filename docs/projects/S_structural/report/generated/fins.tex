@@ -1,20 +1,16 @@
 \begin{table}[H]\centering
 \footnotesize
-\caption{Fins: flutter (load = max speed, limit = flutter speed, factor 1.5 on speed) and root bending.}\label{tab:fins}
+\caption{Fins: flutter (load = max speed, limit = flutter speed, factor 1.5 on speed; NACA 00xx torsion factor) and root bending, LC2. LC3 (rail exit) loads are more than 10 times smaller.}\label{tab:fins}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.14\linewidth} X l r r r}
 \toprule
 Fin set & Mode & LC & load & allowable / limit & MS \\
 \midrule
-upper\_\allowbreak{}fins & flutter speed vs max speed & LC2 & 132 m/\allowbreak{}s & 323 m/\allowbreak{}s & +0.62 \\
-upper\_\allowbreak{}fins & root bending (across layers) & LC2 & 5.04 MPa & 45 MPa & +4.92 \\
+upper\_\allowbreak{}fins & flutter speed vs max speed & LC2 & 132 m/\allowbreak{}s & 157 m/\allowbreak{}s & \textcolor{fail}{\textbf{$-$0.21}} \\
+upper\_\allowbreak{}fins & root bending (across layers) & LC2 & 5.04 MPa & 32 MPa & +3.23 \\
 upper\_\allowbreak{}fins & socket contact pressure (ASA-CF) & LC2 & 0.17 MPa & 27 MPa & $>$99 \\
-upper\_\allowbreak{}fins & root bending (across layers) & LC3 & 0.42 MPa & 45 MPa & +70.68 \\
-upper\_\allowbreak{}fins & socket contact pressure (ASA-CF) & LC3 & 0.01 MPa & 27 MPa & $>$99 \\
-lower\_\allowbreak{}fins & flutter speed vs max speed & LC2 & 132 m/\allowbreak{}s & 355 m/\allowbreak{}s & +0.79 \\
-lower\_\allowbreak{}fins & root bending (across layers) & LC2 & 7.16 MPa & 45 MPa & +3.17 \\
+lower\_\allowbreak{}fins & flutter speed vs max speed & LC2 & 132 m/\allowbreak{}s & 173 m/\allowbreak{}s & \textcolor{fail}{\textbf{$-$0.13}} \\
+lower\_\allowbreak{}fins & root bending (across layers) & LC2 & 7.16 MPa & 32 MPa & +1.98 \\
 lower\_\allowbreak{}fins & socket contact pressure (ASA-CF) & LC2 & 0.25 MPa & 27 MPa & +70.97 \\
-lower\_\allowbreak{}fins & root bending (across layers) & LC3 & 0.59 MPa & 45 MPa & +49.51 \\
-lower\_\allowbreak{}fins & socket contact pressure (ASA-CF) & LC3 & 0.02 MPa & 27 MPa & $>$99 \\
 \bottomrule
 \end{tabularx}
 \end{table}

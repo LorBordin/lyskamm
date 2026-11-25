@@ -24,7 +24,7 @@ m2\_\allowbreak{}clear\_\allowbreak{}d & 2.2 mm & parameters.FCStd /\allowbreak{
 countersink\_\allowbreak{}depth & 1.2 mm & parameters.FCStd /\allowbreak{} docs/\allowbreak{}proposal/\allowbreak{}parameters.md; CAD: straight hole r 28.0-28.8 & CAD \\
 outer\_\allowbreak{}bearing\_\allowbreak{}t & 0.8 mm & docs/\allowbreak{}projects/\allowbreak{}S\_\allowbreak{}structural/\allowbreak{}load\_\allowbreak{}path.md (CAD survey): straight part of the Ø2.2 hole in the 2 mm wall & CAD \\
 insert\_\allowbreak{}od & 3.2 mm & M2 heat-set insert (hardware list, docs/\allowbreak{}inventory/\allowbreak{}masses.md) & literature \\
-insert\_\allowbreak{}len & 3 mm & Lorenzo 2026-11-20 (answer E) & measured \\
+insert\_\allowbreak{}len & 2.5 mm & Lorenzo 2026-11-24: M2 inserts are 2.5, 3 or 4 mm long, not recorded per part \ensuremath{\rightarrow} shortest (2.5 mm) assumed everywhere (review C2.2) & assumed \\
 m3\_\allowbreak{}stress\_\allowbreak{}area & 5.03 mm\textsuperscript{2} & ISO 898-1 stress area M3 & literature \\
 eye\_\allowbreak{}wire\_\allowbreak{}d & 3 mm & Lorenzo 2026-11-20 (answer C) & measured \\
 eye\_\allowbreak{}inner\_\allowbreak{}d & 7.3 mm & Lorenzo 2026-11-20 (answer C) & measured \\
@@ -45,7 +45,10 @@ knock-down shear\_\allowbreak{}ratio & 0.58 & von Mises \ensuremath{\tau} = \ens
 knock-down bearing\_\allowbreak{}ratio & 1.2 & assumption (plastics: bearing \ensuremath{\approx} compressive \ensuremath{\approx} 1.0-1.5 \ensuremath{\times} tensile) & assumed \\
 knock-down ins31 & 0.6 & assumption: oversized Ø3.1 insert hole (v1 mistake); replace by test T2 & assumed \\
 knock-down screw\_\allowbreak{}shear & 0.6 & \ensuremath{\tau} \ensuremath{\approx} 0.6 \ensuremath{\times} yield (ductile metals) & literature \\
-bar\_\allowbreak{}preload & 500 N & assumption: M3 hand-tightened 'firmly' (\ensuremath{\approx}0.3 N\ensuremath{\cdot}m \ensuremath{\rightarrow} F \ensuremath{\approx} T/\allowbreak{}(0.2 d) \ensuremath{\approx} 500 N) & assumed \\
+bar\_\allowbreak{}preload & 150 N & assembly rule (review C6.7/\allowbreak{}C6.8, Lorenzo 2026-11-25): snug, \ensuremath{\approx} 0.09 N\ensuremath{\cdot}m (F \ensuremath{\approx} T/\allowbreak{}(0.2 d)); real preload unknown & assumed \\
+bar\_\allowbreak{}preload\_\allowbreak{}firm & 500 N & sensitivity: M3 hand-tightened 'firmly' (\ensuremath{\approx} 0.3 N\ensuremath{\cdot}m \ensuremath{\rightarrow} F \ensuremath{\approx} T/\allowbreak{}(0.2 d) \ensuremath{\approx} 500 N), v1 assumption & assumed \\
+lower\_\allowbreak{}closure\_\allowbreak{}walls & 3 & components/\allowbreak{}e-bay/\allowbreak{}lower\_\allowbreak{}closure.3mf (3 walls) + Lorenzo 2026-11-25: under the bar-screw washer only 3 top layers and the solid perimeters around the Ø3.5 hole & measured \\
+ebay\_\allowbreak{}shell\_\allowbreak{}contact & 151.5 mm\textsuperscript{2} & CAD (load\_\allowbreak{}path.md): end face of one e-bay half-shell on its closure & CAD \\
 m3\_\allowbreak{}head\_\allowbreak{}bearing\_\allowbreak{}area\_\allowbreak{}no\_\allowbreak{}washer & 14.14 mm\textsuperscript{2} & M3 socket head Ø5.5 on Ø3.5 clearance (as built, no washer) & derived \\
 m3\_\allowbreak{}head\_\allowbreak{}bearing\_\allowbreak{}area & 28.86 mm\textsuperscript{2} & Ø7 washer on Ø3.5 clearance (washer assumed stiff enough to bear over its whole face) & derived \\
 buckling\_\allowbreak{}knockdown & 0.3 & assumption (thin printed cylinders, imperfect): 0.3 on the classical value & literature \\
@@ -61,8 +64,18 @@ plate\_\allowbreak{}skins & 0.6 mm & docs/\allowbreak{}inventory/\allowbreak{}ma
 aft\_\allowbreak{}retainer\_\allowbreak{}screws & 2 & Lorenzo 2026-11-20 (answer B) & measured \\
 gust & 9 m/\allowbreak{}s & design.md: horizontal gust /\allowbreak{} crosswind for LC2 and LC3 (Claude's call, Lorenzo can change) & assumed \\
 gust\_\allowbreak{}overshoot & 2 & assumption: a sharp-edged gust makes \ensuremath{\alpha} overshoot while the rocket weathercocks (\ensuremath{\approx} 2 \ensuremath{\times} the static gust angle, upper bound); applied to LC2 only & assumed \\
-safety\_\allowbreak{}factor & 1.5 & Lorenzo 2026-11-20: 1.5 on loads (design case G154) & measured \\
+safety\_\allowbreak{}factor & 1.5 & decision, Lorenzo 2026-11-20: 1.5 on loads (design case G154) & assumed \\
 flutter\_\allowbreak{}speed\_\allowbreak{}factor & 1.5 & design.md: flutter speed \ensuremath{\ge} 1.5 \ensuremath{\times} max speed (usual criterion) & assumed \\
+fin\_\allowbreak{}j\_\allowbreak{}ratio & 0.472 & CAD upper\_\allowbreak{}fin.FCStd (Rocket WB airfoil, NACA 00xx, max t at 30 \%): ∫t\textsuperscript{3}dx /\allowbreak{} (c t\textsuperscript{3}) on sections z 0-49 mm (checked 2026-11-25, review C7.2) & CAD \\
+bulkhead\_\allowbreak{}hole\_\allowbreak{}r & 7.5 mm & CAD upper\_\allowbreak{}retainer.step (checked 2026-11-25): bulkhead z 0-5 is an annulus r 7.5 \ensuremath{\rightarrow} rim & CAD \\
+fem\_\allowbreak{}avg\_\allowbreak{}r & 0.4 mm & assumption: one 0.4 mm extrusion line (run\_\allowbreak{}fem.py R\_\allowbreak{}AVG) & assumed \\
+threaded rod length & 25 mm & Lorenzo 2026-11-24: stainless M3 threaded rod, 25 mm & measured \\
+threaded rod engagement\_\allowbreak{}bar & 12.5 mm & Lorenzo 2026-11-24: screwed \ensuremath{\approx} 12.5 mm into each aluminium bar & measured \\
+standoff length & 5 mm & Lorenzo 2026-11-24: aluminium hex standoff M3, 5 mm & measured \\
+standoff engagement & 2.5 mm & derived: 5 mm standoff shared by the two rods \ensuremath{\rightarrow} 2.5 mm each & derived \\
+walls body\_\allowbreak{}perimeters & 5 & Lorenzo 2026-11-25 (slicer): fuselage walls 5 perimeters, no infill & measured \\
+walls fuselage\_\allowbreak{}solid\_\allowbreak{}end\_\allowbreak{}len & 20 mm & Lorenzo 2026-11-25 (slicer): mid/\allowbreak{}lower fuselage ends solid over \ensuremath{\approx} 20 mm & measured \\
+walls fuselage\_\allowbreak{}mid\_\allowbreak{}walls & 2 & Lorenzo 2026-11-25 (slicer): mid/\allowbreak{}lower fuselage middle zone 2 walls & measured \\
 washer bar\_\allowbreak{}screw & 7 mm & Lorenzo 2026-11-21: washers everywhere; DIN 125 M3 (Ø7 \ensuremath{\times} 0.5) under the bar-screw heads & assumed \\
 washer eye\_\allowbreak{}nut & 9 mm & Lorenzo 2026-11-21: washers everywhere; DIN 9021 M3 (Ø9 \ensuremath{\times} 0.8) under the eye-screw nut & assumed \\
 bulkhead skin top & 0.6 mm & docs/\allowbreak{}inventory/\allowbreak{}masses.md (Lorenzo-confirmed print settings): upper\_\allowbreak{}retainer 3 top layers \ensuremath{\times} 0.2 & measured \\

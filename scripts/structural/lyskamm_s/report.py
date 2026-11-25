@@ -201,7 +201,7 @@ def inputs_tables():
     table("inputs_configs", r"p{0.25\linewidth}p{0.2\linewidth}X p{0.09\linewidth}",
           ["Configuration input", "Value", "Source", "Confidence"], rows, long=True, size=r"\footnotesize",
           caption="Flight configurations (stage-0 OpenRocket runs).", label="tab:inputs-configs")
-    rows = [[tex(m.name), f"{m.x_start.v * 1e3:.1f}", f"{(m.x_start.v + m.length.v) * 1e3:.1f}",
+    rows = [[tex(m.name), f"{m.x_start.v * 1e3 + 0.0:.1f}", f"{(m.x_start.v + m.length.v) * 1e3:.1f}",
              f"{m.mass.v * 1e3:.1f}", tex(m.mass.confidence)] for m in I.MASS_ITEMS]
     table("inputs_masses", r"X r r r l", ["Mass item", "from x (mm)", "to x (mm)", "mass (g)", "confidence"], rows,
           long=True, size=r"\footnotesize", caption="Mass items (weighed parts, spread uniformly over their length).",
@@ -781,7 +781,7 @@ def envelope_tables():
                      f"{r['v_max']:.0f}", num(r["mach"], 2), stab, f"{r['apogee']:.0f}", verdict])
     table("sweep", "r r r r r r r r l",
           ["impulse (Ns)", "average (N)", r"$a_{max}$ (g)", r"$q_{max}$ (kPa)", r"$v_{max}$", "Mach",
-           "stab. (cal)", "apogee (m)", "structure"], rows, long=True, size=r"\footnotesize",
+           "stab. (cal)", "apogee (m)", "structure"], rows, long=True, size=r"\scriptsize",
           caption=r"Scaled G154 curves flown in OpenRocket (Sim.java; +200 g, 50 g ballast, 2 m rail). Structure: "
                   r"acceleration and dynamic-pressure limits (red if exceeded); (flutter): $v_{max}$ above the flutter "
                   r"limit $V_f/1.5$ with the assumed $G$ (deferred to the motor tests). Amber stability: below 1 "
