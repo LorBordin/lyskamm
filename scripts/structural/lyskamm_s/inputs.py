@@ -135,6 +135,8 @@ STANDOFF = {
     "length": mm(5, "Lorenzo 2026-11-24: aluminium hex standoff M3, 5 mm", "measured"),
     "engagement": mm(2.5, "derived: 5 mm standoff shared by the two rods → 2.5 mm each", "derived"),
 }
+LOWER_CLOSURE_WALLS = num(3, "components/e-bay/lower_closure.3mf (3 walls) + Lorenzo 2026-11-25: under the bar-screw "
+                               "washer only 3 top layers and the solid perimeters around the Ø3.5 hole", "measured")
 EBAY_SHELL_CONTACT = mm2(151.5, "CAD (load_path.md): end face of one e-bay half-shell on its closure")
 # Washers (Lorenzo 2026-11-21: "I can insert washers under every piece", some parts redesigned) → design baseline.
 WASHERS = {

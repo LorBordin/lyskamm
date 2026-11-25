@@ -169,7 +169,7 @@ def _rows(prefix: str, ns: dict) -> list[list[str]]:
 
 def inputs_tables():
     rows = _rows("", vars(I.GEOMETRY)) + _rows("print ", I.PRINT) + _rows("knock-down ", I.KNOCKDOWN)
-    for k in ("BAR_PRELOAD", "M3_HEAD_BEARING_AREA_NO_WASHER", "M3_HEAD_BEARING_AREA", "BUCKLING_KNOCKDOWN",
+    for k in ("BAR_PRELOAD", "BAR_PRELOAD_FIRM", "LOWER_CLOSURE_WALLS", "EBAY_SHELL_CONTACT", "M3_HEAD_BEARING_AREA_NO_WASHER", "M3_HEAD_BEARING_AREA", "BUCKLING_KNOCKDOWN",
               "FIN_SECTION_SHELL_T", "MOTOR_TUBE_T", "SEPARATION_FRICTION", "FIN_T", "AIRFOIL_I_COEF", "M3_NUT_AF",
               "M3_CLEAR_D", "LOW_CHUTE_RET_PLATE_T", "PLATE_SKINS", "AFT_RETAINER_SCREWS", "GUST", "GUST_OVERSHOOT",
               "SAFETY_FACTOR", "FLUTTER_SPEED_FACTOR"):
@@ -484,10 +484,16 @@ def walls_tables():
           _check_rows(cs), size=r"\footnotesize",
           caption="Airframe sections, carbon rods, e-bay, thrust bulkhead and motor tube (worst load case per mode).",
           label="tab:walls")
+    lim = rods.preload_limits()
+    NUM["PreFloor"] = f"{lim['bar_end_floor']:.0f}"
+    NUM["PreLowHead"] = f"{lim['lower_closure_head']:.0f}"
+    NUM["PreUpHead"] = f"{lim['upper_closure_head']:.0f}"
+    NUM["Preload"] = f"{I.BAR_PRELOAD.v:.0f}"
+    NUM["PreloadFirm"] = f"{I.BAR_PRELOAD_FIRM.v:.0f}"
     for c in cs:
-        if c.item == "e-bay M3 screw heads":
-            NUM["MSheads"] = num(c.ms, 2)
-        if c.item == "e-bay aluminium bars":
+        if c.item == "e-bay closure floor":
+            NUM["MSfloor"] = num(c.ms, 2)
+        if c.item == "e-bay aluminium bars" and c.mode.startswith("tension"):
             NUM["MSbars"] = num(c.ms, 2)
         if c.mode.startswith("plate bending"):
             NUM["MSbulk"] = num(c.ms, 1)

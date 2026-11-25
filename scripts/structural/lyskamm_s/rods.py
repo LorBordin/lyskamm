@@ -176,6 +176,9 @@ def section_checks(lc_name: str) -> list[Check]:
 
 
 def ebay_checks(lc_name: str) -> list[Check]:
+    """E-bay in flight. The bars bottom in the closure pockets and are joined through mid_closure by threaded rods +
+    a hex standoff (review C2.1, C6.7): one continuous bar line per side. In the bar plane the bars carry the bending
+    (±M/(2r)); ⟂ to it the half-shells do. The bar tension S ≤ F0 from the fit is an upper bound."""
     out = []
     Mmax, where = 0.0, ""
     for cfg, d in _worst_dist(lc_name).items():
@@ -189,33 +192,65 @@ def ebay_checks(lc_name: str) -> list[Check]:
         out.append(Check("e-bay half-shells", f"bending, halves {mode} (bars on the neutral axis)", lc_name,
                          Mmax / s["Z"], Jt.asa_z(), unit="Pa", hyp=("H4", "H8"),
                          formula=r"\sigma = M c / I", detail=f"M = {Mmax:.2f} N·m ({where}), I = {s['I'] * 1e12:.0f} mm⁴"))
-    A_bar = math.pi / 4 * (I.GEOMETRY.rod_od.v ** 2 - I.GEOMETRY.rod_id.v ** 2)
-    F_bar = Mmax / (2 * I.GEOMETRY.rod_r.v)
+    g = I.GEOMETRY
+    A_bar = math.pi / 4 * (g.rod_od.v ** 2 - g.rod_id.v ** 2)
+    I_bar = math.pi / 64 * (g.rod_od.v ** 4 - g.rod_id.v ** 4)
+    L_bar = 0.100
+    F_bar = Mmax / (2 * g.rod_r.v)
     pre = I.BAR_PRELOAD.v
-    out.append(Check("e-bay aluminium bars", "tension: preload + bending (bars carry all bending in their plane)",
-                     lc_name, (pre + F_bar) / A_bar, AL.sigma_t_xy.v, unit="Pa", hyp=("H4", "H8"),
-                     formula=r"\sigma = (F_0 + M/(2 r)) / A_{bar}",
-                     detail=f"F0 = {pre:.0f} N (assumed), M/(2r) = {F_bar:.1f} N", fixed=pre / A_bar))
+    det = f"F0 ≤ {pre:.0f} N (assembly rule, upper bound of S), M/(2r) = {F_bar:.1f} N"
+    out.append(Check("e-bay aluminium bars", "tension S + M/(2r), upper bound S ≤ F0", lc_name, (pre + F_bar) / A_bar,
+                     AL.sigma_t_xy.v, unit="Pa", hyp=("H4", "H8"), formula=r"\sigma = (F_0 + M/(2 r)) / A_{bar}",
+                     detail=det, fixed=pre / A_bar))
+    out.append(Check("e-bay aluminium bars", "compression M/(2r), Euler buckling (100 mm, pinned)", lc_name, F_bar,
+                     math.pi ** 2 * AL.E_xy.v * I_bar / L_bar ** 2, hyp=("H4",), formula=r"F \le \pi^2 E I / L^2",
+                     detail=f"M/(2r) = {F_bar:.1f} N"))
+    st = I.MATERIALS["m2_screw"]          # A2-70 stainless, same assumption for the M3 threaded rods
+    F_line = pre + F_bar
+    out.append(Check("e-bay threaded rods (M3 stainless)", "tension on the stress area", lc_name,
+                     F_line / g.m3_stress_area.v, st.sigma_t_xy.v, unit="Pa", hyp=("H4",),
+                     formula=r"\sigma = (F_0 + M/(2r)) / A_s", detail=det + "; A_s = 5.03 mm², A2-70 yield 450 MPa",
+                     fixed=pre / g.m3_stress_area.v))
+    tau_al = I.KNOCKDOWN["shear_ratio"].v * AL.sigma_t_xy.v
+    for item, Le, note in (("e-bay aluminium bars", I.THREADED_ROD["engagement_bar"].v, "threaded rod in the bar"),
+                           ("e-bay hex standoff", I.STANDOFF["engagement"].v, "threaded rod in the standoff")):
+        out.append(Check(item, f"thread stripping ({note})", lc_name, F_line,
+                         0.5 * math.pi * 0.003 * Le * tau_al, hyp=("H4",), formula=r"F \le 0.5 \pi d L_e \tau",
+                         detail=det + f"; L_e = {Le * 1e3:.1f} mm, τ = 0.58 × {AL.sigma_t_xy.v / 1e6:.0f} MPa",
+                         fixed=pre))
     return out
 
 
-def head_limited_preload() -> float:
-    """Preload the M3 head (on its Ø7 washer) can hold on the printed closure without crushing it."""
-    return I.M3_HEAD_BEARING_AREA.v * Jt.bear_z()
+def preload_limits() -> dict[str, float]:
+    """Largest bar-screw preload each printed contact holds (N), bearing allowable across the layers (review C6.7):
+    bar end (ring Ø3.5-Ø5) on the closure floor; head + Ø7 washer on upper_closure (solid) and on lower_closure
+    (only the solid perimeters around the Ø3.5 hole carry it)."""
+    g, bz = I.GEOMETRY, Jt.bear_z()
+    rh = I.M3_CLEAR_D.v / 2
+    ring = math.pi / 4 * (g.rod_od.v ** 2 - I.M3_CLEAR_D.v ** 2)
+    annulus = math.pi * ((rh + I.LOWER_CLOSURE_WALLS.v * I.PRINT["line_w"].v) ** 2 - rh ** 2)
+    return {"bar_end_floor": ring * bz, "lower_closure_head": annulus * bz,
+            "upper_closure_head": I.M3_HEAD_BEARING_AREA.v * bz}
 
 
 def preload_checks() -> list[Check]:
-    pre = I.BAR_PRELOAD.v
-    shell_contact = 2 * 151.5e-6
-    return [
-        Check("e-bay half-shells", "compression from the 2 bar preloads", "assembly", 2 * pre / shell_contact,
-              min(_sigma_cr(I.GEOMETRY.body_wall.v), Jt.bear_z()), unit="Pa", hyp=("H8",),
-              formula=r"\sigma = 2 F_0 / A_{contact}", detail=f"F0 = {pre:.0f} N per bar (assumed); SF 1 (assembly)",
-              sf=1.0),
-        Check("e-bay M3 screw heads", "head + washer bearing on the printed closure (limits the preload)", "assembly", pre,
-              head_limited_preload(), hyp=("H8",), formula=r"F_0 \le A_{head} \sigma_{bear}",
-              detail=f"A_head = {I.M3_HEAD_BEARING_AREA.v * 1e6:.1f} mm² (Ø7 washer; without: {I.M3_HEAD_BEARING_AREA_NO_WASHER.v * Jt.bear_z():.0f} N); SF 1 (assembly)", sf=1.0),
-    ]
+    """Assembly loads (SF 1) at the design preload F0 (assembly rule); 'firmly' (500 N) shown as sensitivity."""
+    pre, firm = I.BAR_PRELOAD.v, I.BAR_PRELOAD_FIRM.v
+    lim = preload_limits()
+    sens = lambda allow: f"; at {firm:.0f} N ('firmly'): MS {allow / firm - 1:+.2f}"  # noqa: E731
+    contact = I.EBAY_SHELL_CONTACT.v
+    out = [Check("e-bay half-shells", "compression from the bar preload, upper bound S ≤ F0", "assembly",
+                 2 * pre / (2 * contact), min(_sigma_cr(I.GEOMETRY.body_wall.v), Jt.bear_z()), unit="Pa", hyp=("H8",),
+                 formula=r"\sigma \le 2 F_0 / A_{contact}",
+                 detail=f"F0 = {pre:.0f} N per bar, contact {contact * 1e6:.1f} mm² per half-shell; open half-shells, "
+                        f"closed-cylinder σ_cr only indicative; SF 1 (assembly)", sf=1.0)]
+    for item, key, mode, area in (
+            ("e-bay closure floor", "bar_end_floor", "bar end (ring Ø3.5-5) bearing on the floor", "10.0 mm²"),
+            ("e-bay M3 screw heads", "lower_closure_head", "head + Ø7 washer on lower_closure (3-wall annulus)", "18.8 mm²"),
+            ("e-bay M3 screw heads", "upper_closure_head", "head + Ø7 washer on upper_closure (solid)", "28.9 mm²")):
+        out.append(Check(item, mode, "assembly", pre, lim[key], hyp=("H8",), formula=r"F_0 \le A \sigma_{bear}",
+                         detail=f"A ≈ {area}, limit {lim[key]:.0f} N" + sens(lim[key]) + "; SF 1 (assembly)", sf=1.0))
+    return out
 
 
 def bulkhead_checks() -> list[Check]:

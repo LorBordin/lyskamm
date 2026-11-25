@@ -131,11 +131,13 @@ def recovery_checks(v: float = R["v_open"]) -> list[Check]:
         jl = Ld.JointLoad(P_comp=Pc, P_tens=Pt, V=0.0, M=0.0, worst_M="")
         out += [c for c in Jt.joint_checks(j, "LC5", jl) if c.load > 0]
     # e-bay bar path: J5 tension (largest in the upper half) shared by the 2 bars of the lower bay
-    from .rods import head_limited_preload
+    from .rods import preload_limits
     T5 = worst["J5"][1]
-    out.append(Check("e-bay bars as tension path (lower bay)", "M3 head + Ø7 washer pulling through the closure",
-                     "LC5", T5 / 2, head_limited_preload(), hyp=("H7", "H8"), formula=r"T/2 \le A_{head} \sigma_{bear}",
-                     detail=f"T(J5) = {T5:.0f} N on 2 bars; A_head = {I.M3_HEAD_BEARING_AREA.v * 1e6:.1f} mm²"))
+    out.append(Check("e-bay bars as tension path (lower bay)", "M3 head + Ø7 washer pulling through lower_closure",
+                     "LC5", T5 / 2, preload_limits()["lower_closure_head"], hyp=("H7", "H8"),
+                     formula=r"T/2 \le A \sigma_{bear}",
+                     detail=f"T(J5) = {T5:.0f} N on 2 bars; washer side of the lower_closure floor (3-wall annulus, "
+                            f"closure pulled aft: the bar-end contact unloads)"))
     # motor on the aft retainer
     m_mot, a = 0.0, 0.0
     for cfg in I.CONFIGS:          # include the F35 (lightest lower half → highest a)
