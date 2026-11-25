@@ -194,7 +194,8 @@ Appendix: all inputs with source and confidence.
 - [ ] **Step 6:** Commit `S: pass-1 report (PDF)`.
 
 ### Task 12: Review with Lorenzo, tests, close
-- [ ] **Step 1:** Walk Lorenzo through the PDF; collect corrections; re-run and re-compile.
+- [ ] **Step 1:** Walk Lorenzo through the PDF; collect corrections; re-run and re-compile. *(Walk-through done
+  2026-11-25, all corrections in `report/review_notes.md`; applying them, re-run and re-compile still to do.)*
 - [ ] **Step 2:** Agree which tests (T1–T4) he runs; when results arrive, set `confidence="test"` values in
   `inputs.py`, re-run, regenerate the PDF.
 - [ ] **Step 3:** Update `PLAN.md` (Status, Session log, stage-1 S status) and this plan; commit.
@@ -232,3 +233,10 @@ Appendix: all inputs with source and confidence.
   corrections collected in `report/review_notes.md` (apply at the end of the review). New inputs: e-bay threaded
   rods M3 inox 25 mm + 5 mm alu standoff (add checks), insert length 2.5 mm for existing parts, H3 holds, H19 very
   conservative (→ question 8).
+- 2026-11-24 (session 2): Task 12 step 1 — ch. 4–5 reviewed (C4.1–C4.9, C5.1–C5.5 in `report/review_notes.md`);
+  model fixes queued: burnout motor mass in LC2, PETG-CF TDS V3.0 strengths. Resume at ch. 6.
+- 2026-11-25 (session 3): Task 12 step 1 — **review completed** (ch. 6–12 + appendix: C6–C12, CA in
+  `report/review_notes.md`, all approved). Key model fixes found: flutter formula √2 + NACA airfoil (V_f ≈ 157 m/s,
+  G154 flutter deferred to the motor tests), bulkhead annular plate (MS ≈ 0.70, a-limit ≈ 32 g), e-bay bars bottomed
+  in the closures (preload ≲ 200 N, assembly rule), solid fuselage walls. Next: apply the notes, re-run, re-compile.
+

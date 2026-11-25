@@ -35,10 +35,16 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - Joint load path: 7.5 mm couplings, 8 radial M2 screws ≈3.7 mm from the part end in rigid ASA-CF can crack; the
   4 carbon rods (Ø5/3, `parachute_fuselage_seat_v2` → `rear_transition`) spread the stress (bending stiffness).
 - Fin attachment strength / flutter check with PETG-CF.
+- Flutter margin for the G154 (C7.2, review 2026-11-25): re-evaluate after the real motor tests (measured thrust →
+  real v_max); options: fins printed flat (in-plane G, technical issues to solve) or a speed limit on the grain.
+- Record the heat-set insert length (2.5 / 3 / 4 mm) of every redesigned part (C2.2).
 - Oversized M2 insert holes Ø3.1 → Ø2.6 (`low_chute_ret` Pocket004–007, `upper_retainer` `sede_viti_*`) — v1 mistake;
   applied in whichever redesign touches the part.
 
 **D — Deployment + e-bay**
+- E-bay bars bottom in the closure pockets: preload limited to ≈ 200 N by the bar-end ring on the `lower_closure`
+  floor (S review C6.7); redesign options: metal spacer under the bar end, more walls around the Ø3.5 hole. Assembly
+  rule (snug, re-tighten before flight) → project F checklist.
 - E-bay: closures, aluminium bars, access, wiring, connector `presa_elettrica`.
 - Recovery: parachute Ø1 m with spill hole, deployed at apogee by the altimeter (no motor delay charge);
   ejection/deployment (`pistone`, chute retainers), shock cord attachment.
@@ -83,10 +89,13 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 
 ## Status
 - **Current stage:** stage 0 done; **stage 1 — project S (structural, pass 1) active** (2026-11-20).
-- **Next step:** S Task 12 — review of `docs/projects/S_structural/report/structural_pass1.pdf` with Lorenzo, in
-  progress: Summary and ch. 1–3 done, **resume at ch. 4** (C4.1–C4.4 to confirm), then ch. 5–12 + appendix.
-  Corrections are collected in `docs/projects/S_structural/report/review_notes.md` and applied **only at the end**
-  of the review; then question 8, which tests (T1–T4) to run — `docs/projects/S_structural/plan.md`.
+- **Next step:** S Task 12 — the **review of the whole pass-1 PDF is complete** (2026-11-25: Summary, ch. 1–12,
+  appendix). Next: **apply `docs/projects/S_structural/report/review_notes.md`** (text in `structural_pass1.tex`,
+  model changes in `scripts/structural/lyskamm_s/`), re-run, re-compile, Lorenzo re-reads the changed parts; then
+  tests (priority order C11.1: M3 eye-insert pull-out + T1 → T5 closure floor → T2/T3 → T4). Model changes to apply:
+  burnout motor mass in LC2 (C4.8), PETG-CF TDS V3.0 (C5.1), inserts 2.5 mm (C2.2), **flutter formula √2 bug +
+  NACA airfoil factor** (C7.1/C7.2), bulkhead as annular plate + σ_t skins (C6.5/C6.6), e-bay bars bottomed in the
+  closures (C6.7: new closure-floor checks, H8 rewritten), solid walls (C9.7), threaded-rod checks (C2.1).
 - **Open questions:**
   1. ~~G115 design margin~~ → decided: G154 × 1.5 (session 10).
   2. Deployment method: black-powder charge? (D session.) Also the late-deployment speed to design for (LC5).
@@ -95,9 +104,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   5. Other known v1 issues besides the ones listed (old Q2)?
   6. G motors need nose ballast ≈ 50–100 g on top of the planned +200 g (≥ 1 cal) — confirm in project I.
   7. Launch-site altitude limit vs G154 apogee ≈ 600–630 m.
-  8. S: adopt the FEM outer-wall factors in the hand checks (screw on the straight hole only: bearing ×1.13–1.26,
-     tear-out ×2.3, new net-tension check → lowest flight MS 0.64, k_q 1.64) or take the countersink-bearing case as
-     realistic (hand checks conservative)? See `docs/projects/S_structural/fem/summary.md`.
+  8. ~~S: FEM case A vs B~~ → decided 2026-11-25 (C9.1): case B (countersink bearing) = best estimate, A = lower
+     bound, hand checks in between; test T1 confirms.
+  9. S/D: **flutter for the G154** — corrected V_f ≈ 157 m/s → v_max ≲ 105 m/s for the 1.5 criterion. Deferred to the
+     real motor tests (Lorenzo 2026-11-25); options: flat-printed fins or a speed limit on the grain. F35/G115 fine.
+  10. D: parachute must open below ≈ 16 m/s (≈ 1.5 s after apogee) — weakest item J5 (C8.1).
 
 ## Session log
 ### 2026-11-20 — Session 9 (cont.): roadmap
@@ -144,4 +155,24 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   dry lubricant) → H3 "no slack" holds. Countersink cone bears well on the screw head (designed tight) → H19 very
   conservative; input to question 8 (FEM case B looks realistic).
 - **Left:** review ch. 4 (resume) → ch. 12 + appendix; then apply `review_notes.md`, re-run, re-compile; tests.
+- 2026-11-24 (session 2): **Task 12 step 1** — ch. 4 and ch. 5 reviewed (`report/review_notes.md` C4.1–C4.9,
+  C5.1–C5.5). Findings: **LC2 used the lift-off motor mass at burnout** (C4.8, confirmed fix: J5 M 1.40 → 1.65 N·m,
+  MS 0.85 → ≈ 0.57; J6 tension → 1.5 N); the "1.60 N·m in the e-bay" peak is actually at the upper-fin root
+  (C4.3, to rewrite after C4.8); **PETG-CF strengths in `inputs.py` did not match the TDS** (V3.0 downloaded to
+  `docs/references/`: σ lower by 15–40 %, fin root bending MS 4.9/3.2 → 3.2/2.0, flutter unchanged); ASA-CF V1.0
+  values verified. Lorenzo: couplings are a snug fit (no clearance) → coupler shares the bending with the screws,
+  H18 is a conservative bound; J6 friction holds the aft half (≥ ≈ 4.5 N). Annealing at home not recommended now
+  (ASA amorphous, uncertain gain, risk to fits; optional coupon test). Next: ch. 6.
+- 2026-11-25: **Task 12 step 1 completed** — ch. 6–12 + appendix reviewed (`report/review_notes.md` C6.1–C6.12,
+  C7.1–C7.7, C8.1–C8.7, C9.1–C9.7, C10.1–C10.6, C11.1–C11.8, C12.1, CA.1–CA.5; all approved by Lorenzo).
+  Findings: **flutter formula (Peak of Flight 291 form) overestimates V_f by √2** (TN 4197: 1.337 already contains
+  the ½; same in PoF 615 and RocketPy #1200) and the fins are NACA 00xx (∫t³ = 0.472 c t³, checked in FreeCAD) →
+  V_f 323 → ≈ 157 m/s: G154 outside the 1.5 criterion, F35/G115 fine — **deferred to the real motor tests**
+  (Lorenzo). `upper_retainer` bulkhead has a Ø15 hole → annular plate, MS 7.3 → ≈ 0.70 (σ_t skins) → a-limit ≈ 32 g.
+  E-bay bars **bottom in the closure pockets** (Lorenzo) and the shells are slightly compressed → preload splits;
+  bar-end ring on the `lower_closure` floor limits the preload to ≈ 200 N (MS −0.58 at the assumed 500 N) →
+  assembly rule. Rod bending share 83–89 % is the fully-bonded upper bound (unbonded 1–6 %). Fuselage walls are
+  solid (5 perimeters; mid/lower fuselage solid only ≈ 20 mm at the ends). Recovery reframed: nominal opening
+  ≈ 25 N; requirement for D: open below ≈ 16 m/s. FEM case B adopted as best estimate. TDS URLs recorded; bar
+  alloy unknown (AliExpress) → 110 MPa lower bound. Next: apply the notes, re-run, re-compile.
 
