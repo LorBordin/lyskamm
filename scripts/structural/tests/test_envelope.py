@@ -39,3 +39,20 @@ def test_scale_curve(tmp_path):
     assert imp == pytest.approx(200, rel=1e-3)
     assert imp / t[-1] == pytest.approx(120, rel=1e-3)
     assert hdr[0] == "X200" and float(hdr[4]) == pytest.approx(0.134 * 200 / 154, rel=1e-3)
+
+
+def test_sweep_verdict_checks_a_q_and_flutter():
+    env = {"a_max": 300.0, "q_max": 15000.0, "v_max": 105.0}
+    assert E.verdict({"a_max": 100.0, "q_max": 9000.0, "v_max": 100.0}, env) == []
+    assert E.verdict({"a_max": 400.0, "q_max": 16000.0, "v_max": 120.0}, env) == ["a", "q", "v"]
+
+
+def test_f35_runs_everywhere():
+    """The first-flight motor goes through every check path and passes every flight check (review focus 2)."""
+    import lyskamm_s.inputs as I
+    from lyskamm_s import fins, loads as Ld
+    for lc in ("LC1", "LC2", "LC3"):
+        d = Ld.distribution(Ld.load_case(lc, "f35"))
+        assert abs(d["V"][-1]) < 1e-6 and abs(d["M"][-1]) < 1e-4      # free-free closure (grid integration)
+    vf = min(c.allowable for c in fins.fin_checks() if "flutter" in c.mode)
+    assert vf / (I.FLUTTER_SPEED_FACTOR.v * I.CONFIGS["f35"].v_max.v) - 1 > 0.5

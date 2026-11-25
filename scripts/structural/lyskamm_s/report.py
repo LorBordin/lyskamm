@@ -707,15 +707,20 @@ def envelope_tables():
     sweep = json.loads((I.DATA / "envelope_sweep.json").read_text())
     rows = []
     for r in sweep:
-        verdict = "OK" if r["ok"] else r"\textcolor{fail}{over q}"
+        over = E.verdict(r, env)            # recomputed against the current limits (the json keeps the flights only)
+        no_flut = [k for k in over if k != "v"]
+        verdict = ("OK" if not no_flut else r"\textcolor{fail}{over " + ", ".join(no_flut) + "}") + (
+            r" \textcolor{tight}{(flutter)}" if "v" in over else "")
         stab = num(r["stab"], 2) if r["stab"] >= 1.0 else r"\textcolor{tight}{" + num(r["stab"], 2) + "}"
         rows.append([f"{r['impulse']:.0f}", f"{r['average']:.0f}", num(r["a_max"] / G0, 1), num(r["q_max"] / 1e3, 1),
                      f"{r['v_max']:.0f}", num(r["mach"], 2), stab, f"{r['apogee']:.0f}", verdict])
     table("sweep", "r r r r r r r r l",
           ["impulse (Ns)", "average (N)", r"$a_{max}$ (g)", r"$q_{max}$ (kPa)", r"$v_{max}$", "Mach",
            "stab. (cal)", "apogee (m)", "structure"], rows, long=True, size=r"\footnotesize",
-          caption=r"Scaled G154 curves flown in OpenRocket (Sim.java; +200 g, 50 g ballast, 2 m rail). Amber: "
-                  r"stability below 1 caliber.", label="tab:sweep")
+          caption=r"Scaled G154 curves flown in OpenRocket (Sim.java; +200 g, 50 g ballast, 2 m rail). Structure: "
+                  r"acceleration and dynamic-pressure limits (red if exceeded); (flutter): $v_{max}$ above the flutter "
+                  r"limit $V_f/1.5$ with the assumed $G$ (deferred to the motor tests). Amber stability: below 1 "
+                  r"caliber.", label="tab:sweep")
 
 
 def fig_envelope():

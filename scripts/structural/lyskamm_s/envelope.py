@@ -119,12 +119,17 @@ def simulate(impulse: float, average: float, extra_g=200, ballast_g=50) -> dict[
             "v_max": float(m[3]), "a_max": float(l[1]), "q_max": float(l[2]), "mach": float(l[3])}
 
 
+def verdict(r: dict, env: dict) -> list[str]:
+    """Drivers whose limit a flown curve exceeds: 'a' (acceleration), 'q' (dynamic pressure), 'v' (flutter speed)."""
+    return [k for k, key in (("a", "a_max"), ("q", "q_max"), ("v", "v_max")) if r[key] > env[key]]
+
+
 def sweep(impulses, averages) -> list[dict]:
     env = envelope()
     rows = []
     for imp in impulses:
         for avg in averages:
             r = simulate(imp, avg)
-            r["ok"] = r["a_max"] <= env["a_max"] and r["q_max"] <= env["q_max"] and r["v_max"] <= env["v_max"]
+            r["ok"] = not verdict(r, env)
             rows.append(r)
     return rows
