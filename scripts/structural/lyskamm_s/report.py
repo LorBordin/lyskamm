@@ -73,6 +73,8 @@ def ms_cell(ms: float) -> str:
     """Margin of safety, coloured: red < 0 (fails), amber 0-0.25 (tight)."""
     if math.isinf(ms):
         return r"$\infty$"
+    if -0.005 < ms < 0:            # rounds to 0.00: show it as tight, never as a red "−0.00" (review C8.5)
+        ms = 0.0
     s = f"{ms:+.2f}".replace("-", "$-$")
     if ms < 0:
         return r"\textcolor{fail}{\textbf{" + s + "}}"
@@ -93,6 +95,8 @@ def qty(v: float, unit: str) -> str:
     if unit == "N":
         return f"{v:.1f} N" if v < 1000 else f"{v:.0f} N"
     if unit == "Pa":
+        if v < 1e5:
+            return f"{v / 1e3:.1f} kPa"
         return f"{v / 1e6:.2f} MPa" if v < 1e7 else f"{v / 1e6:.0f} MPa"
     if unit == "m/s":
         return f"{v:.0f} m/s"
@@ -100,11 +104,11 @@ def qty(v: float, unit: str) -> str:
 
 
 def table(name: str, cols: str, head: list[str], rows: list[list[str]], caption: str = "", label: str = "",
-          long: bool = False, size: str = r"\small") -> None:
+          long: bool = False, size: str = r"\small", group_head: str = "") -> None:
     """Write generated/<name>.tex: a booktabs table (xltabular when long, so it can break across pages)."""
     cols = cols.replace("p{", r">{\raggedright\arraybackslash}p{")
     rows = [[c.replace("/", r"/\allowbreak{}").replace(r"\_", r"\_\allowbreak{}") if "$" not in c and "{" not in c[:1] else c for c in r] for r in rows]
-    h = " & ".join(head) + r" \\"
+    h = (group_head + "\n" if group_head else "") + " & ".join(head) + r" \\"
     body = "\n".join(" & ".join(r) + r" \\" for r in rows)
     if long:
         s = (f"{{{size}\n\\begin{{xltabular}}{{\\linewidth}}{{{cols}}}\n"
@@ -172,8 +176,9 @@ def inputs_tables():
     for k in ("BAR_PRELOAD", "BAR_PRELOAD_FIRM", "LOWER_CLOSURE_WALLS", "EBAY_SHELL_CONTACT", "M3_HEAD_BEARING_AREA_NO_WASHER", "M3_HEAD_BEARING_AREA", "BUCKLING_KNOCKDOWN",
               "FIN_SECTION_SHELL_T", "MOTOR_TUBE_T", "SEPARATION_FRICTION", "FIN_T", "AIRFOIL_I_COEF", "M3_NUT_AF",
               "M3_CLEAR_D", "LOW_CHUTE_RET_PLATE_T", "PLATE_SKINS", "AFT_RETAINER_SCREWS", "GUST", "GUST_OVERSHOOT",
-              "SAFETY_FACTOR", "FLUTTER_SPEED_FACTOR"):
+              "SAFETY_FACTOR", "FLUTTER_SPEED_FACTOR", "FIN_J_RATIO", "BULKHEAD_HOLE_R", "FEM_AVG_R"):
         rows += _rows("", {k.lower(): getattr(I, k)})
+    rows += _rows("threaded rod ", I.THREADED_ROD) + _rows("standoff ", I.STANDOFF) + _rows("walls ", I.WALL_ZONES)
     rows += _rows("washer ", I.WASHERS) + _rows("bulkhead skin ", I.BULKHEAD_SKINS)
     rows += _rows("insert pull-out ", I.INSERT_PULLOUT) + _rows("recovery ", I.RECOVERY)
     for fin, d in I.FIN_ROOT.items():
@@ -219,51 +224,73 @@ def stations_table():
                   "3.75 mm, outer wall 2 mm with a 1.2 mm countersink.", label="tab:stations")
 
 
+def _outer_radius(x: float) -> float:
+    """Outer profile (mm): power-series nose (OpenRocket: length 120, shape 0.4), Ø60 body, Ø60 → Ø40 boat-tail."""
+    if x <= 120:
+        return 30 * (max(x, 0) / 120) ** 0.4
+    x0, L, r1, r2 = aero.BT_X0 * 1e3, aero.BT_L * 1e3, aero.BT_D1 * 500, aero.BT_D2 * 500
+    if x <= x0:
+        return 30.0
+    return r1 + (r2 - r1) * min((x - x0) / L, 1.0)
+
+
 def fig_rocket():
+    """Side view with the real outer profile, every part named, joints, rods/bars, CG/CP, thrust (review F2.1-F2.3)."""
     links = json.loads((I.DATA / "cad_links.json").read_text())
-    fig, ax = plt.subplots(figsize=(10, 3.6), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(10, 3.9), constrained_layout=True)
+    xs = np.linspace(0, 868, 600)
+    rs = np.array([_outer_radius(x) for x in xs])
+    ax.fill_between(xs, -rs, rs, color="#e9eef5", lw=0)
+    ax.plot(xs, rs, color=INK, lw=0.9)
+    ax.plot(xs, -rs, color=INK, lw=0.9)
+    ax.plot([868, 868], [-20, 20], color=INK, lw=0.9)
     body = [r for r in links if not r["name"].startswith(("carbon", "alu", "upper_fin", "lower_fin", "ebay_upper_b",
                                                           "ebay_lower_logo"))]
-    lane = {}
-    for k, r in enumerate(sorted(body, key=lambda r: r["x_min"])):
-        y = 0.18 if k % 2 else -0.18
-        lane[r["name"]] = y
-        ax.add_patch(plt.Rectangle((r["x_min"], -30), r["x_max"] - r["x_min"], 60, fc="#e9eef5", ec=INK, lw=0.8,
-                                   alpha=0.85))
-        name = {"ebay_upper_a": "e-bay upper", "ebay_lower_a": "e-bay lower", "parachute_seat": "parachute seat",
-                "lower_closure": "lower closure", "upper_closure": "upper\nclosure", "mid_closure": "mid\nclosure",
-                "low_chute_ret": "low chute ret", "upper_retainer": "upper retainer", "rear_transition": "rear trans.",
-                "lower_fuselage": "lower fuselage", "mid_fuselage": "mid fuselage", "nose_cone": "nose cone"}.get(
-            r["name"], r["name"])
-        if r["x_max"] - r["x_min"] > 45:
-            ax.text((r["x_min"] + r["x_max"]) / 2, 6, name, ha="center", va="center", fontsize=8, color=INK)
+    names = {"ebay_upper_a": "e-bay upper", "ebay_lower_a": "e-bay lower", "parachute_seat": "parachute seat",
+             "lower_closure": "lower_closure", "upper_closure": "upper_closure", "mid_closure": "mid_closure",
+             "low_chute_ret": "low_chute_ret", "upper_retainer": "upper_retainer", "rear_transition": "rear transition",
+             "lower_fuselage": "lower fuselage", "mid_fuselage": "mid fuselage", "nose_cone": "nose cone"}
+    short = 0
+    for r in sorted(body, key=lambda r: r["x_min"]):
+        name = names.get(r["name"], r["name"])
+        xm = (r["x_min"] + r["x_max"]) / 2
+        if r["x_max"] - r["x_min"] > 60 and r["name"] != "rear_transition":
+            ax.text(xm, 8, name, ha="center", va="center", fontsize=8, color=INK)
+        else:                              # short parts: label below the body with a leader line
+            y = -40 - 9 * (short % 2)
+            short += 1
+            ax.plot([xm, xm], [-31, y + 3], color=MUTED, lw=0.5)
+            ax.text(xm, y, name, ha="center", va="top", fontsize=6.8, color=INK)
     for xa, xb, col, lab in ((383.5, 833.5, C1, "4 carbon rods"), (137.5, 237.5, C2, "alu bars"),
                              (243.0, 343.0, C2, None)):
-        ax.plot([xa, xb], [-23.4, -23.4], color=col, lw=2.2, solid_capstyle="butt")
+        ax.plot([xa, xb], [-18, -18], color=col, lw=2.2, solid_capstyle="butt")
         if lab:
-            ax.text(480 if xa > 380 else (xa + xb) / 2, -19, lab, ha="center", va="bottom", fontsize=7.5, color=col)
+            ax.text(480 if xa > 380 else (xa + xb) / 2, -15, lab, ha="center", va="bottom", fontsize=7.5, color=col)
     for f, (x0, x1, cr, ct, sw) in {"upper": (607.1, 702.5, 90, 40, 50), "lower": (758.0, 821.5, 60, 30, 20)}.items():
         ax.add_patch(plt.Polygon([(x0, 30), (x0 + sw, 80), (x0 + sw + ct, 80), (x0 + cr, 30)], fc="#d9d9d9",
                                  ec=INK, lw=0.8))
     for j in I.JOINTS:
         x = j.x.v * 1e3
-        ax.plot([x, x], [-38, 38], color=FAIL if j.name in ("J5", "J8") else MUTED, lw=0.8, ls=":")
+        r = _outer_radius(x)
+        hot = j.name in ("J5", "J8")
+        ax.plot([x, x], [-r, r], color=FAIL if hot else MUTED, lw=0.8, ls=":")
         dx = {"J1": -7, "J2": 7, "J4": 7, "J3": -7, "J5": -7, "J6": 7, "J7": -7, "J8": 7, "J9": -7, "J10": 7}.get(j.name, 0)
-        ax.text(x + dx, 41, j.name, ha="center", fontsize=7.5, color=FAIL if j.name in ("J5", "J8") else INK)
+        ax.text(x + dx, 33, j.name, ha="center", fontsize=7.5, color=FAIL if hot else INK)
     d = Ld.distribution(Ld.load_case("LC2", "g154_b50"))
     xcg, xcp = d["x_cg"] * 1e3, aero.cp_location() * 1e3
-    ax.plot([xcg], [-48], marker="o", ms=8, color=INK)
-    ax.text(xcg, -55, f"CG {xcg:.0f}", ha="center", va="top", fontsize=8)
-    ax.plot([xcp], [-48], marker="o", ms=8, mfc="white", mec=INK)
-    ax.text(xcp, -55, f"CP {xcp:.0f}", ha="center", va="top", fontsize=8)
-    ax.annotate("", xy=(745, -42), xytext=(712, -42), arrowprops=dict(arrowstyle="<-", color=FAIL, lw=1.5))
-    ax.text(750, -42, "thrust on the upper_retainer", fontsize=8, va="center", color=FAIL)
+    for xx, lab, mfc in ((xcg, "CG", INK), (xcp, "CP", "white")):
+        ax.plot([xx], [-72], marker="o", ms=8, color=INK, mfc=mfc)
+        ax.text(xx, -79, f"{lab} {xx:.0f}", ha="center", va="top", fontsize=8)
+    ax.plot([710, 710], [-30, -62], color=FAIL, lw=0.8, ls=":")
+    ax.annotate("", xy=(711, -62), xytext=(765, -62), arrowprops=dict(arrowstyle="-|>", color=FAIL, lw=1.6))
+    ax.text(740, -66, "thrust on the bulkhead (x 710)", fontsize=7, ha="center", va="top", color=FAIL)
     ax.set_xlim(-10, 880)
-    ax.set_ylim(-70, 95)
+    ax.set_ylim(-92, 90)
+    ax.set_aspect("equal")
     ax.set_yticks([])
     ax.set_xlabel("x from the nose tip (mm)")
-    for s in ("top", "right", "left"):
-        ax.spines[s].set_visible(False)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
     fig.savefig(FIG / "rocket.pdf")
     plt.close(fig)
 
@@ -289,7 +316,9 @@ def loadcase_tables():
         for cfg in I.DESIGN_CONFIGS:
             lc = Ld.load_case(lcn, cfg)
             d = Ld.distribution(lc)
-            rows.append([LC_TEXT[lcn], CFG_STYLE[cfg]["label"], num(lc.a / G0, 1), num(lc.v, 1), num(lc.q / 1e3, 2),
+            lc1 = lcn == "LC1"        # v_max only sets the drag, q = 0 only means α = 0 (review C3.1)
+            rows.append([LC_TEXT[lcn], CFG_STYLE[cfg]["label"], num(lc.a / G0, 1), "--" if lc1 else num(lc.v, 1),
+                         "--" if lc1 else num(lc.q / 1e3, 2),
                          num(math.degrees(lc.alpha), 1), num(d["N"], 1), f"{d['x_cg'] * 1e3:.0f}",
                          num(Ld.thrust_on_airframe(lc), 0)])
             tag = lcn[-1] + ("A" if cfg == "g154_b50" else "B")
@@ -306,7 +335,8 @@ def loadcase_tables():
            r"$x_{CG}$", r"$F_b$ (N)"], rows, size=r"\footnotesize",
           caption=r"Load cases as computed (unfactored). $a$ = axial acceleration (forward +; negative = coasting "
                   r"deceleration), $N$ = total aerodynamic normal force, $F_b$ = force of the motor on the "
-                  r"upper\_retainer bulkhead.", label="tab:loadcases")
+                  r"upper\_retainer bulkhead. LC1: peak acceleration at low speed, $\alpha$ = 0; the drag is taken "
+                  r"at $q_{max}$ (conservative).", label="tab:loadcases")
     w = Ld.design_joint_loads()
     rows = []
     for j in I.JOINTS:
@@ -316,11 +346,12 @@ def loadcase_tables():
             r += [num(v.P_comp - v.P_tens if v.P_comp >= v.P_tens else -v.P_tens, 1), num(v.V, 1), num(v.M, 3)]
         rows.append(r)
     table("joint_loads", "l rrr rrr rrr",
-          ["", r"\multicolumn{3}{c}{LC1 boost}", "", "", r"\multicolumn{3}{c}{LC2 max q}", "", "",
-           r"\multicolumn{3}{c}{LC3 rail exit}", "", ""][:1] + [r"$P$ (N)", r"$V$ (N)", r"$M$ (N\,m)"] * 3, rows,
-          size=r"\footnotesize",
+          ["Joint"] + [r"$P$ (N)", r"$V$ (N)", r"$M$ (N\,m)"] * 3, rows, size=r"\footnotesize",
+          group_head=r" & \multicolumn{3}{c}{LC1 boost} & \multicolumn{3}{c}{LC2 max q} & "
+                     r"\multicolumn{3}{c}{LC3 rail exit} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}",
           caption=r"Loads at each joint (read at the screw row), worst of the two configurations, unfactored. "
-                  r"$P$: axial force, compression positive, negative = tension; $V$: shear; $M$: bending moment.",
+                  r"$P$: axial force, compression positive, negative = tension; $V$: shear; $M$: bending moment "
+                  r"(magnitude; sign in Figure~\ref{fig:loads-lc2}).",
           label="tab:joint-loads")
     NUM["MfiveLCtwo"] = num(w[("LC2", "J5")].M, 2)
     NUM["PtfiveLCtwo"] = num(w[("LC2", "J5")].P_tens, 1)
@@ -333,14 +364,17 @@ def _w(tag: str) -> str:
 
 def fig_loads():
     for lcn in ("LC1", "LC2", "LC3"):
-        fig, axs = plt.subplots(3, 1, figsize=(8, 6.6), sharex=True, constrained_layout=True)
+        npan = 1 if lcn == "LC1" else 3          # LC1: α = 0 → V = M = 0 (review C4.4)
+        fig, axs = plt.subplots(npan, 1, figsize=(8, 2.6 if npan == 1 else 5.6), sharex=True, constrained_layout=True)
+        axs = np.atleast_1d(axs)
         for cfg in I.DESIGN_CONFIGS:
             d = Ld.distribution(Ld.load_case(lcn, cfg))
             x = d["x"] * 1e3
             st = CFG_STYLE[cfg]
             axs[0].plot(x, d["P"], color=st["color"], ls=st["ls"], lw=1.6, label=st["label"])
-            axs[1].plot(x, d["V"], color=st["color"], ls=st["ls"], lw=1.6)
-            axs[2].plot(x, d["M"], color=st["color"], ls=st["ls"], lw=1.6)
+            if npan == 3:
+                axs[1].plot(x, d["V"], color=st["color"], ls=st["ls"], lw=1.6)
+                axs[2].plot(x, d["M"], color=st["color"], ls=st["ls"], lw=1.6)
         for ax, lab in zip(axs, (r"axial force $P$ (N)" + "\ncompression +", r"shear $V$ (N)",
                                  r"bending moment $M$ (N m)")):
             ax.set_ylabel(lab)
@@ -354,8 +388,8 @@ def fig_loads():
         for j in I.JOINTS:
             axs[0].text(j.x.v * 1e3, ylim[1], j.name, fontsize=6.5, ha="center", va="bottom", color=MUTED)
         axs[0].legend(loc="upper left", frameon=False, fontsize=8)
-        axs[2].set_xlabel("x from the nose tip (mm)")
-        axs[2].set_xlim(0, 870)
+        axs[-1].set_xlabel("x from the nose tip (mm)")
+        axs[-1].set_xlim(0, 870)
         fig.suptitle(f"{LC_TEXT[lcn]}: loads along the rocket (unfactored)", fontsize=10)
         fig.savefig(FIG / f"loads_{lcn}.pdf")
         plt.close(fig)
@@ -524,8 +558,12 @@ def walls_tables():
 def fig_bending_share():
     xs = np.arange(0.385, 0.833, 0.002)
     sh = [rods.bending_share(x)[1] * 100 for x in xs]
-    fig, ax = plt.subplots(figsize=(8, 2.4), constrained_layout=True)
-    ax.plot(xs * 1e3, sh, color=C1, lw=1.8)
+    su = [rods.bending_share(x, bonded=False)[1] * 100 for x in xs]
+    fig, ax = plt.subplots(figsize=(8, 2.6), constrained_layout=True)
+    ax.fill_between(xs * 1e3, su, sh, color=C1, alpha=0.15, lw=0, label="real share lies in between")
+    ax.plot(xs * 1e3, sh, color=C1, lw=1.8, label="rods fully bonded to the shell (upper bound)")
+    ax.plot(xs * 1e3, su, color=C1, lw=1.2, ls="--", label="rods free to slide (lower bound)")
+    ax.legend(frameon=False, fontsize=7, loc="center left")
     ax.set_ylim(0, 100)
     ax.set_xlim(370, 850)
     ax.set_ylabel("rods' share of\nbending (%)")
@@ -533,7 +571,8 @@ def fig_bending_share():
     ax.grid(True, color=GRID, lw=0.5)
     for j in I.JOINTS[6:]:
         ax.axvline(j.x.v * 1e3, color=MUTED, lw=0.5, ls=":")
-        ax.text(j.x.v * 1e3, 101, j.name, fontsize=6.5, ha="center", va="bottom", color=MUTED)
+        dx = {"J7": -6, "J8": 6, "J9": -7, "J10": 7}.get(j.name, 0)       # pairs 5 mm apart (review C6.3)
+        ax.text(j.x.v * 1e3 + dx, 101, j.name, fontsize=6.5, ha="center", va="bottom", color=MUTED)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     fig.savefig(FIG / "bending_share.pdf")
@@ -543,8 +582,9 @@ def fig_bending_share():
 def fins_table():
     cs = fins.fin_checks()
     table("fins", r"p{0.14\linewidth} X l r r r", ["Fin set", "Mode", "LC", "load", "allowable / limit", "MS"],
-          _check_rows(cs), size=r"\footnotesize",
-          caption=r"Fins: flutter (load = max speed, limit = flutter speed, factor 1.5 on speed) and root bending.",
+          _check_rows([c for c in cs if c.lc != "LC3"]), size=r"\footnotesize",
+          caption=r"Fins: flutter (load = max speed, limit = flutter speed, factor 1.5 on speed; NACA 00xx torsion "
+                  r"factor) and root bending, LC2. LC3 (rail exit) loads are more than 10 times smaller.",
           label="tab:fins")
     for c in cs:
         if c.mode.startswith("flutter"):
@@ -558,6 +598,11 @@ def fins_table():
     # G needed for MS = 0 on the upper fins: V_f ∝ √G
     up = next(c for c in cs if c.item == "upper_fins" and c.mode.startswith("flutter"))
     NUM["Gneeded"] = f"{petg.G.v * (I.FLUTTER_SPEED_FACTOR.v * up.load / up.allowable) ** 2 / 1e6:.0f}"
+    NUM["VflutLim"] = f"{up.allowable / I.FLUTTER_SPEED_FACTOR.v:.0f}"
+    NUM["MSflutUpperQ"] = num((up.allowable / (I.FLUTTER_SPEED_FACTOR.v * up.load)) ** 2 - 1, 2)
+    NUM["VfF"] = f"{I.CONFIGS['f35'].v_max.v:.0f}"
+    NUM["MSflutFthirtyfive"] = num(up.allowable / (I.FLUTTER_SPEED_FACTOR.v * I.CONFIGS['f35'].v_max.v) - 1, 2)
+    NUM["Jratio"] = num(I.FIN_J_RATIO.v, 3)
 
 
 # --------------------------------------------------------------------------------------------- recovery
@@ -604,24 +649,26 @@ def recovery_tables():
 def fig_vlim():
     v = I.RECOVERY["v_open"].v
     lim = [r for r in R.speed_limits(v) if r[1] < 60]
-    fig, ax = plt.subplots(figsize=(8, 4.2), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(8, 4.6), constrained_layout=True)
     ys = np.arange(len(lim))[::-1]
+    ax.axvspan(0, 6, color=OK, alpha=0.15, lw=0, label="nominal opening (apogee, 1–6 m/s)")
     for y, (item, vl, mode) in zip(ys, lim):
         col = FAIL if vl < v else OK
         ax.barh(y, vl, height=0.62, color=col)
         ax.text(vl + 0.6, y, f"{vl:.1f}", va="center", fontsize=7.5, color=INK)
     ax.set_yticks(ys, [f"{i} — {m}" for i, _, m in lim], fontsize=7.5)
     ax.axvline(v, color=INK, lw=1.2)
-    ax.text(v + 0.4, ys[0] + 0.7, f"design case {v:.0f} m/s", fontsize=7.5, color=INK)
-    for vv, lab in ((10, "≈ 1 s late"), (19, "≈ 2 s late")):
+    ax.text(v + 0.4, ys[0] + 0.7, f"fault case {v:.0f} m/s", fontsize=7.5, color=INK)
+    for vv, lab in ((10, "1 s late"), (19, "2 s late")):
         ax.axvline(vv, color=MUTED, lw=0.8, ls="--")
-        ax.text(vv + 0.4, ys[-1] - 0.9, lab, fontsize=7, color=MUTED)
+        ax.text(vv + 0.4, -0.65, lab, fontsize=7, color=MUTED)
     ax.set_xlabel("largest parachute opening speed with MS ≥ 0 (m/s)")
     ax.set_xlim(0, 62)
-    ax.set_ylim(-1.5, len(lim))
-    ax.bar([], [], color=FAIL, label="below the 30 m/s design case")
-    ax.bar([], [], color=OK, label="holds 30 m/s")
-    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax.set_ylim(-0.8, len(lim) + 0.4)
+    from matplotlib.patches import Patch
+    h = ax.get_legend_handles_labels()[0] + [Patch(color=FAIL, label=f"below the {v:.0f} m/s fault case"),
+                                             Patch(color=OK, label=f"holds {v:.0f} m/s")]
+    fig.legend(handles=h, frameon=False, fontsize=7.5, loc="outside lower center", ncol=3)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     fig.savefig(FIG / "recovery_vlim.pdf")
@@ -637,14 +684,22 @@ def margin_tables():
     allc = Jt.worst_per_mode(E.all_checks())
     NUM["Nchecks"] = str(len(allc))
     NUM["Nfail"] = str(sum(c.ms < 0 for c in allc))
+    na = Jt.worst_per_mode([c for c in E.all_checks() if c.lc != "LC5"])   # recovery ranked by v_lim (C10.5)
     rows = [[ms_cell(c.ms), tex(c.item), tex(c.mode), c.lc, _driver(c), qty(c.load, c.unit),
-             qty(c.allowable, c.unit)] for c in allc[:25]]
+             qty(c.allowable, c.unit)] for c in na[:25]]
     table("margins", r"r p{0.22\linewidth} X l c r r",
           ["MS", "Item", "Mode", "LC", "driver", "load", "allowable"], rows, size=r"\footnotesize", long=True,
-          caption=r"The 25 lowest margins of all " + str(len(allc)) + r" checks (worst load case per item and mode). "
+          caption=r"The 25 lowest margins of the flight and assembly checks (" + str(len(na)) + r" of "
+                  + str(len(allc)) + r"; worst load case per item and mode; recovery: Table~\ref{tab:margins-rec}). "
                   r"Load unfactored; MS = allowable / (1.5 $\times$ load) $-$ 1 (1.0 for assembly). Driver: what "
                   r"scales the load with a bigger motor (a = acceleration, q = dynamic pressure, v = speed).",
           label="tab:margins")
+    v = I.RECOVERY["v_open"].v
+    rows = [[f"{vl:.1f}", tex(item), tex(mode), f"{R.opening_force(vl):.0f}"] for item, vl, mode in R.speed_limits(v)[:12]]
+    table("margins_rec", r"r p{0.3\linewidth} X r", [r"$v_{lim}$ (m/s)", "Item", "Weakest mode", r"$F$ (N)"], rows,
+          size=r"\footnotesize", caption=r"Recovery: the 12 lowest parachute opening speeds at which an item reaches "
+          r"MS = 0 (force $F$ on one anchor at that speed; nominal opening at apogee: 1--6 m/s, "
+          + f"{R.opening_force(6.0):.0f}" + r" N).", label="tab:margins-rec")
     fl = Jt.worst_per_mode([c for c in E.all_checks() if c.lc in ("LC1", "LC2", "LC3")])
     rows = [[ms_cell(c.ms), tex(c.item), tex(c.mode), c.lc, _driver(c), qty(c.load, c.unit),
              qty(c.allowable, c.unit)] for c in fl[:15]]
@@ -660,21 +715,25 @@ def margin_tables():
 
 
 def fig_margins():
-    allc = Jt.worst_per_mode(E.all_checks())[:20]
-    fig, ax = plt.subplots(figsize=(8, 5.2), constrained_layout=True)
+    allc = Jt.worst_per_mode([c for c in E.all_checks() if c.lc != "LC5"])[:20]
+    fig, ax = plt.subplots(figsize=(9, 5.4), constrained_layout=True)
     ys = np.arange(len(allc))[::-1]
     for y, c in zip(ys, allc):
         col = FAIL if c.ms < 0 else TIGHT if c.ms < 0.25 else OK
         ax.barh(y, c.ms, height=0.62, color=col)
-        ax.text(c.ms + (0.02 if c.ms >= 0 else -0.02), y, f"{c.ms:+.2f}  {c.lc}", va="center",
-                ha="left" if c.ms >= 0 else "right", fontsize=7, color=INK)
-    ax.set_yticks(ys, [f"{c.item.split('/')[0]} — {c.mode}" for c in allc], fontsize=7)
+        if c.ms < 3.0:
+            ax.text(max(c.ms, 0) + 0.03, y, f"{c.ms:+.2f}  {c.lc}", va="center", ha="left", fontsize=7, color=INK)
+        else:
+            ax.text(3.55, y, f"{c.ms:+.2f}  {c.lc}", va="center", ha="right", fontsize=7, color="white")
+    lab = [f"{c.item.split('/')[0]} — {c.mode}" for c in allc]
+    ax.set_yticks(ys, [t if len(t) < 62 else t[:59] + "…" for t in lab], fontsize=6.8)
     ax.axvline(0, color=INK, lw=1)
     ax.set_xlabel("margin of safety MS  (< 0: fails with the 1.5 factor)")
-    ax.set_xlim(-1.0, 1.0)
-    for col, lab in ((FAIL, "fails (MS < 0)"), (TIGHT, "tight (0–0.25)"), (OK, "OK")):
-        ax.bar([], [], color=col, label=lab)
-    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    ax.set_xlim(min(-0.5, min(c.ms for c in allc) - 0.1), 3.6)
+    from matplotlib.patches import Patch
+    fig.legend(handles=[Patch(color=col, label=lab) for col, lab in
+                        ((FAIL, "fails (MS < 0)"), (TIGHT, "tight (0–0.25)"), (OK, "OK"))],
+               frameon=False, fontsize=7.5, loc="outside lower center", ncol=3)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     fig.savefig(FIG / "margins.pdf")
@@ -725,21 +784,27 @@ def envelope_tables():
 
 def fig_envelope():
     sweep = json.loads((I.DATA / "envelope_sweep.json").read_text())
-    qlim = E.envelope()["q_max"] / 1e3
+    env = E.envelope()
+    qlim = env["q_max"] / 1e3
     avgs = sorted({r["average"] for r in sweep})
-    fig, axs = plt.subplots(1, 2, figsize=(9, 3.3), constrained_layout=True)
+    fig, axs = plt.subplots(1, 3, figsize=(10, 3.3), constrained_layout=True)
     cols = ["#9ec5f4", "#5598e7", C1, "#1c5cab", "#0d366b"]          # one-hue ramp: average thrust (ordered)
     for col, avg in zip(cols, avgs):
         rs = sorted((r for r in sweep if r["average"] == avg), key=lambda r: r["impulse"])
         axs[0].plot([r["impulse"] for r in rs], [r["q_max"] / 1e3 for r in rs], "o-", color=col, ms=4, lw=1.4,
                     label=f"{avg:.0f} N")
-        axs[1].plot([r["impulse"] for r in rs], [r["stab"] for r in rs], "o-", color=col, ms=4, lw=1.4)
+        axs[1].plot([r["impulse"] for r in rs], [r["v_max"] for r in rs], "o-", color=col, ms=4, lw=1.4)
+        axs[2].plot([r["impulse"] for r in rs], [r["stab"] for r in rs], "o-", color=col, ms=4, lw=1.4)
     axs[0].axhline(qlim, color=FAIL, lw=1.4)
-    axs[0].text(152, qlim + 0.6, f"structural limit q = {qlim:.1f} kPa", color=FAIL, fontsize=7.5)
+    axs[0].text(298, qlim - 1.5, f"structural limit q = {qlim:.1f} kPa", color=FAIL, fontsize=7.5, ha="right")
     axs[0].set_ylabel("max dynamic pressure q (kPa)")
-    axs[1].axhline(1.0, color=TIGHT, lw=1.4)
-    axs[1].text(152, 1.02, "1 caliber", color=INK, fontsize=7.5)
-    axs[1].set_ylabel("stability at rail exit (cal)")
+    axs[1].axhline(env["v_max"], color=TIGHT, lw=1.4)
+    axs[1].text(152, env["v_max"] + 2, f"flutter limit V_f/1.5 = {env['v_max']:.0f} m/s (assumed G)", color=INK,
+                fontsize=7.5)
+    axs[1].set_ylabel("max speed (m/s)")
+    axs[2].axhline(1.0, color=TIGHT, lw=1.4)
+    axs[2].text(152, 1.02, "1 caliber", color=INK, fontsize=7.5)
+    axs[2].set_ylabel("stability at rail exit (cal)")
     axs[0].legend(title="average thrust", frameon=False, fontsize=7, title_fontsize=7.5)
     for ax in axs:
         ax.set_xlabel("total impulse (Ns)")
