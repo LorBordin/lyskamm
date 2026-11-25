@@ -78,12 +78,13 @@ CASES = {
                        load=-1, fix=("plane", 630.0)),
     "J8_outer_B": dict(link="mid_fuselage", x0=600.0, x1=630.0, row=603.75, d=2.2, rload=(28.0, 28.8), csk=True,
                        load=-1, fix=("plane", 630.0)),
-    # J5 inner: lower_closure_v2, insert (outer 3 mm of the Ø2.6 hole) pushed forward; held at the M3 eye insert
-    "J5_insert": dict(link="lower_closure", x0=337.5, x1=377.5, row=343.75, d=2.6, rload=(24.9, 27.9), csk=False,
+    # J5 inner: lower_closure_v2, insert (outer 2.5 mm of the Ø2.6 hole, review C2.2/C9.3) pushed forward; held at
+    # the M3 eye insert
+    "J5_insert": dict(link="lower_closure", x0=337.5, x1=377.5, row=343.75, d=2.6, rload=(25.4, 27.9), csk=False,
                       load=-1, fix=("axialhole", 3.9)),
-    # J8 inner: low_chute_ret, insert (outer 3 mm of the Ø3.1 hole) pushed aft toward the shoulder end x607.5;
+    # J8 inner: low_chute_ret, insert (outer 2.5 mm of the Ø3.1 hole, review C2.2/C9.3) pushed aft toward x607.5;
     # held at the aft face next to the central hole (nut side, see report: central hole question)
-    "J8_insert": dict(link="low_chute_ret", x0=587.5, x1=607.5, row=603.75, d=3.1, rload=(24.9, 27.9), csk=False,
+    "J8_insert": dict(link="low_chute_ret", x0=587.5, x1=607.5, row=603.75, d=3.1, rload=(25.4, 27.9), csk=False,
                       load=+1, fix=("annulus", 607.5, 10.6, 14.0)),
 }
 
@@ -434,6 +435,8 @@ def evaluate(c, nodes, S, U, holes, rf, nh):
             res[name + "_at"] = [round(float(math.hypot(*P[i][:2])), 2), round(float(-P[i][2]), 2)]
         i3 = idx[np.argmin(p1[:, 0])]
         res["s3_min"] = float(p1[np.argmin(p1[:, 0]), 0])
+        res["s3_min_avg"] = float(np.mean([np.linalg.eigvalsh(np.array([[a_, d_, f_], [d_, b_, e_], [f_, e_, c_]]))[0]
+                                           for a_, b_, c_, d_, e_, f_ in Sv[np.linalg.norm(P - P[i3], axis=1) < R_AVG]]))
         i1 = np.argmax(p1[:, 2])
         res["s1_max"] = float(p1[i1, 2])
         res["s1_max_avg"] = float(np.mean([np.linalg.eigvalsh(np.array([[a_, d_, f_], [d_, b_, e_], [f_, e_, c_]]))[2]

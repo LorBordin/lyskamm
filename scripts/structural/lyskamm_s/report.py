@@ -330,6 +330,12 @@ def loadcase_tables():
             NUM["Fb" + _w(tag)] = num(Ld.thrust_on_airframe(lc), 0)
             NUM["Pmax" + _w(tag)] = num(float(d["P"].max()), 0)
             NUM["Mmax" + _w(tag)] = num(float(np.abs(d["M"]).max()), 2)
+            if lcn == "LC2":            # the two lobes of M (review C4.3): + in the lower e-bay, − at the upper-fin root
+                ip, im = int(np.argmax(d["M"])), int(np.argmin(d["M"]))
+                NUM["Mpos" + _w(tag)] = num(float(d["M"][ip]), 2)
+                NUM["Mposx" + _w(tag)] = f"{d['x'][ip] * 1e3:.0f}"
+                NUM["Mneg" + _w(tag)] = num(float(d["M"][im]), 2)
+                NUM["Mnegx" + _w(tag)] = f"{d['x'][im] * 1e3:.0f}"
     table("loadcases", "l l r r r r r r r",
           ["Load case", "Configuration", r"$a$ (g)", r"$v$ (m/s)", r"$q$ (kPa)", r"$\alpha$ (°)", r"$N$ (N)",
            r"$x_{CG}$", r"$F_b$ (N)"], rows, size=r"\footnotesize",
@@ -847,7 +853,8 @@ def fem_tables():
     for case, lab in _FEM_LABEL.items():
         d = data[case]
         j = case[:2]
-        st = {"szz": d["szz_max_avg"], "tau": d["tau_z_max_avg"], "s3": abs(d["s3_min"])}
+        # bearing: averaged like the others where the run has it (inserts, v2), else the raw peak (review C9.2)
+        st = {"szz": d["szz_max_avg"], "tau": d["tau_z_max_avg"], "s3": abs(d.get("s3_min_avg", d["s3_min"]))}
         ms5 = {k: allow[k] / (SF * F[(j, "LC5")] * st[k] * 1e6) - 1 for k in st}
         ms2 = {k: allow[k] / (SF * F[(j, "LC2")] * st[k] * 1e6) - 1 for k in st}
         k5 = min(ms5, key=ms5.get)
@@ -858,11 +865,15 @@ def fem_tables():
         if case == "J5_outer_A":
             NUM["FEMmsTwo"] = num(min(ms2.values()), 2)
             NUM["FEMvlim"] = f"{vl:.1f}"
+        if case == "J5_outer_B":
+            NUM["FEMmsTwoB"] = num(min(ms2.values()), 2)
+            NUM["FEMvlimB"] = f"{vl:.1f}"
     table("fem", r"p{0.24\linewidth} r r r X r r r",
           ["Case (h 0.1 mm)", r"$\sigma_{zz}$", r"$\tau_z$", r"$-\sigma_3$", "worst mode", "MS LC5", "MS LC2",
            r"$v_{lim}$"], rows, size=r"\footnotesize",
           caption=r"FEM results: stresses in MPa per newton of screw force (governing values averaged over a "
-                  r"0.4 mm sphere; $-\sigma_3$ raw peak), margins with the screw forces of LC5 (30 m/s) and LC2.",
+                  r"0.4 mm sphere; $-\sigma_3$: raw peak for the walls, averaged for the insert bosses), margins "
+                  r"with the screw forces of LC5 (30 m/s) and LC2.",
           label="tab:fem")
     g = I.GEOMETRY
     h_bear = 1 / (g.m2_d.v * g.outer_bearing_t.v) / 1e6
