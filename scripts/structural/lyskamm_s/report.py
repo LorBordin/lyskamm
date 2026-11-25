@@ -497,7 +497,10 @@ def walls_tables():
             NUM["MSbars"] = num(c.ms, 2)
         if c.mode.startswith("plate bending"):
             NUM["MSbulk"] = num(c.ms, 1)
-    NUM["WallEff"] = num(rods.WALL_EFF, 2)
+    NUM["WallEff"] = num(rods.WALL_EFF_2W, 2)
+    NUM["RodShareMin"] = f"{min(rods.bending_share(x)[1] for x in rods.SX if rods.CARBON_ZONE[0] <= x <= rods.CARBON_ZONE[1]) * 100:.0f}"
+    NUM["RodShareUnbMin"] = f"{min(rods.bending_share(x, False)[1] for x in rods.SX if rods.CARBON_ZONE[0] <= x <= rods.CARBON_ZONE[1]) * 100:.0f}"
+    NUM["RodShareUnbMax"] = f"{max(rods.bending_share(x, False)[1] for x in rods.SX if rods.CARBON_ZONE[0] <= x <= rods.CARBON_ZONE[1]) * 100:.0f}"
     NUM["RodShareFin"] = f"{rods.bending_share(0.720)[1] * 100:.0f}"
     NUM["RodShareBay"] = f"{rods.bending_share(0.500)[1] * 100:.0f}"
 

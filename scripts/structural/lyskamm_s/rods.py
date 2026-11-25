@@ -29,7 +29,14 @@ PARTS = [r["parts"] for r in _SEC]
 
 ASA, CF, AL = I.MATERIALS["asa_cf"], I.MATERIALS["carbon_tube"], I.MATERIALS["aluminium"]
 K = I.KNOCKDOWN["k_print"].v
-WALL_EFF = I.effective_thickness(0.002, I.PRINT["walls_asa"].v, I.PRINT["line_w"].v, I.PRINT["infill"].v) / 0.002
+# 2 mm wall with 2 perimeters + 15 % infill (zones not known to be solid: closures, nose, rear transition, middle of
+# mid/lower fuselage)
+WALL_EFF_2W = I.effective_thickness(0.002, I.WALL_ZONES["fuselage_mid_walls"].v, I.PRINT["line_w"].v,
+                                    I.PRINT["infill"].v) / 0.002
+_END = I.WALL_ZONES["fuselage_solid_end_len"].v
+SOLID_ZONES = ((0.1325, 0.2375), (0.2425, 0.3475), (0.3525, 0.5950),   # e-bay half-shells, parachute seat (5 perim.)
+               (0.6000, 0.6000 + _END), (0.7050 - _END, 0.7050),         # mid_fuselage ends
+               (0.7100, 0.7100 + _END), (0.8230 - _END, 0.8230))         # lower_fuselage_v1 ends
 E_SHELL = ASA.E_z.v * K
 C_SHELL = I.GEOMETRY.body_od.v / 2
 C_ROD = I.GEOMETRY.rod_r.v + I.GEOMETRY.rod_od.v / 2
@@ -46,11 +53,22 @@ def _idx(x: float) -> int:
     return int(np.argmin(np.abs(SX - x)))
 
 
-def bending_share(x: float) -> tuple[float, float]:
-    """(shell, rods) fractions of the bending moment at x, by stiffness EI."""
+def wall_eff(x: float) -> float:
+    """Load-carrying fraction of the printed section at x: 1 where the walls are solid (Lorenzo 2026-11-25)."""
+    return 1.0 if _in(x, SOLID_ZONES) else WALL_EFF_2W
+
+
+ROD_OWN_I = 4 * math.pi / 64 * (I.GEOMETRY.rod_od.v ** 4 - I.GEOMETRY.rod_id.v ** 4)   # 4 rods about their own axes
+
+
+def bending_share(x: float, bonded: bool = True) -> tuple[float, float]:
+    """(shell, rods) fractions of the bending moment at x, by stiffness EI. bonded: the rods strain with the shell
+    (plane sections, upper bound of the rod share); unbonded: each rod bends about its own axis (lower bound)."""
     i = _idx(x)
-    es = E_SHELL * S_I[i] * WALL_EFF
-    er = CF.E_xy.v * R_I[i]
+    es = E_SHELL * S_I[i] * wall_eff(x)
+    if R_I[i] <= 0:
+        return 1.0, 0.0
+    er = CF.E_xy.v * (R_I[i] if bonded else ROD_OWN_I)
     return es / (es + er), er / (es + er)
 
 
@@ -122,10 +140,10 @@ def ebay_section(mode: str) -> dict[str, float]:
     A_half = math.pi * (R * R - r * r) / 2
     I_ring = math.pi * (R ** 4 - r ** 4) / 4
     if mode == "composite":
-        return {"I": I_ring * WALL_EFF, "c": R, "Z": I_ring * WALL_EFF / R}
+        return {"I": I_ring * wall_eff(0.2), "c": R, "Z": I_ring * wall_eff(0.2) / R}
     ybar = 4 * (R ** 3 - r ** 3) / (3 * math.pi * (R * R - r * r))
     I_own = I_ring / 2 - A_half * ybar ** 2
-    I_ind = 2 * I_own * WALL_EFF
+    I_ind = 2 * I_own * wall_eff(0.2)
     c = max(ybar, R - ybar)
     return {"I": I_ind, "c": c, "Z": I_ind / c}
 
@@ -153,7 +171,7 @@ def section_checks(lc_name: str) -> list[Check]:
         for i, x in enumerate(SX):
             if S_A[i] <= 0:
                 continue
-            A, Ish = S_A[i] * WALL_EFF, S_I[i] * WALL_EFF
+            A, Ish = S_A[i] * wall_eff(x), S_I[i] * wall_eff(x)
             st = M[i] * C_SHELL / Ish - P[i] / A               # tension side
             sc = M[i] * C_SHELL / Ish + P[i] / A               # compression side
             t_wall = I.FIN_SECTION_SHELL_T.v if _in(x, FIN_SHELL_ZONES) else I.GEOMETRY.body_wall.v

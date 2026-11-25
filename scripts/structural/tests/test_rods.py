@@ -75,3 +75,16 @@ def test_ebay_bar_line_checks():
     assert any("Euler" in m for i, m in modes if i == "e-bay aluminium bars")
     assert any("bar end" in m for i, m in modes if i == "e-bay closure floor")
     assert all("upper bound" in m for i, m in modes if i == "e-bay half-shells" and "preload" in m)
+
+
+def test_solid_walls():
+    """Lorenzo 2026-11-25 (review C9.7): fuselage walls solid; mid/lower fuselage solid only ≈ 20 mm at the ends."""
+    assert R.wall_eff(0.45) == 1.0 and R.wall_eff(0.20) == 1.0      # parachute seat, e-bay half-shell
+    assert R.wall_eff(0.61) == 1.0 and R.wall_eff(0.65) < 1.0       # mid_fuselage end / middle
+    assert R.wall_eff(0.72) == 1.0 and R.wall_eff(0.76) < 1.0       # lower_fuselage end / middle
+
+
+def test_unbonded_share_small():
+    s = R.bending_share(0.45, bonded=False)[1]
+    assert 0.01 < s < 0.06
+    assert R.bending_share(0.45)[1] > 0.6
