@@ -67,3 +67,26 @@ def test_effective_wall():
     t = I.effective_thickness(0.002, n_walls=2, line_w=0.00042, infill=0.15)
     assert t == pytest.approx(0.00168 + 0.00032 * 0.15, rel=1e-9)
     assert I.effective_thickness(0.0008, n_walls=2, line_w=0.00042, infill=0.15) == pytest.approx(0.0008)
+
+
+def test_review_inputs():
+    """Inputs changed by the v1 report review (review_notes.md C2.2, C5.1, C6.x, C7.2, C9.7, CA.2)."""
+    assert I.GEOMETRY.insert_len.v == pytest.approx(0.0025)
+    p = I.MATERIALS["petg_cf"]
+    assert (p.sigma_t_xy.v, p.sigma_t_z.v, p.sigma_b_xy.v, p.sigma_b_z.v) == pytest.approx((35e6, 29e6, 70e6, 48e6))
+    assert (p.E_xy.v, p.E_z.v) == pytest.approx((2460e6, 1340e6))
+    assert "V3.0" in p.sigma_t_xy.source and "bblcdn.com" in p.sigma_t_xy.source
+    assert "bblcdn.com" in I.MATERIALS["asa_cf"].sigma_t_z.source
+    assert I.MATERIALS["aluminium"].sigma_t_xy.v == pytest.approx(110e6)
+    assert I.CONFIGS["g154_b50"].motor_mass.confidence == "assumed"
+    assert I.CONFIGS["f35"].motor_mass.confidence == "datasheet"
+    assert I.SAFETY_FACTOR.confidence == "assumed"
+    assert I.BAR_PRELOAD.v == pytest.approx(150)
+    assert I.FIN_J_RATIO.v == pytest.approx(0.472)
+    assert I.BULKHEAD_HOLE_R.v == pytest.approx(0.0075)
+    assert I.EBAY_SHELL_CONTACT.v == pytest.approx(151.5e-6)
+    assert I.THREADED_ROD["engagement_bar"].v == pytest.approx(0.0125)
+    assert I.STANDOFF["length"].v == pytest.approx(0.005)
+    for v in (I.FIN_J_RATIO, I.BULKHEAD_HOLE_R, I.EBAY_SHELL_CONTACT, I.FEM_AVG_R, *I.THREADED_ROD.values(),
+              *I.STANDOFF.values(), *I.WALL_ZONES.values()):
+        assert v.source.strip() and v.confidence in CONFIDENCE, v

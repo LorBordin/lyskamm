@@ -75,7 +75,7 @@ GEOMETRY = SimpleNamespace(
     countersink_depth=mm(1.2, _P + "; CAD: straight hole r 28.0-28.8"),
     outer_bearing_t=mm(0.8, _LP + ": straight part of the Ø2.2 hole in the 2 mm wall"),
     insert_od=mm(3.2, "M2 heat-set insert (hardware list, docs/inventory/masses.md)", "literature"),
-    insert_len=mm(3.0, "Lorenzo 2026-11-20 (answer E)", "measured"),
+    insert_len=mm(2.5, "Lorenzo 2026-11-24: M2 inserts are 2.5, 3 or 4 mm long, not recorded per part → shortest (2.5 mm) assumed everywhere (review C2.2)", "assumed"),
     m3_stress_area=mm2(5.03, "ISO 898-1 stress area M3", "literature"),
     eye_wire_d=mm(3.0, "Lorenzo 2026-11-20 (answer C)", "measured"),
     eye_inner_d=mm(7.3, "Lorenzo 2026-11-20 (answer C)", "measured"),
@@ -120,8 +120,22 @@ KNOCKDOWN = {
     "screw_shear": num(0.6, "τ ≈ 0.6 × yield (ductile metals)", "literature"),
 }
 
-# E-bay bar M3 screws "tightened firmly" (Lorenzo): preload unknown.
-BAR_PRELOAD = N(500, "assumption: M3 hand-tightened 'firmly' (≈0.3 N·m → F ≈ T/(0.2 d) ≈ 500 N)")
+# E-bay bar M3 screws. The bars bottom in the closure pockets (Lorenzo 2026-11-25): the screw preload squeezes the
+# closure floor between the washer and the bar end, and the half-shells by S ≤ F (slightly longer than the gap).
+# The floor under the bar end limits the preload (≈ 210 N, review C6.7) → assembly rule "snug".
+BAR_PRELOAD = N(150, "assembly rule (review C6.7/C6.8, Lorenzo 2026-11-25): snug, ≈ 0.09 N·m (F ≈ T/(0.2 d)); "
+                     "real preload unknown")
+BAR_PRELOAD_FIRM = N(500, "sensitivity: M3 hand-tightened 'firmly' (≈ 0.3 N·m → F ≈ T/(0.2 d) ≈ 500 N), v1 assumption")
+# Bar line through mid_closure (Lorenzo 2026-11-24): M3 stainless threaded rods joined by an aluminium hex standoff.
+THREADED_ROD = {
+    "length": mm(25, "Lorenzo 2026-11-24: stainless M3 threaded rod, 25 mm", "measured"),
+    "engagement_bar": mm(12.5, "Lorenzo 2026-11-24: screwed ≈ 12.5 mm into each aluminium bar", "measured"),
+}
+STANDOFF = {
+    "length": mm(5, "Lorenzo 2026-11-24: aluminium hex standoff M3, 5 mm", "measured"),
+    "engagement": mm(2.5, "derived: 5 mm standoff shared by the two rods → 2.5 mm each", "derived"),
+}
+EBAY_SHELL_CONTACT = mm2(151.5, "CAD (load_path.md): end face of one e-bay half-shell on its closure")
 # Washers (Lorenzo 2026-11-21: "I can insert washers under every piece", some parts redesigned) → design baseline.
 WASHERS = {
     "bar_screw": mm(7.0, "Lorenzo 2026-11-21: washers everywhere; DIN 125 M3 (Ø7 × 0.5) under the bar-screw heads",
@@ -138,6 +152,15 @@ M3_HEAD_BEARING_AREA = mm2(3.14159 / 4 * (7.0 ** 2 - 3.5 ** 2),
 BUCKLING_KNOCKDOWN = num(0.3, "assumption (thin printed cylinders, imperfect): 0.3 on the classical value",
                          "literature")
 FIN_SECTION_SHELL_T = mm(1.0, "CLAUDE.md: fin sections have a 1 mm outer shell (Ø58 inner)")
+# How the body walls are printed (Lorenzo 2026-11-25, slicer): parachute seat and e-bay half-shells fully solid
+# (5 perimeters, no infill); mid_fuselage / lower_fuselage_v1 solid ≈ 20 mm at each end, 2 walls in the middle.
+WALL_ZONES = {
+    "body_perimeters": num(5, "Lorenzo 2026-11-25 (slicer): fuselage walls 5 perimeters, no infill", "measured"),
+    "fuselage_solid_end_len": mm(20, "Lorenzo 2026-11-25 (slicer): mid/lower fuselage ends solid over ≈ 20 mm",
+                                 "measured"),
+    "fuselage_mid_walls": num(2, "Lorenzo 2026-11-25 (slicer): mid/lower fuselage middle zone 2 walls", "measured"),
+}
+BULKHEAD_HOLE_R = mm(7.5, "CAD upper_retainer.step (checked 2026-11-25): bulkhead z 0-5 is an annulus r 7.5 → rim")
 MOTOR_TUBE_T = mm(0.9, _P + ": motor tube Ø37/35.2")
 BULKHEAD_SKINS = {"top": mm(0.6, _MASSES + ": upper_retainer 3 top layers × 0.2", "measured"),
                   "bottom": mm(0.6, _MASSES + ": 3 bottom layers × 0.2", "measured")}
@@ -172,10 +195,14 @@ class Material:
     G: Value | None = None   # shear modulus (fins: flutter); None = E/(2(1+ν))
 
 
-_ASA = "Bambu ASA-CF Technical Data Sheet V1.0 (ISO 527 / ISO 178, 100 % infill, annealed)"
-_PETG = "Bambu PETG-CF Technical Data Sheet V2.0 (ISO 527 / ISO 178, 100 % infill, annealed)"
+_ASA = ("Bambu ASA-CF Technical Data Sheet V1.0, https://store.bblcdn.com/s7/default/44b0a48ab1d84e819647c980eb179ae9/"
+        "Bambus_ASA-CF_Technical_Data_Sheet.pdf (accessed 2026-11-24; ISO 527 / ISO 178, 100 % infill, "
+        "annealed + dried 80 °C 12 h)")
+_PETG = ("Bambu PETG-CF Technical Data Sheet V3.0, https://store.bblcdn.com/626e4f424bf345ae965ad0ddfcaf2459.pdf "
+         "(accessed 2026-11-24; ISO 527 / ISO 178, 100 % infill, annealed + dried 65 °C 8 h)")
 _CF = "typical pultruded carbon tube (UD, ~60 % fibre); supplier unknown"
-_AL = "assumed alloy 6063-T5 (common tube stock); EN 755-2 minimums"
+_AL = ("Ø5 tube with M3 threaded ends, AliExpress, 'anodized aluminium, RoHS', alloy not stated (Lorenzo "
+       "2026-11-25) → lower bound of common tube alloys (6063-T5 class)")
 MATERIALS = {
     "asa_cf": Material(
         "ASA-CF (Bambu)",
@@ -188,8 +215,8 @@ MATERIALS = {
     "petg_cf": Material(
         "PETG-CF (Bambu)",
         E_xy=MPa(2460, _PETG, tol=230), E_z=MPa(1340, _PETG, tol=150),
-        sigma_t_xy=MPa(59, _PETG, tol=4), sigma_t_z=MPa(38, _PETG, tol=3),
-        sigma_b_xy=MPa(83, _PETG, tol=4), sigma_b_z=MPa(62, _PETG, tol=3),
+        sigma_t_xy=MPa(35, _PETG, tol=5), sigma_t_z=MPa(29, _PETG, tol=4),
+        sigma_b_xy=MPa(70, _PETG, tol=5), sigma_b_z=MPa(48, _PETG, tol=4),
         nu=num(0.38, "typical for PETG", "literature"),
         density=Value(1250.0, "kg/m3", _PETG, "datasheet"),
         G=MPa(1340 * 0.8 / (2 * 1.38), "derived E_z × k_print / (2(1+ν)): fins printed standing, so torsion shears "
@@ -205,10 +232,10 @@ MATERIALS = {
         nu=num(0.3, _CF, "literature"), density=Value(1500.0, "kg/m3", _CF, "literature"),
     ),
     "aluminium": Material(
-        "Aluminium tube Ø5/3",
+        "Aluminium bar Ø5, M3 threaded",
         E_xy=MPa(68900, _AL, "literature"), E_z=MPa(68900, _AL, "literature"),
-        sigma_t_xy=MPa(145, _AL + " (yield Rp0.2)", "assumed"), sigma_t_z=MPa(145, _AL, "assumed"),
-        sigma_b_xy=MPa(145, _AL, "assumed"), sigma_b_z=MPa(145, _AL, "assumed"),
+        sigma_t_xy=MPa(110, _AL + " (yield Rp0.2)", "assumed"), sigma_t_z=MPa(110, _AL, "assumed"),
+        sigma_b_xy=MPa(110, _AL, "assumed"), sigma_b_z=MPa(110, _AL, "assumed"),
         nu=num(0.33, _AL, "literature"), density=Value(2700.0, "kg/m3", _AL, "literature"),
     ),
     "m2_screw": Material(
@@ -227,6 +254,11 @@ FIN_ROOT = {
     "lower_fins": dict(tab_depth=mm(11.0, _LP + " (fin tab r 19 → 30 mm)"), tab_chord=mm(60.0, _LP + " (at r 19.3)")),
 }
 FIN_T = mm(3.0, "lyskamm.ork fin thickness = CAD max thickness")
+# Torsion of the NACA 00xx fins vs a flat plate of the same max thickness: J = ⅓∫t³dx = FIN_J_RATIO · c t³/3.
+FIN_J_RATIO = num(0.472, "CAD upper_fin.FCStd (Rocket WB airfoil, NACA 00xx, max t at 30 %): ∫t³dx / (c t³) on "
+                         "sections z 0-49 mm (checked 2026-11-25, review C7.2)", "CAD")
+# FEM: stresses averaged over a sphere of one extrusion line (critical-distance idea; a judgement, review C9.4)
+FEM_AVG_R = mm(0.4, "assumption: one 0.4 mm extrusion line (run_fem.py R_AVG)", "assumed")
 AIRFOIL_I_COEF = num(0.036, "I ≈ 0.036 c t³ for a thin symmetric airfoil (NACA 00xx); rectangle would be 0.083",
                      "literature")
 
@@ -376,12 +408,13 @@ _EXTRA = "planned extra (electronics, deployment), lumped in the lower e-bay —
 _MOTOR_X = "CAD: motor case bears on upper_retainer bulkhead at x710 (Lorenzo, answer F)"
 
 
-def _cfg(name, motor, m_mot, m_prop, length, thrust, ballast, a_g, v, q, mach, alt, drag, vr, stab, eng):
+def _cfg(name, motor, m_mot, m_prop, length, thrust, ballast, a_g, v, q, mach, alt, drag, vr, stab, eng,
+         motor_conf="datasheet", motor_x_note=""):
     sim = lambda val, unit: Value(val, unit, _FL, "simulation")  # noqa: E731
     return Config(
-        name=name, motor=motor, motor_mass=g(m_mot, eng, "datasheet"), prop_mass=g(m_prop, eng, "datasheet"),
-        motor_x_start=mm(710, _MOTOR_X), motor_len=mm(length, eng, "datasheet"),
-        peak_thrust=N(thrust, eng, "datasheet"),
+        name=name, motor=motor, motor_mass=g(m_mot, eng, motor_conf), prop_mass=g(m_prop, eng, motor_conf),
+        motor_x_start=mm(710, _MOTOR_X + motor_x_note), motor_len=mm(length, eng, motor_conf),
+        peak_thrust=N(thrust, eng, motor_conf),
         extra=g(200, _EXTRA, "assumed"), ballast=g(ballast, _FL + ": ballast for ≥ 1 cal", "assumed"),
         a_max=sim(a_g * 9.80665, "m/s2"), v_max=sim(v, "m/s"), q_max=sim(q, "Pa"), mach_max=sim(mach, "-"),
         alt_q_max=sim(alt, "m"), drag_max=sim(drag, "N"), v_rail=sim(vr, "m/s"), stability_cal=sim(stab, "cal"),
@@ -393,18 +426,19 @@ _F35 = "scripts/motor_data/TSP_F35.eng"
 CONFIGS = {
     # design case: G154 with 50 g and 100 g nose ballast (both ≥ 1 cal); the worst value per check is used
     "g154_b50": _cfg("g154_b50", "G154", 291, 134, 155, 206.3, 50, 18.9, 132.5, 10683, 0.390, 64.2, 13.9, 22.2,
-                     1.03, _G154),
+                     1.03, _G154, motor_conf="assumed"),
     "g154_b100": _cfg("g154_b100", "G154", 291, 134, 155, 206.3, 100, 18.0, 126.4, 9731, 0.372, 60.9, 12.6, 22.8,
-                      1.37, _G154),
+                      1.37, _G154, motor_conf="assumed"),
     # reference: the first-flight motor
-    "f35": _cfg("f35", "F35", 118, 90, 95, 55.0, 0, 5.3, 56.1, 1915, 0.166, 68.3, 2.4, 13.2, 1.26, _F35),
+    "f35": _cfg("f35", "F35", 118, 90, 95, 55.0, 0, 5.3, 56.1, 1915, 0.166, 68.3, 2.4, 13.2, 1.26, _F35,
+                motor_x_note="; with the F35 adapter (project M) the real position depends on the adapter"),
 }
 DESIGN_CONFIGS = ("g154_b50", "g154_b100")
 GUST = Value(9.0, "m/s", "design.md: horizontal gust / crosswind for LC2 and LC3 (Claude's call, Lorenzo can change)",
               "assumed")
 GUST_OVERSHOOT = num(2.0, "assumption: a sharp-edged gust makes α overshoot while the rocket weathercocks "
                            "(≈ 2 × the static gust angle, upper bound); applied to LC2 only")
-SAFETY_FACTOR = num(1.5, "Lorenzo 2026-11-20: 1.5 on loads (design case G154)", "measured")
+SAFETY_FACTOR = num(1.5, "decision, Lorenzo 2026-11-20: 1.5 on loads (design case G154)", "assumed")
 FLUTTER_SPEED_FACTOR = num(1.5, "design.md: flutter speed ≥ 1.5 × max speed (usual criterion)", "assumed")
 
 
