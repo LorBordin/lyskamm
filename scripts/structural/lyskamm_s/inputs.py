@@ -442,11 +442,19 @@ SAFETY_FACTOR = num(1.5, "decision, Lorenzo 2026-11-20: 1.5 on loads (design cas
 FLUTTER_SPEED_FACTOR = num(1.5, "design.md: flutter speed ≥ 1.5 × max speed (usual criterion)", "assumed")
 
 
-def mass_items(config: str) -> list[MassItem]:
-    """Fixed items + the configuration's motor, extra mass and nose ballast."""
+def motor_mass(config: str, burnout: bool = False) -> Value:
+    """Motor mass at lift-off, or the empty case at burnout (propellant burnt)."""
+    c = CONFIGS[config]
+    if not burnout:
+        return c.motor_mass
+    return Value(c.motor_mass.v - c.prop_mass.v, "kg", "derived: motor_mass − prop_mass (burnout)", "derived")
+
+
+def mass_items(config: str, burnout: bool = False) -> list[MassItem]:
+    """Fixed items + the configuration's motor (lift-off or burnout mass), extra mass and nose ballast."""
     c = CONFIGS[config]
     items = list(MASS_ITEMS)
-    items.append(MassItem("motor " + c.motor, c.motor_x_start, c.motor_len, c.motor_mass))
+    items.append(MassItem("motor " + c.motor, c.motor_x_start, c.motor_len, motor_mass(config, burnout)))
     if c.extra.v > 0:
         items.append(MassItem("extra (e-bay)", mm(270, _EXTRA + "; 50 mm block mid lower e-bay", "assumed"),
                               mm(50, _EXTRA, "assumed"), c.extra))
@@ -456,5 +464,5 @@ def mass_items(config: str) -> list[MassItem]:
     return items
 
 
-def total_mass(config: str) -> float:
-    return sum(m.mass.v for m in mass_items(config))
+def total_mass(config: str, burnout: bool = False) -> float:
+    return sum(m.mass.v for m in mass_items(config, burnout))

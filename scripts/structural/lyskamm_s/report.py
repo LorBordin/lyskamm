@@ -364,7 +364,7 @@ def fig_loads():
 def fig_lc2_forces():
     lc = Ld.load_case("LC2", "g154_b50")
     d = Ld.distribution(lc)
-    mu = Ld._mu(I.mass_items(lc.config))
+    mu = Ld._mu(I.mass_items(lc.config, lc.burnout))
     xc = 0.5 * (Ld.X[:-1] + Ld.X[1:])
     inertia = -mu * (d["a_y"] + d["theta_dd"] * (xc - d["x_cg"]))      # N per 1 mm cell
     fig, axs = plt.subplots(2, 1, figsize=(8, 4.6), sharex=True, constrained_layout=True,

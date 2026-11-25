@@ -50,3 +50,16 @@ def test_worst_over_configs():
             assert jl.M == pytest.approx(max(abs(per_cfg[c][j.name].M) for c in per_cfg))
             assert jl.P_comp == pytest.approx(max(max(per_cfg[c][j.name].P, 0) for c in per_cfg))
             assert jl.P_tens == pytest.approx(max(max(-per_cfg[c][j.name].P, 0) for c in per_cfg))
+
+
+def test_lc2_burnout_mass():
+    """LC2 is at burnout: motor case without propellant (review C4.8)."""
+    import numpy as np
+    assert I.total_mass("g154_b50", burnout=True) == pytest.approx(I.total_mass("g154_b50") - 0.134)
+    lc2 = Ld.load_case("LC2", "g154_b50")
+    assert lc2.burnout and not Ld.load_case("LC1", "g154_b50").burnout
+    assert abs(Ld.joint_loads(lc2)["J5"].M) == pytest.approx(1.65, rel=0.03)
+    d = Ld.distribution(lc2)
+    fin = (d["x"] > 0.60) & (d["x"] < 0.70)
+    assert float(np.min(d["M"][fin])) == pytest.approx(-1.28, rel=0.03)
+    assert abs(Ld.joint_loads(Ld.load_case("LC2", "g154_b100"))["J5"].M) == pytest.approx(1.44, rel=0.03)

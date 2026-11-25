@@ -203,8 +203,9 @@ def motor_tube_checks() -> list[Check]:
         c = I.CONFIGS[cfg]
         x0, x1 = c.motor_x_start.v, c.motor_x_start.v + c.motor_len.v
         a_lat = max(abs(d["a_y"] + d["theta_dd"] * (x - d["x_cg"])) for x in (x0, x1))
-        if c.motor_mass.v * a_lat > F:
-            F, worst = c.motor_mass.v * a_lat, cfg
+        m_mot = I.motor_mass(cfg, burnout=True).v          # LC2 is at burnout
+        if m_mot * a_lat > F:
+            F, worst = m_mot * a_lat, cfg
     D, L = I.GEOMETRY.motor_case_od.v, I.CONFIGS["g154_b50"].motor_len.v
     return [Check("motor tube 0.9 mm", "lateral motor inertia (bearing on the tube)", "LC2", F / (D * L),
                   Jt.bear_xy(), unit="Pa", formula=r"p = m_{motor} a_{lat} / (D L)",

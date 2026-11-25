@@ -39,19 +39,21 @@ class LoadCase:
     alpha: float      # angle of attack (rad)
     drag_q: float     # dynamic pressure used for drag (Pa)
     text: str
+    burnout: bool = False   # motor mass without propellant (LC2, max q at burnout)
 
 
 def load_case(name: str, config: str) -> LoadCase:
     c = I.CONFIGS[config]
     gust = I.GUST.v
-    m = I.total_mass(config)
+    m = I.total_mass(config, burnout=(name == "LC2"))
     if name == "LC1":   # boost, peak acceleration; drag at max q (conservative), no angle of attack
         return LoadCase(name, config, c.a_max.v, 0.0, c.v_max.v, 0.0, c.q_max.v,
                         "Boost: peak axial acceleration, drag at its maximum (conservative), α = 0")
     if name == "LC2":   # max q at burnout, gust; coasting (thrust 0): the rocket decelerates by drag + gravity
         k = I.GUST_OVERSHOOT.v
         return LoadCase(name, config, -c.drag_max.v / m - G0, c.q_max.v, c.v_max.v, k * math.atan(gust / c.v_max.v),
-                        c.q_max.v, f"Max q at burnout + {gust:.0f} m/s gust (α × {k:g} overshoot); coasting (thrust 0)")
+                        c.q_max.v, f"Max q at burnout + {gust:.0f} m/s gust (α × {k:g} overshoot); coasting (thrust 0), "
+                        "motor case empty", burnout=True)
     if name == "LC3":   # rail exit in crosswind; axial acceleration taken = peak (conservative)
         rho = aero.isa(0.0)[0]
         q = aero.dynamic_pressure(rho, c.v_rail.v)
@@ -78,8 +80,8 @@ def _point(forces) -> np.ndarray:
     return f
 
 
-def _airframe_items(config):
-    return [it for it in I.mass_items(config) if not it.name.startswith("motor")]
+def _airframe_items(config, burnout: bool = False):
+    return [it for it in I.mass_items(config, burnout) if not it.name.startswith("motor")]
 
 
 def thrust_on_airframe(lc: LoadCase) -> float:
@@ -97,12 +99,12 @@ def distribution(lc: LoadCase) -> dict[str, np.ndarray]:
     """P, V, M at the grid points X (cell boundaries). P compression +, V and M in the plane of α."""
     c = I.CONFIGS[lc.config]
     # axial
-    m_af = _mu(_airframe_items(lc.config))
+    m_af = _mu(_airframe_items(lc.config, lc.burnout))
     drag = _point(aero.drag_forces(lc.drag_q))
     fb = _point([(c.motor_x_start.v, -thrust_on_airframe(lc))])
     P = np.concatenate([[0.0], np.cumsum(m_af * (lc.a + G0) + drag + fb)])
     # lateral
-    mu = _mu(I.mass_items(lc.config))
+    mu = _mu(I.mass_items(lc.config, lc.burnout))
     xc = 0.5 * (X[:-1] + X[1:])
     m_tot = mu.sum()
     x_cg = (mu * xc).sum() / m_tot
