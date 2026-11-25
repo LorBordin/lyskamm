@@ -89,13 +89,10 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 
 ## Status
 - **Current stage:** stage 0 done; **stage 1 — project S (structural, pass 1) active** (2026-11-20).
-- **Next step:** S Task 12 — the **review of the whole pass-1 PDF is complete** (2026-11-25: Summary, ch. 1–12,
-  appendix). Next: **apply `docs/projects/S_structural/report/review_notes.md`** (text in `structural_pass1.tex`,
-  model changes in `scripts/structural/lyskamm_s/`), re-run, re-compile, Lorenzo re-reads the changed parts; then
-  tests (priority order C11.1: M3 eye-insert pull-out + T1 → T5 closure floor → T2/T3 → T4). Model changes to apply:
-  burnout motor mass in LC2 (C4.8), PETG-CF TDS V3.0 (C5.1), inserts 2.5 mm (C2.2), **flutter formula √2 bug +
-  NACA airfoil factor** (C7.1/C7.2), bulkhead as annular plate + σ_t skins (C6.5/C6.6), e-bay bars bottomed in the
-  closures (C6.7: new closure-floor checks, H8 rewritten), solid walls (C9.7), threaded-rod checks (C2.1).
+- **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
+  re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
+  Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order
+  of ch. 11 (M3 eye-insert pull-out + T1 → T5 closure floor → T2/T3 → T4 after the motor tests).
 - **Open questions:**
   1. ~~G115 design margin~~ → decided: G154 × 1.5 (session 10).
   2. Deployment method: black-powder charge? (D session.) Also the late-deployment speed to design for (LC5).
@@ -175,4 +172,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   solid (5 perimeters; mid/lower fuselage solid only ≈ 20 mm at the ends). Recovery reframed: nominal opening
   ≈ 25 N; requirement for D: open below ≈ 16 m/s. FEM case B adopted as best estimate. TDS URLs recorded; bar
   alloy unknown (AliExpress) → 110 MPa lower bound. Next: apply the notes, re-run, re-compile.
+- 2026-11-25 (cont.): **Task 13 — report v2** (branch `s-report-v2`, 13 commits). Model fixes: LC2 burnout mass
+  (J5 M 1.40 → 1.65 N·m, MS 0.85 → 0.56), flutter TN 4197 form + NACA J 0.472 (V_f 323 → 157 m/s, MS −0.21 on speed;
+  deferred), bulkhead annular plate (MS 7.3 → 0.70, k_a 5.9 → 1.70), e-bay bars bottomed (preload limits 211 / 398 /
+  610 N, design preload 150 N, new bar-line checks), solid walls, inserts 2.5 mm (FEM insert cases re-run: J5 boss
+  MS at 30 m/s +0.15 → −0.02), PETG-CF V3.0, aluminium 110 MPa. Envelope: k_q 1.56 (q ≤ 16.7 kPa), flutter governs
+  (v ≤ 105 m/s). Text rewritten per `review_notes.md` (all items ticked). Final review by a fresh reviewer: 3
+  important findings fixed (fail count, stale 45 N, sweep "OK"); 4 minors deferred (ledger). Tests 79 passed.
 

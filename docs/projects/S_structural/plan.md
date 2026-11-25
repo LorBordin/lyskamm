@@ -194,8 +194,8 @@ Appendix: all inputs with source and confidence.
 - [ ] **Step 6:** Commit `S: pass-1 report (PDF)`.
 
 ### Task 12: Review with Lorenzo, tests, close
-- [ ] **Step 1:** Walk Lorenzo through the PDF; collect corrections; re-run and re-compile. *(Walk-through done
-  2026-11-25, all corrections in `report/review_notes.md`; applying them, re-run and re-compile still to do.)*
+- [x] **Step 1:** Walk Lorenzo through the PDF; collect corrections; re-run and re-compile. *(Walk-through done
+  2026-11-25; applied, re-run and re-compiled in Task 13 → report v2.)*
 - [ ] **Step 2:** Agree which tests (T1–T4) he runs; when results arrive, set `confidence="test"` values in
   `inputs.py`, re-run, regenerate the PDF.
 - [ ] **Step 3:** Update `PLAN.md` (Status, Session log, stage-1 S status) and this plan; commit.
@@ -231,7 +231,7 @@ line in the commit message (13.2–13.8), then the full re-run and the envelope 
    updated to the new values, not deleted.
 5. Envelope/sweep: a curve is "OK" only if a, q **and** v (flutter) are within limits.
 
-- [ ] **13.1 Inputs** (`lyskamm_s/inputs.py`, `tests/test_inputs.py`) — C2.2, C5.1, C6.10, C6.12, C9.7, CA.1–CA.5.
+- [x] **13.1 Inputs** (`lyskamm_s/inputs.py`, `tests/test_inputs.py`) — C2.2, C5.1, C6.10, C6.12, C9.7, CA.1–CA.5.
   - Test `test_review_inputs`: `GEOMETRY.insert_len.v == 0.0025`; PETG-CF `sigma_t_xy 35e6, sigma_t_z 29e6,
     sigma_b_xy 70e6, sigma_b_z 48e6` (E unchanged 2460/1340 MPa); aluminium `sigma_t_xy.v == 110e6`;
     G154 `motor_mass.conf == "assumed"`; `SAFETY_FACTOR.conf == "assumed"`.
@@ -245,13 +245,13 @@ line in the commit message (13.2–13.8), then the full re-run and the envelope 
     ("snug", ≈ 0.09 N·m) instead of 500 N; 500 N kept only as the "firmly tightened" sensitivity.
   - Run `uv run pytest` → all pass except tests pinned to old values (fixed in their sub-task). Commit
     `S: review inputs (inserts 2.5 mm, PETG-CF V3.0, sources, confidence)`.
-- [ ] **13.2 Burnout motor mass in LC2** (`inputs.py`, `loads.py`, `tests/test_loads.py`) — C4.8, C6.11.
+- [x] **13.2 Burnout motor mass in LC2** (`inputs.py`, `loads.py`, `tests/test_loads.py`) — C4.8, C6.11.
   - Interface: `I.mass_items(config, burnout: bool = False)`, `I.total_mass(config, burnout=False)`;
     `LoadCase` gets `burnout: bool` (True for LC2 only); `Ld.distribution` uses it.
   - Test `test_lc2_burnout_mass`: g154_b50 LC2 → J5 |M| ≈ 1.65 N·m (rel 0.03), min M at fin root ≈ −1.28
     (rel 0.03); g154_b100 J5 ≈ 1.44; LC1/LC3 unchanged.
   - Commit with J5 M, J6 tension (0.95 → ≈ 1.54 N) before → after.
-- [ ] **13.3 Flutter** (`fins.py`, `tests/test_fins.py`) — C7.1, C7.2.
+- [x] **13.3 Flutter** (`fins.py`, `tests/test_fins.py`) — C7.1, C7.2.
   - `flutter_speed(G_pa, t, cr, ct, span, alt_m, j_ratio: float = 1.0) -> float`: denominator
     `1.337·AR³·P·(λ+1)/((AR+2)(t/c)³)` (no extra 2); V_f × √j_ratio; `fin_checks` passes `I.FIN_J_RATIO.v` and
     reports MS on speed and on q (`(V_f/(1.5 v))² − 1`).
@@ -259,7 +259,7 @@ line in the commit message (13.2–13.8), then the full re-run and the envelope 
     `(V/a)² = G_psi / (39.3·A³/((t/c)³(A+2)) · (λ+1)/2 · p/14.696)` agree to 1e-3; `test_flutter_hand_value`
     → flat ≈ 228 m/s (rel 0.02), with `j_ratio=0.472` ≈ 157 m/s (rel 0.02).
   - Commit: V_f upper 323 → ≈ 157, lower 355 → ≈ 172; MS on speed and q.
-- [ ] **13.4 Thrust bulkhead** (`rods.py`, `tests/test_rods.py`) — C6.5, C6.6.
+- [x] **13.4 Thrust bulkhead** (`rods.py`, `tests/test_rods.py`) — C6.5, C6.6.
   - `annular_plate_ring_moment(W, a, b, r0, nu) -> float`: max |M_r|, |M_t| (N·m/m) of an annular plate, outer
     edge simply supported, inner edge free, ring load at r0 (axisymmetric solution: θ = A r + B/r inside r0,
     θ = −(c/D)(r/2 ln r − r/4) + K₁r/2 + K₂/r outside, c = W/2π; M_r(b) = 0, θ and θ′ continuous at r0,
@@ -267,7 +267,7 @@ line in the commit message (13.2–13.8), then the full re-run and the envelope 
   - Tests: `test_annular_plate_solid_limit` (b = 1e-6 → `plate_ring_moment` rel 1e-3);
     `test_annular_plate_value` (W 176, a 25, b 7.5, r0 16.5 mm, ν 0.35 → ≈ 22.9 N, rel 0.01).
   - `bulkhead_checks` uses it and the allowable σ_t,xy (skins in tension). Commit: MS 7.29 → ≈ 0.70.
-- [ ] **13.5 E-bay** (`rods.py`, `recovery.py`, `tests/test_rods.py`) — C2.1, C6.7–C6.10, C8.3.
+- [x] **13.5 E-bay** (`rods.py`, `recovery.py`, `tests/test_rods.py`) — C2.1, C6.7–C6.10, C8.3.
   - Model per C6.7: bars bottomed in the closures, shells slightly compressed (S ≤ F). Checks (assembly, SF 1):
     closure floor under the bar end (ring Ø3.5–5, 10.0 mm² × σ_br,z ≈ 211 N); head + Ø7 washer per closure
     (`upper_closure` solid 28.9 mm² ≈ 610 N, `lower_closure` 3-wall annulus Ø3.5–6.0, 18.8 mm² ≈ 397 N);
@@ -278,26 +278,26 @@ line in the commit message (13.2–13.8), then the full re-run and the envelope 
     `preload_limits()["lower_closure_head"]`.
   - Tests: `test_preload_limits` (≈ 211 / 397 / 610 N, rel 0.02); `test_all_checks_positive` keeps loads ≥ 0.
   - Commit: e-bay rows before → after; recovery bar path MS 0.39 → ≈ −0.09 (v_lim ≈ 29 m/s).
-- [ ] **13.6 Walls and rods** (`rods.py`, `tests/test_rods.py`) — C6.1, C6.2, C6.9, C9.7.
+- [x] **13.6 Walls and rods** (`rods.py`, `tests/test_rods.py`) — C6.1, C6.2, C6.9, C9.7.
   - `wall_eff(x: float) -> float` from the zones of 13.1 (1.0 solid; 2-wall zones via `effective_thickness`);
     `bending_share(x, bonded: bool = True)`; unbonded uses each rod's own I (4 × π(5⁴−3⁴)/64 mm⁴).
   - Tests: `test_unbonded_share_small` (0.01 < share(0.45, bonded=False) < 0.06); `test_solid_walls`
     (`wall_eff(0.45) == 1.0`). Commit: shell stresses −14 %, rod share range.
-- [ ] **13.7 Recovery and joints text-side numbers** (`recovery.py`, `joints.py`) — C8.1, C8.2, C8.6, C5.4.
+- [x] **13.7 Recovery and joints text-side numbers** (`recovery.py`, `joints.py`) — C8.1, C8.2, C8.6, C5.4.
   - Export `opening_force(6.0)` (nominal ≈ 25 N), `mass_ratio(m) -> float` (R_m = ρ(C_D S)^1.5/m ≈ 0.67 at 0.9 kg),
     the J5 worked example table (5 modes) and the J6 halves table (masses, drags, decelerations, C5.5).
   - Test `test_mass_ratio` (0.67 ± 0.02). Commit.
-- [ ] **13.8 FEM inserts at 2.5 mm** (`fem/run_fem.py`, `fem/summarize.py`) — C9.3.
+- [x] **13.8 FEM inserts at 2.5 mm** (`fem/run_fem.py`, `fem/summarize.py`) — C9.3.
   - Insert cases: loaded band r 25.4–27.9 (was 24.9–27.9). Re-run `J5_insert`, `J8_insert` at h 0.1 (memory
     guard in the script). Expected J5 insert boss LC5 MS 0.15 → ≈ −0.04. Average −σ₃ like the others and keep
     the raw peak as an extra column (C9.2). Commit with before → after.
-- [ ] **13.9 Full re-run and envelope** (`envelope.py`, `report.py`, `tests/test_envelope.py`) — C10.1, C10.2.
+- [x] **13.9 Full re-run and envelope** (`envelope.py`, `report.py`, `tests/test_envelope.py`) — C10.1, C10.2.
   - Sweep: a curve is OK only if a, q and v_max ≤ V_f/1.5 hold; add the v column.
   - Tests: `test_drivers` includes the flutter limit; `test_f35_runs_everywhere` (every check function runs for
     `f35`, all flight MS > 0).
   - Run `uv run python -m lyskamm_s.report`; compare with the estimates: k_a ≈ 1.70, k_q ≈ 1.57, v ≈ 0.79
     (flutter binding), J5 LC2 MS ≈ 0.57. Write the before → after margin list to the commit message.
-- [ ] **13.10 Figures and tables** (`report.py`) — F2.1–F2.4, C3.1, C4.1–C4.4, C6.3, C6.11, C7.6, C8.4, C8.5,
+- [x] **13.10 Figures and tables** (`report.py`) — F2.1–F2.4, C3.1, C4.1–C4.4, C6.3, C6.11, C7.6, C8.4, C8.5,
   C10.2, C10.5, S1.
   - Fig. 2.1 real profile + short parts named, thrust arrow at x 710; LC1 V/M panels dropped; Fig. 4.2 fits the
     page; Table 4.2 LC header; Table 3.1 LC1 "—" for v and q; Fig. 6.1 labels + bonded/unbonded band; fins table
@@ -305,13 +305,13 @@ line in the commit message (13.2–13.8), then the full re-run and the envelope 
     margin tables split flight / recovery (v_lim); envelope figure with a v_max panel; motor-tube row in kPa.
   - Test `test_ms_cell_near_zero` (`ms_cell(-0.002)` has no "fail" colour and no "−0.00"). Compile and look at
     every figure. Commit.
-- [ ] **13.11 Text** (`report/structural_pass1.tex`) — all remaining `[ ]` items of `review_notes.md`, chapter by
+- [x] **13.11 Text** (`report/structural_pass1.tex`) — all remaining `[ ]` items of `review_notes.md`, chapter by
   chapter: Summary (S1, S2), ch. 1 (C1.1–C1.3), ch. 2 (C2.1–C2.6, H3/H8/H18/H19/H22 rewritten), ch. 3 (C3.2),
   ch. 4 (C4.3, C4.5–C4.9), ch. 5 (C5.1–C5.5), ch. 6 (C6.1–C6.12), ch. 7 (C7.1–C7.7), ch. 8 (C8.1–C8.7),
   ch. 9 (C9.1–C9.6, "how to read a FEM" box), ch. 10 (C10.1–C10.6), ch. 11 (C11.1–C11.8, T4 formula, new T5),
   ch. 12 (C12.1), appendix A (CA.1–CA.5), new appendix B "Changes from v1". Tick each ID `[x]` in
   `review_notes.md` as it is written. Commit per 2–3 chapters.
-- [ ] **13.12 Close.** `xelatex` twice → no undefined references (`grep -c undefined structural_pass1.log` = 0), no
+- [x] **13.12 Close.** `xelatex` twice → no undefined references (`grep -c undefined structural_pass1.log` = 0), no
   overfull boxes > 10 pt in tables; Review-focus checks 1 and 5; `review_notes.md` has no `[ ]` left (or each
   remaining one is marked `[-]` with a reason). List for Lorenzo the pages/sections that changed. Update
   `PLAN.md` Status + Session log and this plan. Commit `S: pass-1 report v2 (PDF)`.
@@ -355,4 +355,8 @@ line in the commit message (13.2–13.8), then the full re-run and the envelope 
   `report/review_notes.md`, all approved). Key model fixes found: flutter formula √2 + NACA airfoil (V_f ≈ 157 m/s,
   G154 flutter deferred to the motor tests), bulkhead annular plate (MS ≈ 0.70, a-limit ≈ 32 g), e-bay bars bottomed
   in the closures (preload ≲ 200 N, assembly rule), solid fuselage walls. Next: apply the notes, re-run, re-compile.
+- 2026-11-25: **Task 13 done** (branch `s-report-v2`): review applied, re-run, report v2 compiled; final review fixes
+  committed. Deferred minors (ledger): hard-coded preload-area strings in `rods.preload_checks`, duplicated burnout
+  mass in `recovery.py`, unused `WALL_ZONES["body_perimeters"]`, FEM wall cases still with the raw −σ₃ peak.
+  Next: Lorenzo re-reads v2, merge; Task 12 step 2 (tests).
 
