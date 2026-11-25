@@ -1,9 +1,12 @@
 """Fins: flutter speed and root bending.
 
-Flutter (NACA TN 4197, as simplified by Martin / Apogee "Peak of Flight" 291):
-    V_f = a · sqrt( G / [ 1.337 · AR³ · P · (λ + 1) / (2 (AR + 2) (t/c)³) ] )
-a = speed of sound, G = shear modulus of the fin, P = air pressure (G and P in the same unit — the original uses psi),
-AR = span² / area (one fin), λ = tip/root chord, t/c = thickness / root chord. Criterion: V_f ≥ 1.5 · V_max.
+Flutter (Martin, NACA TN 4197, 1958):  (V_f/a)² = G / [ 39.3 A³/((t/c)³(A+2)) · (λ+1)/2 · p/p0 ]  (psi, p0 14.696)
+    → V_f = a · sqrt( G / [ 1.337 · AR³ · P · (λ + 1) / ((AR + 2) (t/c)³) ] )       (1.337 = 39.3 / 14.696 / 2)
+The form printed in Apogee "Peak of Flight" 291 has an extra 2 in the denominator (applies the ½ twice, V_f √2 too
+high; corrected in Peak of Flight 615) — review C7.1. a = speed of sound, G = shear modulus, P = air pressure (G and P
+in the same unit), AR = span² / area (one fin), λ = tip/root chord, t/c = max thickness / root chord.
+The formula is for a flat plate; the fins are NACA 00xx: torsion constant J = j_ratio × the flat plate's (C7.2), and
+V_f ∝ √(G J) → × √j_ratio. Criterion: V_f ≥ 1.5 · V_max; the margin is also given on q: (V_f / (1.5 V_max))² − 1.
 
 Root bending: the fin set's normal force (Barrowman CNα with body interference) at angle α, half of it on each of
 the two fins perpendicular to the flow plane (conservative), acting at the span-wise centre of area
@@ -24,14 +27,15 @@ from .joints import Check
 PSI = 6894.757
 
 
-def flutter_speed(G_pa: float, t: float, cr: float, ct: float, span: float, alt_m: float) -> float:
+def flutter_speed(G_pa: float, t: float, cr: float, ct: float, span: float, alt_m: float,
+                  j_ratio: float = 1.0) -> float:
     rho, T, a = aero.isa(alt_m)
     P = rho * 287.05 * T
     S = (cr + ct) / 2 * span
     AR = span ** 2 / S
     lam = ct / cr
-    denom = 1.337 * AR ** 3 * (P / PSI) * (lam + 1) / (2 * (AR + 2) * (t / cr) ** 3)
-    return a * math.sqrt((G_pa / PSI) / denom)
+    denom = 1.337 * AR ** 3 * (P / PSI) * (lam + 1) / ((AR + 2) * (t / cr) ** 3)
+    return a * math.sqrt(j_ratio * (G_pa / PSI) / denom)
 
 
 def fin_checks() -> list[Check]:
@@ -45,12 +49,15 @@ def fin_checks() -> list[Check]:
         # flutter: worst config = the one with the highest max speed
         cfg = max(I.DESIGN_CONFIGS, key=lambda c: I.CONFIGS[c].v_max.v)
         c = I.CONFIGS[cfg]
-        vf = flutter_speed(G, t, cr, ct, s, c.alt_q_max.v)
-        vf_xy = flutter_speed(G_xy, t, cr, ct, s, c.alt_q_max.v)
+        jr = I.FIN_J_RATIO.v
+        vf = flutter_speed(G, t, cr, ct, s, c.alt_q_max.v, jr)
+        vf_xy = flutter_speed(G_xy, t, cr, ct, s, c.alt_q_max.v, jr)
+        ms_q = (vf / (I.FLUTTER_SPEED_FACTOR.v * c.v_max.v)) ** 2 - 1
         out.append(Check(name, "flutter speed vs max speed", "LC2", c.v_max.v, vf, unit="m/s", sf=I.FLUTTER_SPEED_FACTOR.v,
                          hyp=("H6",), formula=r"V_f = a\sqrt{\frac{G}{1.337 AR^3 P (\lambda+1) / (2(AR+2)(t/c)^3)}}",
-                         detail=f"G = {G / 1e6:.0f} MPa → V_f = {vf:.0f} m/s (with G_xy = {G_xy / 1e6:.0f} MPa: "
-                                f"{vf_xy:.0f} m/s); V_max = {c.v_max.v:.0f} m/s ({cfg}), alt {c.alt_q_max.v:.0f} m"))
+                         detail=f"G = {G / 1e6:.0f} MPa, NACA 00xx J = {jr:.3f} × flat plate → V_f = {vf:.0f} m/s "
+                                f"(with G_xy = {G_xy / 1e6:.0f} MPa: {vf_xy:.0f} m/s); V_max = {c.v_max.v:.0f} m/s "
+                                f"({cfg}), alt {c.alt_q_max.v:.0f} m; MS on q = {ms_q:+.2f}"))
         # root bending and socket, LC2 and LC3
         cna_set = aero.fin_cna(cr, ct, f["sweep"], s, f["n"])
         y = s / 3 * (cr + 2 * ct) / (cr + ct)

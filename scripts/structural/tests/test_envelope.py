@@ -17,7 +17,10 @@ def test_sorted_by_ms():
 
 def test_load_factor_zero_ms():
     k = E.max_load_factor()
-    assert k > 1.0                                   # the G154 design case passes the motor-driven checks
+    # flutter (corrected formula + NACA airfoil, review C7.1/C7.2) is below the 1.5 criterion for the G154: k_v < 1;
+    # deferred to the real motor tests (Lorenzo 2026-11-25). The other drivers keep the G154 inside.
+    f = E.factors()
+    assert f["v"][0] < 1.0 and f["a"][0] > 1.0 and f["q"][0] > 1.0
     m = min(E.scaled_ms(c, k) for c in E.all_checks() if E.driver(c))
     assert m == pytest.approx(0.0, abs=0.01)
 
