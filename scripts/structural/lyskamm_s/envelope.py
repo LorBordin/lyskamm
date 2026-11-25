@@ -125,11 +125,5 @@ def verdict(r: dict, env: dict) -> list[str]:
 
 
 def sweep(impulses, averages) -> list[dict]:
-    env = envelope()
-    rows = []
-    for imp in impulses:
-        for avg in averages:
-            r = simulate(imp, avg)
-            r["ok"] = not verdict(r, env)
-            rows.append(r)
-    return rows
+    """Flights only: the verdict depends on the current limits and is recomputed by the report (verdict())."""
+    return [simulate(imp, avg) for imp in impulses for avg in averages]

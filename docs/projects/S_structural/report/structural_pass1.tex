@@ -63,8 +63,10 @@
 take the projected \textbf{G154} (154~Ns, 206~N peak thrust) with a \textbf{safety factor of \SF{} on the loads}?
 If not, where does it give way, and what is the strongest motor it accepts?
 
-\textbf{First flight (F35).} Every check passes with a large margin: the F35 gives 5.3~g, \VfF~m/s and
-1.9~kPa, far below every limit of this report (flutter margin on speed \MSflutFthirtyfive).
+\textbf{First flight (F35).} The F35 gives 5.3~g, \VfF~m/s and 1.9~kPa: its acceleration and dynamic pressure are
+3.6 and 5.6 times smaller than the G154's, so every load-driven check holds with a much larger margin than for the
+G154 (the checks are computed for the G154 and scale with these loads); its flutter margin on speed is
+\MSflutFthirtyfive.
 
 \textbf{Answer for the G154, flight.} Every joint, wall, rod, bar, bulkhead and fin root holds under the flight loads
 (boost, maximum dynamic pressure with a gust, rail exit in a crosswind; \Nchecks{} item/failure-mode pairs are checked
@@ -79,13 +81,13 @@ maximum speed is known (options: fins printed flat, or a lower speed).
 
 \textbf{Motor envelope.} Apart from flutter, a bigger motor is limited by the dynamic pressure,
 $q \le \qlim$~kPa (the G154 reaches \qdesign~kPa; about 200~Ns of total impulse at 154~N average thrust), and by the
-acceleration through the thrust bulkhead, $k_a$ = \ka{} (peak thrust about \thrustlim~N). Above ≈~175~Ns the rocket
-also needs more nose ballast to stay above 1 caliber of stability.
+acceleration through the thrust bulkhead, $k_a$ = \ka{} (peak thrust about \thrustlim~N). Low average thrusts, and impulses above
+≈~175~Ns, also need more nose ballast to stay above 1 caliber of stability.
 
 \textbf{Recovery: requirement for project D.} At a nominal opening near apogee (1--6~m/s) the parachute pulls
 \Fnominal~N or less and every item has a large margin. The force grows with $v^2$; the first item to reach its limit
-is the J5 outer wall, at an opening speed of \VlimMin~m/s (about 1.5~s after apogee). \textbf{The parachute must open
-below ≈~\VlimMin~m/s} — the input for project D. At the \Vopen~m/s fault case (\Fopen~N) \Nfail{} checks fail; above
+is the J5 outer wall, at an opening speed of \VlimMin~m/s (about 1.5--2~s after apogee). \textbf{The parachute must open
+below ≈~\VlimMin~m/s} — the input for project D. At the \Vopen~m/s fault case (\Fopen~N) \NfailRec{} recovery checks fail; above
 the limit the weakest joint tears, not the cord. The opening factor used ($C_k = 1.8$) is an upper bound.
 
 \textbf{E-bay assembly rule.} The aluminium bars bottom in their closure pockets: the M3 bar screws only squeeze the
@@ -657,7 +659,7 @@ pressure. MS at \Preload~N: \MSfloor{} (bar end, safety factor 1 for an assembly
 "firmly" tightened screw (\PreloadFirm~N) would crush the floor under the bar end on paper (the allowable is
 conservative, 1.2 × the across-layer tensile strength with the knock-downs, not a measured compressive strength):
 worth a look at the floors at the next disassembly. The minimum preload is small: it only has to keep the bars
-seated (≈ 45~N per bar in flight with the factor 1.5, plus the recovery load if it goes through the bars,
+seated (≈ \BarFlight~N per bar in flight with the factor 1.5, plus the recovery load if it goes through the bars,
 chapter~\ref{ch:recovery}). The half-shell compression check uses the closed-cylinder buckling stress, which is only
 indicative for an open half-shell; at these stresses (bound \Preload~N per bar) it does not matter.
 
@@ -727,7 +729,7 @@ close to the neutral axis — a small stress concentration.
 At a nominal opening near apogee (1--6~m/s) the parachute pulls \Fnominal~N or less and every item has a large
 margin. The force grows with $v^2$: every item is given the opening speed at which it reaches its limit. The lowest
 is \VlimMin~m/s (\VlimMinItem, outer wall bearing) — the requirement for project D: \textbf{the canopy must open below
-≈~\VlimMin~m/s}, i.e.\ within about 1.5~s of apogee. Above that the weakest joint tears, not the cord. At the
+≈~\VlimMin~m/s}, i.e.\ within about 1.5--2~s of apogee. Above that the weakest joint tears, not the cord. At the
 \Vopen~m/s fault case (\Fopen~N) several joints and both anchors fail.
 \end{inshort}
 
@@ -905,8 +907,9 @@ thrust of about \thrustlim~N for a G154-like motor (\ka{} × its 206~N peak; v1 
 model). To translate the limits into motors, the G154 curve was scaled in impulse and average thrust and flown in
 OpenRocket (+200~g, 50~g ballast; Figure~\ref{fig:envelope}, Table~\ref{tab:sweep}). With the assumed $G$ every
 curve, the G154 included, is above the flutter limit — the open point of chapter~\ref{ch:fins}. Ignoring flutter,
-curves up to about 200~Ns pass at 154~N average; the 300~N-average curves exceed the acceleration limit. Above
-≈ 175~Ns the stability also drops below 1 caliber with 50~g of ballast: more ballast or a longer nose would be needed.
+curves up to about 200~Ns pass at 154~N average; the 300~N-average curves exceed the acceleration limit. With 50~g of ballast
+the stability drops below 1 caliber for the 100~N-average curves and above ≈ 175~Ns: more ballast or a longer nose
+would be needed.
 
 \begin{figure}[H]\centering
 \includegraphics[width=\linewidth]{figures/envelope.pdf}
@@ -969,7 +972,7 @@ curve of the real motor} (maximum speed and acceleration → flutter and envelop
 \begin{enumerate}[itemsep=4pt]
 \item \textbf{FEM factors for the outer wall — decided.} Case B (countersink bearing) is the best estimate, case A
 the lower bound, the hand checks lie between (chapter~\ref{ch:fem}); test T1 confirms.
-\item \textbf{Design opening speed (project D).} The parachute must open below ≈ \VlimMin~m/s (about 1.5~s after
+\item \textbf{Design opening speed (project D).} The parachute must open below ≈ \VlimMin~m/s (about 1.5--2~s after
 apogee; altimeter logic, backup charge timing). A refined $C_k$ (mass ratio \Rm, elastic cord) would raise every
 limit by $\sqrt{1.8/C_k}$; a redesign of the weak joints (thicker outer wall at the screw row, longer edge distance,
 more screws) or a shock absorber in the cord would too.

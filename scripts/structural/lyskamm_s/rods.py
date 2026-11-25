@@ -239,6 +239,16 @@ def ebay_checks(lc_name: str) -> list[Check]:
     return out
 
 
+def bar_flight_force(lc_name: str = "LC2") -> float:
+    """In-plane bending force per e-bay bar, M/(2r), at the largest e-bay moment of the design configs (N)."""
+    Mmax = 0.0
+    for d in _worst_dist(lc_name).values():
+        for lo, hi in EBAY_ZONES:
+            sel = (d["x"] >= lo) & (d["x"] <= hi)
+            Mmax = max(Mmax, float(np.max(np.abs(d["M"][sel]))))
+    return Mmax / (2 * I.GEOMETRY.rod_r.v)
+
+
 def preload_limits() -> dict[str, float]:
     """Largest bar-screw preload each printed contact holds (N), bearing allowable across the layers (review C6.7):
     bar end (ring Ø3.5-Ø5) on the closure floor; head + Ø7 washer on upper_closure (solid) and on lower_closure

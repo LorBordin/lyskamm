@@ -54,7 +54,7 @@ def fin_checks() -> list[Check]:
         vf_xy = flutter_speed(G_xy, t, cr, ct, s, c.alt_q_max.v, jr)
         ms_q = (vf / (I.FLUTTER_SPEED_FACTOR.v * c.v_max.v)) ** 2 - 1
         out.append(Check(name, "flutter speed vs max speed", "LC2", c.v_max.v, vf, unit="m/s", sf=I.FLUTTER_SPEED_FACTOR.v,
-                         hyp=("H6",), formula=r"V_f = a\sqrt{\frac{G}{1.337 AR^3 P (\lambda+1) / (2(AR+2)(t/c)^3)}}",
+                         hyp=("H6",), formula=r"V_f = a\sqrt{\frac{j\,G}{1.337 AR^3 P (\lambda+1) / ((AR+2)(t/c)^3)}}",
                          detail=f"G = {G / 1e6:.0f} MPa, NACA 00xx J = {jr:.3f} × flat plate → V_f = {vf:.0f} m/s "
                                 f"(with G_xy = {G_xy / 1e6:.0f} MPa: {vf_xy:.0f} m/s); V_max = {c.v_max.v:.0f} m/s "
                                 f"({cfg}), alt {c.alt_q_max.v:.0f} m; MS on q = {ms_q:+.2f}"))

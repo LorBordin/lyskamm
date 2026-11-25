@@ -88,3 +88,8 @@ def test_unbonded_share_small():
     s = R.bending_share(0.45, bonded=False)[1]
     assert 0.01 < s < 0.06
     assert R.bending_share(0.45)[1] > 0.6
+
+
+def test_bar_flight_force():
+    """In-plane bending force per e-bay bar in flight, LC2 (final review, Important 2): M/(2r) ≈ 37 N."""
+    assert R.bar_flight_force() == pytest.approx(37.3, rel=0.02)

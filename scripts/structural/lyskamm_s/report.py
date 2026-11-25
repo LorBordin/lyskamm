@@ -545,6 +545,7 @@ def walls_tables():
     NUM["PreLowHead"] = f"{lim['lower_closure_head']:.0f}"
     NUM["PreUpHead"] = f"{lim['upper_closure_head']:.0f}"
     NUM["Preload"] = f"{I.BAR_PRELOAD.v:.0f}"
+    NUM["BarFlight"] = f"{rods.bar_flight_force() * SF:.0f}"
     NUM["PreloadFirm"] = f"{I.BAR_PRELOAD_FIRM.v:.0f}"
     for c in cs:
         if c.item == "e-bay closure floor":
@@ -682,6 +683,20 @@ def fig_vlim():
 
 
 # --------------------------------------------------------------------------------------------- margins, envelope
+def rec_fail_count(checks) -> int:
+    """Recovery checks that fail at the LC5 fault speed and print red (ms_cell shows −0.005 < MS < 0 as 0.00)."""
+    return sum(1 for c in checks if c.lc == "LC5" and c.ms <= -0.005)
+
+
+def sweep_verdict(over: list[str]) -> str:
+    """Structure column of the sweep: a/q limits, and flutter shown separately (deferred, C7.2)."""
+    no_flut = [k for k in over if k != "v"]
+    if "v" not in over:
+        return "OK" if not no_flut else r"\textcolor{fail}{over " + ", ".join(no_flut) + "}"
+    base = "a, q OK" if not no_flut else r"\textcolor{fail}{over " + ", ".join(no_flut) + "}"
+    return base + r" \textcolor{tight}{+ flutter}"
+
+
 def _driver(c):
     return {"a": "a", "q": "q", "v": "v"}.get(E.driver(c), "--")
 
@@ -690,6 +705,7 @@ def margin_tables():
     allc = Jt.worst_per_mode(E.all_checks())
     NUM["Nchecks"] = str(len(allc))
     NUM["Nfail"] = str(sum(c.ms < 0 for c in allc))
+    NUM["NfailRec"] = str(rec_fail_count(allc))
     na = Jt.worst_per_mode([c for c in E.all_checks() if c.lc != "LC5"])   # recovery ranked by v_lim (C10.5)
     rows = [[ms_cell(c.ms), tex(c.item), tex(c.mode), c.lc, _driver(c), qty(c.load, c.unit),
              qty(c.allowable, c.unit)] for c in na[:25]]
@@ -772,10 +788,7 @@ def envelope_tables():
     sweep = json.loads((I.DATA / "envelope_sweep.json").read_text())
     rows = []
     for r in sweep:
-        over = E.verdict(r, env)            # recomputed against the current limits (the json keeps the flights only)
-        no_flut = [k for k in over if k != "v"]
-        verdict = ("OK" if not no_flut else r"\textcolor{fail}{over " + ", ".join(no_flut) + "}") + (
-            r" \textcolor{tight}{(flutter)}" if "v" in over else "")
+        verdict = sweep_verdict(E.verdict(r, env))   # recomputed against the current limits
         stab = num(r["stab"], 2) if r["stab"] >= 1.0 else r"\textcolor{tight}{" + num(r["stab"], 2) + "}"
         rows.append([f"{r['impulse']:.0f}", f"{r['average']:.0f}", num(r["a_max"] / G0, 1), num(r["q_max"] / 1e3, 1),
                      f"{r['v_max']:.0f}", num(r["mach"], 2), stab, f"{r['apogee']:.0f}", verdict])
@@ -783,7 +796,7 @@ def envelope_tables():
           ["impulse (Ns)", "average (N)", r"$a_{max}$ (g)", r"$q_{max}$ (kPa)", r"$v_{max}$", "Mach",
            "stab. (cal)", "apogee (m)", "structure"], rows, long=True, size=r"\scriptsize",
           caption=r"Scaled G154 curves flown in OpenRocket (Sim.java; +200 g, 50 g ballast, 2 m rail). Structure: "
-                  r"acceleration and dynamic-pressure limits (red if exceeded); (flutter): $v_{max}$ above the flutter "
+                  r"acceleration and dynamic-pressure limits (red if exceeded); + flutter: $v_{max}$ above the flutter "
                   r"limit $V_f/1.5$ with the assumed $G$ (deferred to the motor tests). Amber stability: below 1 "
                   r"caliber.", label="tab:sweep")
 
