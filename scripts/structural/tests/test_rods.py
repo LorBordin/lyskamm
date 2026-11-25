@@ -41,3 +41,20 @@ def test_independent_halves_weaker():
 def test_all_checks_positive():
     cs = R.all_checks()
     assert cs and all(c.allowable > 0 and c.load >= 0 for c in cs)
+
+
+def test_annular_plate_solid_limit():
+    m_solid = R.plate_ring_moment(W=176.0, a=0.025, r0=0.0165, nu=0.35)
+    assert R.annular_plate_ring_moment(W=176.0, a=0.025, b=0.0, r0=0.0165, nu=0.35) == pytest.approx(m_solid, rel=1e-3)
+
+
+def test_annular_plate_value():
+    # upper_retainer bulkhead: Ø15 hole (review C6.6), hoop moment at the hole edge
+    assert R.annular_plate_ring_moment(W=176.0, a=0.025, b=0.0075, r0=0.0165, nu=0.35) == pytest.approx(22.9, rel=0.01)
+
+
+def test_bulkhead_uses_tension_allowable():
+    from lyskamm_s import joints as J
+    c = next(c for c in R.bulkhead_checks() if "plate bending" in c.mode)
+    assert c.allowable == pytest.approx(J.allow(R.ASA.sigma_t_xy))
+    assert c.ms == pytest.approx(0.70, abs=0.03)

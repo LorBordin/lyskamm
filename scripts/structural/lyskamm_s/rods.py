@@ -60,6 +60,47 @@ def plate_ring_moment(W: float, a: float, r0: float, nu: float) -> float:
     return W / (4 * math.pi) * ((1 + nu) * math.log(a / r0) + (1 - nu) / 2 * (1 - r0 ** 2 / a ** 2))
 
 
+def annular_plate_ring_moment(W: float, a: float, b: float, r0: float, nu: float) -> float:
+    """Max |M_r|, |M_t| per unit width (N·m/m = N) of an annular plate: outer edge r = a simply supported, inner edge
+    r = b free, total ring load W at r0 (b < r0 < a). Axisymmetric plate theory, slope θ = dw/dr (D = 1, moments
+    do not depend on D): inside r0 θ = A r + B/r; outside θ = −c(r/2 ln r − r/4) + K₁ r/2 + K₂/r, c = W/2π;
+    M_r = −(θ′ + ν θ/r), M_t = −(θ/r + ν θ′). Conditions: M_r(b) = 0, θ and θ′ continuous at r0, M_r(a) = 0.
+    b = 0 gives the solid plate (= plate_ring_moment). A vanishing hole is NOT the solid plate: the hoop moment at
+    a free hole edge stays higher (hole stress concentration)."""
+    c = W / (2 * math.pi)
+
+    def basis(r, inner):   # θ and θ′ as (coefficient row for [A, B, K1, K2], constant term)
+        if inner:
+            return np.array([r, 1 / r, 0, 0]), 0.0, np.array([1, -1 / r ** 2, 0, 0]), 0.0
+        th0 = -c * (r / 2 * math.log(r) - r / 4)
+        dth0 = -c * (0.5 * math.log(r) + 0.25)
+        return np.array([0, 0, r / 2, 1 / r]), th0, np.array([0, 0, 0.5, -1 / r ** 2]), dth0
+
+    def mr_row(r, inner):
+        t, t0, d, d0 = basis(r, inner)
+        return -(d + nu * t / r), -(d0 + nu * t0 / r)
+
+    rows, rhs = [], []
+    if b > 0:                                                  # free inner edge: M_r(b) = 0
+        row, k = mr_row(b, True)
+    else:                                                      # solid plate: no 1/r term at the centre
+        row, k = np.array([0, 1, 0, 0]), 0.0
+    rows.append(row), rhs.append(-k)
+    row, k = mr_row(a, False)                                  # simply supported rim: M_r(a) = 0
+    rows.append(row), rhs.append(-k)
+    ti, ti0, di, di0 = basis(r0, True)
+    to, to0, do, do0 = basis(r0, False)
+    rows += [ti - to, di - do]                                 # θ, θ′ continuous at r0
+    rhs += [to0 - ti0, do0 - di0]
+    coef = np.linalg.solve(np.array(rows, float), np.array(rhs, float))
+    best = 0.0
+    for r in np.linspace(max(b, 1e-3 * a), a, 4001):
+        t, t0, d, d0 = basis(r, r < r0)
+        th, dth = t @ coef + t0, d @ coef + d0
+        best = max(best, abs(dth + nu * th / r), abs(th / r + nu * dth))
+    return float(best)
+
+
 def sandwich_I(t: float, t_top: float, t_bot: float, infill: float) -> float:
     """Second moment per unit width (m⁴/m) of a printed plate: solid skins + core at `infill` (stiffness-weighted),
     about the mid-plane (skins assumed symmetric enough; the core contributes infill × its own I)."""
@@ -181,17 +222,19 @@ def bulkhead_checks() -> list[Check]:
     W = max(Ld.thrust_on_airframe(Ld.load_case("LC1", c)) for c in I.DESIGN_CONFIGS)
     g = I.GEOMETRY
     a, r0, t = g.bulkhead_support_r.v, (g.motor_case_od.v + g.motor_case_id.v) / 4, g.bulkhead_t.v
-    m = plate_ring_moment(W, a, r0, ASA.nu.v)
+    b = I.BULKHEAD_HOLE_R.v
+    m = annular_plate_ring_moment(W, a, b, r0, ASA.nu.v)
     Ip = sandwich_I(t, I.BULKHEAD_SKINS["top"].v, I.BULKHEAD_SKINS["bottom"].v, I.PRINT["infill"].v)
     sigma = m * (t / 2) / Ip
     t_shear = I.BULKHEAD_SKINS["top"].v + I.BULKHEAD_SKINS["bottom"].v + (t - 1.2e-3) * I.PRINT["infill"].v
     tau = W / (2 * math.pi * r0 * t_shear)
     det = f"W = {W:.0f} N on the motor-case ring r0 = {r0 * 1e3:.1f} mm, support a = {a * 1e3:.0f} mm, t = 5 mm"
     return [
-        Check("upper_retainer bulkhead", "plate bending (motor thrust)", "LC1", sigma, Jt.allow(ASA.sigma_b_xy),
-              unit="Pa", hyp=("H2", "H9"), formula=r"M = \frac{W}{4\pi}\left[(1+\nu)\ln\frac{a}{r_0} + "
-              r"\frac{1-\nu}{2}\left(1-\frac{r_0^2}{a^2}\right)\right],\ \sigma = \frac{M t/2}{I_{sandwich}}",
-              detail=det + f", I = {Ip * 1e9:.2f} mm⁴/mm (skins 0.6+0.6 mm, 15 % core)"),
+        Check("upper_retainer bulkhead", "plate bending (motor thrust)", "LC1", sigma, Jt.allow(ASA.sigma_t_xy),
+              unit="Pa", hyp=("H2", "H9"), formula=r"M = \max(|M_r|, |M_t|)\ \text{(annular plate, ring load)},"
+              r"\ \sigma = \frac{M t/2}{I_{sandwich}}",
+              detail=det + f", hole r = {b * 1e3:.1f} mm (annular plate, max at the hole edge), "
+                           f"I = {Ip * 1e9:.2f} mm⁴/mm (skins 0.6+0.6 mm in tension/compression → σ_t, 15 % core)"),
         Check("upper_retainer bulkhead", "punching shear at the motor-case ring", "LC1", tau, Jt.tau_z(), unit="Pa",
               hyp=("H9",), formula=r"\tau = W / (2\pi r_0 t_{eff})", detail=det),
     ]
