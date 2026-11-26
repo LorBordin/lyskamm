@@ -90,10 +90,15 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 ## Status
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
-- **Next step (D):** branch `d-deployment`. Tasks 0–3 done (shopping list, wiring, charge/backup numbers, layout
-  with 5 sub-layouts in `docs/projects/D_deployment/layout.md`); Task 4 Step 1 done (`upper_closure` nut/washer
-  slots). **Next: Task 4 Step 2 — `mid_closure`** (rod through holes + standoff bearing faces; propose with a
-  FreeCAD concept render first), then Step 3 (exports + Bambu mass for both closures).
+- **Next step (D):** branch `d-deployment`. Tasks 0–4 done except the Bambu masses of `upper_closure` and
+  `mid_closure` (Lorenzo slices the `.step` files). **Next: Task 5 — `lower_closure_v2`, restart the design with
+  Lorenzo.** Decided 2026-11-26: the closure stays **solid** (no hollow shoulder, the rod-end hardware does not fit
+  next to a bore at rod_r: `figures/lc_rod_end_clash.png`); rods go through and end in the existing Ø7 tunnels
+  (z 3 → J6 end) with a washer on the tunnel floor and Lorenzo's **female eye screws** on the rod ends (Y-bridle);
+  the old connector slot at 270° stays as the space for the electric part. Proposed, not yet approved: fill the
+  fore-face bar seat (Ø5.25 × 5.5) + Ø7.2 × 0.6 washer recess. **Needed from Lorenzo:** female eye screw body Ø,
+  length, thread depth, eye OD (seat leaves ≈ Ø9 free around each rod past J6). Then 5.0 (re-attach face-attached
+  sketches to `XY_Plane`, no geometry change — approved, redo, it was not saved).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
   Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order
@@ -116,6 +121,7 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
       opens at ≈ 21–28 m/s** → S pass 2 quantifies C_k + elastic cord (Lorenzo: option 1; fallback: accept damage in
       that fault case).
   11. D: ASA-CF conductivity coupon test (Lorenzo) — brass rods 2.5 mm apart, expect > 10 MΩ.
+  12. D: female eye screw dimensions (Lorenzo) for the `lower_closure_v2` rod ends.
 
 ## Session log
 ### 2026-11-20 — Session 9 (cont.): roadmap
@@ -219,3 +225,16 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   16 148.11 mm³; assembly re-solves, nothing moved; old aluminium bars overlap the filled seats (25 mm³ each,
   expected until Task 8).
 - **Left:** Task 4 Step 2 (`mid_closure`), Step 3 (exports + Bambu masses), Tasks 5–10.
+
+### 2026-11-26 — Session: project D, Task 4.2–4.3, assembly repair, Task 5 attempt
+- **Done:** `mid_closure` (Task 4.2): D-shaped rod blocks (R5 around the rod, Lorenzo picked it from 2 renders),
+  Ø3.5 through holes, Ø7.2 × 0.6 washer recesses both faces (washer under every standoff); vol 15 252 → 16 310 mm³.
+  STEP exports of both closures (4.3). **Assembly:** 12 Fixed joints re-referenced by geometry — 10 broken by the
+  closure edits (incl. Task 4.1, missed then) + `rear_transition`/lower fins (older) + `Fixed_parachute_seat`
+  silently on an ellipse 352.5 mm off (hidden while the chain above floated); only the 4 `Fixed_alu_rod_*` left
+  (Task 8). CLAUDE.md: joint-residual check added to the CAD checks.
+- **Rejected:** `lower_closure_v2` hollow shoulder (5.1, never saved): rod-end standoff/washer/eye clash with the
+  bore wall; no space for the electric part. Lorenzo: keep the closure solid, female eye screws on the rod ends in
+  the existing Ø7 tunnels.
+- **Left:** Bambu masses (upper/mid closure); eye-screw dimensions; Task 5 restart; Tasks 6–10.
+

@@ -51,8 +51,8 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 
 ---
 
-**Progress (2026-11-26):** Tasks 0–3 done; Task 4 Steps 1–2 done (`upper_closure`, `mid_closure`). Next: Task 4 Step 3
-(exports + masses).
+**Progress (2026-11-26):** Tasks 0–3 done; Task 4 done except the Bambu masses. Next: Task 5 restart (see PLAN.md
+Status: solid closure, female eye screws in the Ø7 tunnels).
 
 ### Task 0: Bought parts and datasheets
 **Files:** Create `docs/projects/D_deployment/parts.md`; datasheets in `docs/references/` (PDF, if licence allows,
@@ -136,6 +136,7 @@ the side channel, anchor bridge, switch hole, static ports.
   **Repaired 2026-11-26** (12 joints re-referenced by geometry, incl. `Fixed_parachute_seat` silently on an ellipse
   352.5 mm off); only the 4 `Fixed_alu_rod_*` joints left broken (removed in Task 8).
 - [ ] **Step 3:** Export `.step`, Bambu Studio mass → `docs/inventory/masses.md` (new-part estimate). Commit.
+  *STEP exports done 2026-11-26; Bambu masses pending (Lorenzo).*
 
 ### Task 5: `lower_closure_v2` (rods, anchor, J6 pins, key, seal)
 **Files:** Modify `components/e-bay/lower_closure_v2.FCStd` (+ exports). New part for the pin holder if Task 3 chose
@@ -143,6 +144,10 @@ one: `components/e-bay/pin_holder.FCStd`.
 **Consumes:** Tasks 1, 3.
 - [ ] **Step 1:** Rod holes + nut/washer seats (replaces bar pockets; removes the bar-end bearing, S C6.7). Protocol.
   Commit.
+  *2026-11-26 (Lorenzo):* closure stays **solid** (hollow shoulder rejected: rod-end hardware clashes with the bore,
+  `figures/lc_rod_end_clash.png`). Rods through, washer on the Ø7 tunnel floor (z 3), **female eye screw** on each
+  rod end, eye out of the J6 end (= Y-bridle anchor, replaces Step 2's bridge). Fore face: fill bar seat + washer
+  recess (proposed). Connector slot kept as space for the electric part. Needs the eye-screw dimensions.
 - [ ] **Step 2:** Upper anchor bridge between the rods; remove the eye-screw insert hole. Protocol. Commit.
 - [ ] **Step 3:** Pin holder seat (+ pin holder part), conductor passages, glue/potting pocket for the seal; remove
   the `presa_elettrica` slot. Protocol. Commit.
