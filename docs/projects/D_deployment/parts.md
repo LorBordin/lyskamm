@@ -39,7 +39,7 @@ Search terms are suggestions for AliExpress; any listing with the same specs is 
 ### A4. E-bay structure (sizes independent of the layout)
 | ✓ | Item | Spec | Qty | Search terms |
 |---|---|---|---|---|
-| ☐ | **M3 threaded rod**, stainless A2 / 304 | 250 mm or longer (cut to ≈ 215 mm). | 2 (+1) | "M3 threaded rod 304 stainless 250mm" |
+| ☐ | **M3 threaded rod**, stainless A2 / 304 | **300 mm** (cut to ≈ 235–260 mm, exact length after sub-layout 3). | 2 (+1) | "M3 threaded rod 304 stainless 300mm" |
 | ☐ | **M3 nuts**, stainless | DIN 934. | 10 | "M3 nut 304" |
 | ☐ | **M3 nylock nuts**, stainless | DIN 985 (outer ends). | 10 | "M3 nylon lock nut 304" |
 | ☐ | **M3 washers**, stainless | DIN 125 (Ø7) **and** DIN 9021 (Ø9, large). | 10 + 10 | "M3 washer DIN125 304", "M3 DIN9021" |
@@ -57,7 +57,7 @@ Search terms are suggestions for AliExpress; any listing with the same specs is 
 
 | ✓ | Item | Spec | Qty |
 |---|---|---|---|
-| ☐ | **Aluminium hex standoffs M3, female–female, 5 mm across flats** | **Threaded all the way through** (the listing must say "through thread" / "full thread"; many F-F standoffs longer than ≈ 10 mm are tapped only at the ends and will not pass the rod). **Lengths in multiples of 5 mm**; exact list fixed at the end of the e-bay design. | ≈ 12–16 (list in Task 3) |
+| ☐ | **Aluminium hex standoffs M3, female–female, 5 mm across flats** | **Threaded all the way through** (the listing must say "through thread" / "full thread"; many F-F standoffs longer than ≈ 10 mm are tapped only at the ends and will not pass the rod). **Lengths in multiples of 5 mm.** Sub-layout 1 (approved 2026-11-26): **45 mm × 6, 40 mm × 2** (+ spares); final list confirmed at the end of the e-bay design. | 8 (+4) |
 | ☐ | Upper anchor bridge hardware | Depends on the bridge design (printed or aluminium plate); the existing M3 eye screws are reused. | — |
 
 Search terms: "M3 aluminum hex standoff female female 5mm through thread".

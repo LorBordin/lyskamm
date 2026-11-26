@@ -152,7 +152,12 @@ through the piston: the cord force does not pass through the printed piston (Lor
 - **Arming on the pad** with an **external switch** (Lorenzo, 2026-11-26): a small switch (or screw switch)
   reachable through a hole in the e-bay shell; the EasyMini stays off while the half-shells are closed and the rocket
   is handled.
+- **Upper bay reserved for the on-board camera** (later, with the EXP motor; Lorenzo 2026-11-26); all flight
+  electronics in the lower bay on one disc (layout: `layout.md`).
 - Leave a slot for the future homemade altimeter (same disc interface).
+- **E-bay sub-assembly:** once its parts are designed, the e-bay is assembled on its own in FreeCAD and checked (fit,
+  interference, conductor routing, mass/CG); that sub-assembly is then used as one module in the main assembly
+  (modular construction — Lorenzo 2026-11-26).
 
 ### 7. Assembly model
 Add the deferred parts to `lyskamm_asm`: piston (launch position, old Q17), new contact parts, discs, rods, standoffs,

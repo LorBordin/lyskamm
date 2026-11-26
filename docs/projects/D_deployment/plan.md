@@ -164,9 +164,13 @@ half-shell that carries the switch hole and static ports (`fuselage.FCStd` or `f
 modify `assemblies/lyskamm_asm.FCStd`, `scripts/asm_build.py` / `scripts/asm_stack_solver.py` as needed.
 - [ ] **Step 1:** Three discs (new parts, DoF 0, named per conventions). Lorenzo approves each. Commit.
 - [ ] **Step 2:** Switch hole + static ports in the half-shell. Protocol. Commit.
-- [ ] **Step 3:** Assembly: replace the aluminium bars with M3 rods + standoffs; add discs, piston (launch position,
-  old Q17), pin holder, charge cups, eyes, EasyMini/LiPo/switch envelopes. Re-solve from a fresh open; interference
-  check; pin-to-pad offsets ≤ 0.5 mm (Review Focus 3). Commit.
+- [ ] **Step 3a:** **E-bay sub-assembly** `assemblies/ebay_asm.FCStd` (Lorenzo 2026-11-26): closures, half-shells,
+  M3 rods, standoffs, disc, EasyMini/LiPo/switch envelopes, brass conductors, pin holder, anchor bridge. Check from a
+  fresh open: fit, interference, conductor routing, switch slot and static ports, mass/CG. Lorenzo checks. Commit.
+- [ ] **Step 3b:** Main assembly: replace the e-bay links (closures, shells, aluminium bars) by **one link to the
+  e-bay sub-assembly** (modular); add piston (launch position, old Q17), seat contacts, charge cups, eyes. Re-solve
+  from a fresh open; interference check; pin-to-socket offsets ≤ 0.5 mm (Review Focus 3). If the 1.1.3 solver bug
+  appears, keep the joints inside the sub-assembly. Commit.
 - [ ] **Step 4:** Mass/CG with `scripts/assembly_cg.py` (Bambu + datasheet masses); compare with the +200 g plan.
   Commit.
 
