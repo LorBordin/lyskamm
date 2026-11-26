@@ -31,8 +31,25 @@ Stack check: `scripts/deployment/lyskamm_d/stack.py` (`check_bay`, tests `tests/
 - **E-bay sub-assembly** first (`assemblies/ebay_asm.FCStd`), checked alone, then used as one module in the main
   assembly (Lorenzo).
 
-## Sub-layout 2 — electronics disc (proposal)
-See the chat proposal of 2026-11-26; recorded here once approved.
+## Sub-layout 2 — electronics disc ✔ approved (Lorenzo, 2026-11-26)
+![concept, side](figures/concept_ebay_side.png) ![concept, lower bay](figures/concept_lower_bay.png)
+
+*Concept renders (throwaway FreeCAD document `D_concept`, never saved): real closures from the assembly, simple
+shapes for the new parts.*
+- **Disc** Ø55 × 2.5 at x 290–292.5, 2 rod holes Ø3.4; standoffs (5 AF, reach r 26.3) clear the shell (r 28).
+- **EasyMini** on the fore side, board long side across the rod line, terminal end towards 270°; 4 printed bosses
+  ≈ Ø6 × 4 with **M2 heat-set inserts**, board holes 31.75 × 13.97 (M3 holes, M2 screws + washers).
+- **LiPo** on the aft side in a printed cradle, **2 cable ties** through slots in the disc, wrapped in foam; JST lead
+  through a disc hole.
+- **Slide switch** SS12D00 in a printed clip at the rim, **270°**, lever through a ≈ 8 × 3 slot in the lower-bay
+  half-shell at 270°, just under the skin (operated with a small screwdriver). The half-shells mount sideways, so the
+  lever enters the slot as the shell is fitted.
+- **Conductors:** 4 short wires from the terminals to 4 brass rods Ø1.5 through the disc, running 45 mm aft to the
+  bulkhead feedthroughs.
+- **Static ports:** both bays share one volume through the open `mid_closure` (≈ 430 cm³) → **3 × Ø2.0** at 90°,
+  210°, 330°, x ≈ 270 (clear of the seams at 0°/180°).
+- **Logo half-shell:** Lorenzo — `fuselage_w_logo` is in the **upper** bay on the real rocket; `lyskamm_asm` has it in
+  the lower bay → fixed in the e-bay sub-assembly (to confirm).
 
 ## Sub-layout 3 — `lower_closure_v2`: bulkhead, rod ends, anchor bridge, J6 contacts, key
 (to do)
