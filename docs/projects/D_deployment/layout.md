@@ -91,5 +91,14 @@ shapes for the new parts.*
 - Loading (Lorenzo): J7 and J8 are unscrewed, e-matches and charge cups are fitted on `low_chute_ret` on the bench,
   then everything is screwed back; only the parachute goes in from the top.
 
-## Sub-layout 5 — `low_chute_ret`: charge cups and terminals
-(to do)
+## Sub-layout 5 — `low_chute_ret`: charge cups, terminals, sockets ✔ approved (Lorenzo, 2026-11-26)
+![concept, low_chute_ret](figures/concept_low_chute_ret.png)
+- **Bay floor** (bottom of the Ø41.9 pocket, x 595): **2 printed charge cups** (primary at 0°, backup at 180°,
+  r ≈ 11), inner Ø8 × 10, outer Ø12 × 12, each **screwed to the floor (M2 + inserts)**, closed with tape.
+- **4 terminals** near 270° on the floor (brass M2 screw + washer clamping the e-match lead), each joined inside the
+  part by a short brass piece to its socket.
+- **Socket strip** (1 × 8) in the top shoulder at 270°, receiving the cartridge pins when J7 is closed.
+- **Eye screw moved to the centre** (was at r 10.4); kevlar to the piston; nut + **Ø9 washer seat** underneath.
+- The 2 e-match lead holes are removed → **floor sealed** against the ejection gas.
+- **J7 key slot** at 90°; **M2 insert holes Ø3.1 → Ø2.6** (v1 mistake, backlog).
+- The piston rests on the top shoulder as today; its 35 mm skirt covers cups (12 mm), terminals and eye.
