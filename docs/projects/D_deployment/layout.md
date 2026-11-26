@@ -75,8 +75,21 @@ shapes for the new parts.*
 - **Seat side:** 1 × 8 socket strip in the top of the side channel (arc r 20.9–28, ≈ 30 mm long, at 270°), flush
   with the seat face at x 378.5 (sub-layout 4).
 
-## Sub-layout 4 — seat: side channel grooves, socket holder, key slot
-(to do)
+## Sub-layout 4 — seat: conductor cartridge, J6 key rib, J7 key ✔ approved (Lorenzo, 2026-11-26)
+![concept, cartridge](figures/concept_cartridge.png)
+- **Conductor cartridge:** printed strip shaped like the side channel (arc r ≈ 21.3–27.6, ≈ 30 mm wide, at 270°,
+  ≈ 190 mm long), 4 grooves with the 4 brass rods Ø1.5; **socket strip** soldered at the top, **pin strip** at the
+  bottom. Built and tested on the bench, **slid into the channel from the top** (the channel opens into the J6
+  socket), held by one M2 screw at the top. Replaces the old connector seats (top and bottom of the channel).
+- **Top (J6, x 378.5):** sockets flush with the seat face (nothing sticks up where the parachute is packed);
+  **key rib at 90°** on the seat bore (x 352.5–377.5).
+- **Bottom (J7):** pins protrude ≈ 3.5 mm below the channel, **inside the 7.5 mm coupling socket** of the seat
+  (protected on the bench), into a socket strip in `low_chute_ret` when J7 is screwed together.
+- **J7 key:** the 4 carbon rods align J7 precisely but allow 4 roll positions (90°); a small rib in the seat
+  coupling socket + slot in `low_chute_ret` leaves only the one where the pins match.
+- Carbon-rod channel unchanged (holes, closed top ends, length).
+- Loading (Lorenzo): J7 and J8 are unscrewed, e-matches and charge cups are fitted on `low_chute_ret` on the bench,
+  then everything is screwed back; only the parachute goes in from the top.
 
 ## Sub-layout 5 — `low_chute_ret`: charge cups and terminals
 (to do)
