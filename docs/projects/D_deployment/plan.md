@@ -52,7 +52,7 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 ---
 
 **Progress (2026-11-26):** Tasks 0–3 done; Task 4 Steps 1–2 done (`upper_closure`, `mid_closure`). Next: Task 4 Step 3
-(exports + masses); assembly joints broken by Steps 1–2 → repair (see Step 2 note).
+(exports + masses).
 
 ### Task 0: Bought parts and datasheets
 **Files:** Create `docs/projects/D_deployment/parts.md`; datasheets in `docs/references/` (PDF, if licence allows,
@@ -132,8 +132,9 @@ the side channel, anchor bridge, switch hole, static ports.
   ⚠ **Assembly joints:** placements unchanged and the solve succeeds, but the `Fixed_*` joints referencing edges of
   the changed parts are now broken (toponaming): `upper_closure` (Step 1: Fixed_upper_closure, Fixed_ebay_upper_a/b,
   Fixed_alu_rod_upper_1/2) and `mid_closure` (Fixed_mid_closure, Fixed_ebay_lower_a, Fixed_ebay_lower_logo,
-  Fixed_alu_rod_lower_1/2). Already broken before Step 1: Fixed_rear_transition, Fixed_lower_fin_1–4. Repair
-  (re-select by geometry) or rebuild in Task 8.
+  Fixed_alu_rod_lower_1/2). Already broken before Step 1: Fixed_rear_transition, Fixed_lower_fin_1–4.
+  **Repaired 2026-11-26** (12 joints re-referenced by geometry, incl. `Fixed_parachute_seat` silently on an ellipse
+  352.5 mm off); only the 4 `Fixed_alu_rod_*` joints left broken (removed in Task 8).
 - [ ] **Step 3:** Export `.step`, Bambu Studio mass → `docs/inventory/masses.md` (new-part estimate). Commit.
 
 ### Task 5: `lower_closure_v2` (rods, anchor, J6 pins, key, seal)

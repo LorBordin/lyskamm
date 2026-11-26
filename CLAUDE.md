@@ -118,7 +118,10 @@ scripts/                    see "Scripts" below
   - **rebuild time from the first sketch** (a slow feature freezes the GUI when a sketch is closed; reference:
     mid/lower fuselage and rear_transition ≈ 6–8 s);
   - if the part is in the assembly: the assembly re-solves from a **fresh open** with unchanged placements and no
-    new interferences.
+    new interferences, **and every joint valid with zero residual** (global frame of side 1 = side 2, position and
+    axes). Adding features renumbers edges: joints on the changed part break, and a broken joint upstream lets the
+    chain below float, hiding wrong joints there ("no link moved" alone proves nothing). Repair: the largest circle
+    whose frame (with the existing offset) matches the saved placements; verify from a fresh open (2026-11-26).
 - Small CAD vs measured differences are expected; don't flag them.
 
 ## Workflows
