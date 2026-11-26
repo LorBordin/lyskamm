@@ -21,7 +21,7 @@ grain (less thrust/impulse) rather than the airframe.
 |---|---|---|---|---|---|
 | 0 | **Loads** | `Sim.java` for F35 and G115: peak acceleration, max speed, rail-exit speed; estimate of the parachute opening shock. Input to every other project. | — | **done** 2026-11-20 | `docs/analysis/flight_loads.md` |
 | 1 | **S — Structural analysis, pass 1** (flight loads) | Joints (7.5 mm couplings, M2 ≈3.7 mm from the part end, rigid ASA-CF can crack), carbon-rod load path (bending stiffness), fin attachment + flutter (PETG-CF), motor thrust path. Design load: **G154 × 1.5**. | 0 | **active** — design + plan approved | `docs/projects/S_structural/` |
-| 1 | **D — Deployment + e-bay** | Review of the current setup (piston, chute retainers, connector, shock cord); black-powder charge (Lorenzo's idea, to discuss); electronics choice (altimeter/pyro, battery, switch); e-bay structure; ground tests. | 0 | not started | — |
+| 1 | **D — Deployment + e-bay** | Review of the current setup (piston, chute retainers, connector, shock cord); black-powder charge (Lorenzo's idea, to discuss); electronics choice (altimeter/pyro, battery, switch); e-bay structure; ground tests. | 0 | **active** — design + plan written 2026-11-26 | `docs/projects/D_deployment/` |
 | 1 | **L — Launch system** | Rail buttons or not; design and build of the rocket side; pad + 2 m rod/rail (absorbs the old deferred launch-pad project, `launch_pad/Unnamed.FCStd` = early concept). | 0 | not started | — |
 | 1 | **M — Motor adapter** (minor, anytime) | F35 adapter in the Ø35.2 tube; lower motor retainer (M2 + insert); motor retention. | — | not started | — |
 | 2 | **S — pass 2** (ejection loads) | Bulkheads, piston, joint screws under the ejection pressure. | D (charge sized) | not started | — |
@@ -88,15 +88,19 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 ---
 
 ## Status
-- **Current stage:** stage 0 done; **stage 1 — project S (structural, pass 1) active** (2026-11-20).
+- **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
+  (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
+- **Next step (D):** Lorenzo reviews `docs/projects/D_deployment/plan.md`; then Task 0 (bought parts: EasyMini,
+  pogo pins, brass rod, M3 rods, aluminium standoffs, switch, LiPo).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
   Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order
   of ch. 11 (M3 eye-insert pull-out + T1 → T5 closure floor → T2/T3 → T4 after the motor tests).
 - **Open questions:**
   1. ~~G115 design margin~~ → decided: G154 × 1.5 (session 10).
-  2. Deployment method: black-powder charge? (D session.) Also the late-deployment speed to design for (LC5).
-  3. Electronics: altimeter/pyro, battery, switch (D session).
+  2. ~~Deployment method~~ → decided 2026-11-26: piston + black powder at the bottom of the bay, backup charge on
+     the second channel (commercial powder only, never firecrackers). Late-deployment speed: open below 16.6 m/s.
+  3. ~~Electronics~~ → EasyMini (EU seller), 1S LiPo, external arming switch on the pad. Homemade altimeter = later.
   4. Rail buttons or not (L session).
   5. Other known v1 issues besides the ones listed (old Q2)?
   6. G motors need nose ballast ≈ 50–100 g on top of the planned +200 g (≥ 1 cal) — confirm in project I.
@@ -180,3 +184,15 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   (v ≤ 105 m/s). Text rewritten per `review_notes.md` (all items ticked). Final review by a fresh reviewer: 3
   important findings fixed (fail count, stale 45 N, sweep "OK"); 4 minors deferred (ledger). Tests 79 passed.
 
+
+### 2026-11-26 — Session: project D design
+- **Done:** reviewed the current deployment system with Lorenzo (his notes + CAD survey: piston cup on the rod bosses,
+  charge on `low_chute_ret`, breadboard connector across J6, side cable channel). Design doc
+  `docs/projects/D_deployment/design.md` approved; plan `docs/projects/D_deployment/plan.md` written.
+- **Decisions (Lorenzo):** keep piston + bottom charge; **backup** charge on the EasyMini second channel (delay
+  supported); **commercial black powder only** (firecrackers contain flash powder → never); keyed J6 + spring pins,
+  2 per conductor; **brass-rod conductors** in grooves; **EasyMini** flat on printed discs (E2); aluminium bars →
+  **M3 threaded rods + aluminium hex standoffs** (the bar joint in `mid_closure` could not be checked); upper eye
+  anchored on the rods; arm on the pad with an external switch; glue/potting OK on the pin-holder seal; the piston's
+  two eye screws are tied together (no cord load in the piston); redesign of `parachute_fuselage_seat_v2` allowed.
+- **Left:** plan review, then D Task 0.
