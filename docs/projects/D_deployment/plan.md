@@ -51,6 +51,8 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 
 ---
 
+**Progress (2026-11-26):** Tasks 0–3 done; Task 4 Step 1 done (`upper_closure`). Next: Task 4 Step 2 (`mid_closure`).
+
 ### Task 0: Bought parts and datasheets
 **Files:** Create `docs/projects/D_deployment/parts.md`; datasheets in `docs/references/` (PDF, if licence allows,
 else URL).
@@ -118,7 +120,9 @@ the side channel, anchor bridge, switch hole, static ports.
 ### Task 4: `upper_closure` and `mid_closure` for rods + standoffs
 **Files:** Modify `components/e-bay/upper_closure.FCStd`, `components/e-bay/mid_closure.FCStd` (+ `.step`, `.3mf`).
 **Consumes:** Task 3 dimensions.
-- [ ] **Step 1:** `upper_closure`: bar pocket → M3 rod hole + nut/washer seat (Task 3). Protocol + checks. Commit.
+- [x] **Step 1:** `upper_closure`: bar pocket → M3 rod hole + nut/washer seat (Task 3). Protocol + checks. Commit.
+  *Done 2026-11-26:* side-loaded nut + washer slots (open to the centre), blind Ø3.5 rod hole with 1 mm cap, 10 mm
+  rod blocks; vol 14 879.84 → 16 148.11 mm³; old bar-seat features left in the tree (filled by the block).
 - [ ] **Step 2:** `mid_closure`: threaded-rod/bar seats → M3 through holes + standoff bearing faces. Protocol + checks.
   Commit.
 - [ ] **Step 3:** Export `.step`, Bambu Studio mass → `docs/inventory/masses.md` (new-part estimate). Commit.

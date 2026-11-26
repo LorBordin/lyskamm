@@ -90,8 +90,10 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 ## Status
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
-- **Next step (D):** Lorenzo reviews `docs/projects/D_deployment/plan.md`; then Task 0 (bought parts: EasyMini,
-  pogo pins, brass rod, M3 rods, aluminium standoffs, switch, LiPo).
+- **Next step (D):** branch `d-deployment`. Tasks 0–3 done (shopping list, wiring, charge/backup numbers, layout
+  with 5 sub-layouts in `docs/projects/D_deployment/layout.md`); Task 4 Step 1 done (`upper_closure` nut/washer
+  slots). **Next: Task 4 Step 2 — `mid_closure`** (rod through holes + standoff bearing faces; propose with a
+  FreeCAD concept render first), then Step 3 (exports + Bambu mass for both closures).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
   Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order
@@ -109,7 +111,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
      bound, hand checks in between; test T1 confirms.
   9. S/D: **flutter for the G154** — corrected V_f ≈ 157 m/s → v_max ≲ 105 m/s for the 1.5 criterion. Deferred to the
      real motor tests (Lorenzo 2026-11-25); options: flat-printed fins or a speed limit on the grain. F35/G115 fine.
-  10. D: parachute must open below ≈ 16 m/s (≈ 1.5 s after apogee) — weakest item J5 (C8.1).
+  10. D: parachute must open below ≈ 16 m/s (≈ 1.5 s after apogee) — weakest item J5 (C8.1). Upper anchor moved to
+      the M3 rods (Y-bridle) removes J5 and the eye insert from the path; **backup (EasyMini Redundant Apogee, +2 s)
+      opens at ≈ 21–28 m/s** → S pass 2 quantifies C_k + elastic cord (Lorenzo: option 1; fallback: accept damage in
+      that fault case).
+  11. D: ASA-CF conductivity coupon test (Lorenzo) — brass rods 2.5 mm apart, expect > 10 MΩ.
 
 ## Session log
 ### 2026-11-20 — Session 9 (cont.): roadmap
@@ -196,3 +202,20 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   anchored on the rods; arm on the pad with an external switch; glue/potting OK on the pin-holder seal; the piston's
   two eye screws are tied together (no cord load in the piston); redesign of `parachute_fuselage_seat_v2` allowed.
 - **Left:** plan review, then D Task 0.
+
+### 2026-11-26 — Session: project D, Tasks 0–4.1
+- **Done:** Task 0 shopping list (`parts.md`, AliExpress-oriented, buy-now vs after-design); Task 1 wiring
+  (`wiring.md`); Task 2 charge/backup/retention (`numbers.md`, `scripts/deployment`, tests 7/7); Task 3 layout
+  (`layout.md`, concept renders in `figures/`); Task 4 Step 1 `upper_closure` (CAD change approved and saved).
+- **Decisions (Lorenzo):** spring pins → **turned pin + socket** (no push-apart force, no shear pins), **4 pins**
+  (holders with 8 positions); brass Ø1.5; standoffs 5 AF, multiples of 5 mm (4×45, 2×40, 2×35, 4×10); EasyMini +
+  its LiPo; external slide switch at 270°; charge 0.20/0.25 g starting point, ground-test ladder; upper bay reserved
+  for the **camera**; electronics on one disc at x 325 next to `lower_closure_v2`; **upper anchor = Y-bridle on the
+  two rod-end standoffs**; hollow `lower_closure_v2` shoulder; keys at J6 and J7 (90°); **conductor cartridge** in
+  the seat channel; charge cups + terminals + sockets on `low_chute_ret` (loaded on the bench with J7/J8 open);
+  **e-bay sub-assembly** used as a module in the main assembly; logo half-shell is in the **upper** bay (assembly
+  wrong → fix in Task 8). Lorenzo wants every new design shown as FreeCAD renders (concept doc `D_concept`, unsaved).
+- **CAD:** `upper_closure` + side-loaded nut/washer slots, blind rod hole (cap 1 mm), rod blocks; vol 14 879.84 →
+  16 148.11 mm³; assembly re-solves, nothing moved; old aluminium bars overlap the filled seats (25 mm³ each,
+  expected until Task 8).
+- **Left:** Task 4 Step 2 (`mid_closure`), Step 3 (exports + Bambu masses), Tasks 5–10.
