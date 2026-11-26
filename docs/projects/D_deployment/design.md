@@ -26,9 +26,12 @@ the first F35 flight deploys reliably at apogee with a backup.
    apogee, backup from the second channel shortly after (delay set so that the opening stays below 16.6 m/s).
    The EasyMini's second channel can be set as a delayed backup after apogee (checked by Lorenzo, 2026-11-26) →
    **two separate charges** (main + backup); delay value chosen by the builder.
-2. **Signal across J6 without hand mating:** a **keyed** J6 fit (one orientation only) and **spring-loaded contact
-   pins** that close by themselves when the parts slide together and lift off at ejection. **2 pins per conductor**
-   (redundancy against bounce).
+2. **Signal across J6 without hand mating:** a **keyed** J6 fit (one orientation only) and **turned (machined)
+   pin + socket contacts** that close by themselves when the parts slide together and pull apart at ejection. They
+   grip sideways (4-finger sockets): no force pushing J6 apart, and they add retention to the fit. Pin count per
+   conductor (1 or 2) decided with the layout (Task 3).
+   *Revised 2026-11-26 (Lorenzo):* spring (pogo) pins dropped — 8 pins would push J6 apart with ≈ 5–20 N against a
+   fit that holds only ≈ 2.5–5 N, and shear pins were not wanted.
 3. **Rigid conductors, no loose wires**, from the altimeter to the e-matches: brass rods in printed grooves, in the
    seat's side channel and in the e-bay.
 4. **E-bay rebuilt around a commercial altimeter** (EasyMini) on **printed discs** stacked across the bay (E2), on
@@ -69,7 +72,8 @@ the first F35 flight deploys reliably at apogee with a backup.
   an unprotected parachute out of the lobed bay. **Fallback** if the J6 contacts fail the shake test or the piston
   jams in ground tests — the new `lower_closure_v2` should leave room for a charge cup.
 
-**Signal across J6.** A — keyed fit + spring pins (**picked**); B — breakaway pigtail (loose wire, snag risk);
+**Signal across J6.** A — keyed fit + self-closing contacts (**picked**; spring pins → turned pin + socket,
+2026-11-26); B — breakaway pigtail (loose wire, snag risk);
 C — breadboard pins + key (keeps untrusted contacts).
 
 **Conductors.** a — brass rods in grooves (**picked**: hobby-shop parts, mechanics, checkable with a meter);
@@ -102,20 +106,21 @@ through the piston: the cord force does not pass through the printed piston (Lor
   the piston + bay); confirm by ground tests; record the value for S pass 2.
 
 ### 3. Conductors in the seat (`parachute_fuselage_seat_v2` redesign)
-- The side channel (214 mm², from the bottom terminals to the top of the seat) carries **4 brass rods** (Ø2 rod or
-  tube — builder's call), each pressed into its own printed groove, insulated from its neighbours by the print.
-- Top ends: flat contact faces (rod end, or a brass pad/screw head) flush with a contact face at the top of the seat,
-  under the J6 shoulder of `lower_closure_v2`.
-- Conductors: 2 per channel (main ±, backup ±). A shared return (3 rods) is allowed if the EasyMini wiring permits;
-  builder decides after reading the manual.
+- The side channel (214 mm², from the bottom terminals to the top of the seat) carries **4 brass rods Ø1.5 solid**
+  (Lorenzo 2026-11-26; ≈ 13 g for 4, vs 22 g at Ø2), each pressed into its own printed groove, insulated from its neighbours by the print.
+- Top ends: soldered to the J6 contact holder (sockets or pins) at the top of the seat, under the J6 shoulder of
+  `lower_closure_v2`.
+- Conductors: **4** — 2 per channel (main ±, backup ±): the EasyMini has a separate + and − screw per channel and its
+  manual advises against joining igniter leads (checked 2026-11-26). No shared return.
 - The seat stays on the carbon-rod path: holes at `rod_r`/45°, closed top ends, total channel length unchanged.
 
 ### 4. J6 joint (`lower_closure_v2` shoulder + seat top)
 - **Key:** a rib/slot pair on the 25 mm sliding fit, so the two halves only mate in one roll position (contacts
   aligned). Fit friction is the J6 holding force (S: ≥ 4.5 N measured) — the key must not change it much.
-- **Spring pins:** pogo pins in `lower_closure_v2`, 2 per conductor (8 pins for 4 conductors), pressing on the
-  seat's top contacts. Stroke chosen so that they are compressed when the shoulder is fully home, with margin for
-  print tolerance.
+- **Turned pin + socket contacts** (2.54 mm machined headers, gold plated): pins on one side, sockets on the other,
+  in printed holders; one holder **floats ±0.3 mm** in its pocket so it self-centres when the key and the 25 mm fit
+  bring the halves together. Pin engagement ≥ 2 mm when the shoulder is fully home. Extra retention ≈ 0.5–1 N per
+  pin (adds to the fit friction; negligible for the charge).
 - **Gas seal:** the e-bay must stay sealed from the ejection gas (EasyMini barometer): the pin holder and the
   conductors through the bulkhead are **glued / potted** (non-structural part — glue allowed, Lorenzo 2026-11-26).
 - The new `lower_closure_v2` keeps room for a future charge cup (fallback method).
@@ -124,7 +129,8 @@ through the piston: the cord force does not pass through the printed piston (Lor
 - The 4 aluminium bars + `mid_closure` threaded rod are replaced by **2 M3 threaded rods** (stainless, cut from
   stock, ≈ 215 mm) at the current bar positions (0°/180°, r 23.4), running from `upper_closure` to `lower_closure_v2`
   through `mid_closure` and the discs.
-- **Aluminium hex standoffs** (M3 female, 5.5 mm AF) screwed on the rods are the spacers: each closure, `mid_closure`
+- **Aluminium hex standoffs** (M3 female–female, **5 mm AF, threaded all the way through**, lengths in multiples of
+  5 mm — Lorenzo 2026-11-26; exact lengths fixed at the end of the e-bay design) screwed on the rods are the spacers: each closure, `mid_closure`
   and each disc is clamped between two standoffs (or a standoff and a nut + washer at the outer ends). Stack lengths =
   sums of standard standoff lengths; part positions follow from that.
 - Outer ends: **nut + metal washer** bearing on the closure (replaces today's M3 head + bar end bottoming on the
@@ -158,9 +164,11 @@ screw eyes — for fit checks, interference and CG.
 - Piston travel: by blowing (done by Lorenzo), then **ground ejection tests** with the sized charge (main, then
   backup alone).
 - Altimeter: bench test of both channels with a test lamp / resistor before connecting e-matches.
+- E-matches (brand unknown, old stock): resistance of each with a multimeter; fire 2–3 from the EasyMini + LiPo on
+  the bench to confirm they fire reliably with this battery.
 
 ## Left to the builder
-Pogo pin type and stroke, brass rod Ø, groove and contact-face details, standoff lengths and part positions, disc
+Contact holder details and pin count per conductor, groove and contact-face details, standoff lengths and part positions, disc
 shapes, charge cup shape, charge mass method, backup delay value, wiring diagram from the EasyMini manual, CAD feature
 plan per part, order of CAD changes (one approved change at a time, CAD change protocol).
 
