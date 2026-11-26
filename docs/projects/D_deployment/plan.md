@@ -51,7 +51,8 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 
 ---
 
-**Progress (2026-11-26):** Tasks 0–3 done; Task 4 Step 1 done (`upper_closure`). Next: Task 4 Step 2 (`mid_closure`).
+**Progress (2026-11-26):** Tasks 0–3 done; Task 4 Steps 1–2 done (`upper_closure`, `mid_closure`). Next: Task 4 Step 3
+(exports + masses); assembly joints broken by Steps 1–2 → repair (see Step 2 note).
 
 ### Task 0: Bought parts and datasheets
 **Files:** Create `docs/projects/D_deployment/parts.md`; datasheets in `docs/references/` (PDF, if licence allows,
@@ -123,8 +124,16 @@ the side channel, anchor bridge, switch hole, static ports.
 - [x] **Step 1:** `upper_closure`: bar pocket → M3 rod hole + nut/washer seat (Task 3). Protocol + checks. Commit.
   *Done 2026-11-26:* side-loaded nut + washer slots (open to the centre), blind Ø3.5 rod hole with 1 mm cap, 10 mm
   rod blocks; vol 14 879.84 → 16 148.11 mm³; old bar-seat features left in the tree (filled by the block).
-- [ ] **Step 2:** `mid_closure`: threaded-rod/bar seats → M3 through holes + standoff bearing faces. Protocol + checks.
+- [x] **Step 2:** `mid_closure`: threaded-rod/bar seats → M3 through holes + standoff bearing faces. Protocol + checks.
   Commit.
+  *Done 2026-11-26:* D-shaped rod blocks (R5 around the rod, straight sides to r 27.4, full 20 mm), Ø3.5 through holes
+  (`m3_clear_d`, `rod_r` bound), M3 washer recesses Ø7.2 × 0.6 on both faces (washer under every standoff: bearing
+  ≈ 29 mm² vs 12 mm² bare; stack length kept). Vol 15 251.99 → 16 310.38 mm³; old bar seats left in the tree (filled).
+  ⚠ **Assembly joints:** placements unchanged and the solve succeeds, but the `Fixed_*` joints referencing edges of
+  the changed parts are now broken (toponaming): `upper_closure` (Step 1: Fixed_upper_closure, Fixed_ebay_upper_a/b,
+  Fixed_alu_rod_upper_1/2) and `mid_closure` (Fixed_mid_closure, Fixed_ebay_lower_a, Fixed_ebay_lower_logo,
+  Fixed_alu_rod_lower_1/2). Already broken before Step 1: Fixed_rear_transition, Fixed_lower_fin_1–4. Repair
+  (re-select by geometry) or rebuild in Task 8.
 - [ ] **Step 3:** Export `.step`, Bambu Studio mass → `docs/inventory/masses.md` (new-part estimate). Commit.
 
 ### Task 5: `lower_closure_v2` (rods, anchor, J6 pins, key, seal)
