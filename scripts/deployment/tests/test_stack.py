@@ -14,7 +14,8 @@ def test_stack_positions_accumulate():
 
 
 def test_lower_bay_column_closes():
-    items = [("standoff", 40.0), ("disc", 2.5), ("standoff", 45.0)]
+    # sub-layout 2 revised (2026-11-26): disc next to lower_closure_v2 (x 325-327.5)
+    items = [("standoff", 40.0), ("standoff", 35.0), ("disc", 2.5), ("standoff", 10.0)]
     assert check_bay(LOWER, items) == pytest.approx(0.0, abs=0.2)
 
 

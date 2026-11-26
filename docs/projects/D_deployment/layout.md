@@ -16,27 +16,34 @@ Stack check: `scripts/deployment/lyskamm_d/stack.py` (`check_bay`, tests `tests/
 
 ## Sub-layout 1 — rod line and stack ✔ approved (Lorenzo, 2026-11-26)
 ```
- x 120     140                       230    250         290 292.5                 337.5      ≈ 350
-  │ nose │ upper_closure │  standoff 45 │ standoff 45 │ mid_closure │ st. 40 │disc│   standoff 45   │ lower_closure_v2 │
+ x 120     140                       230    250         290      325 327.5   337.5           ≈ 350
+  │ nose │ upper_closure │  standoff 45 │ standoff 45 │ mid_closure │ st. 40 │ st. 35 │disc│st.10│ lower_closure_v2 │
   nut+washer ══════════════════════════ M3 rod (one per side, 0° and 180°) ═════════════════════════════ nut+washer
             UPPER BAY: reserved for the camera            LOWER BAY: flight electronics
 ```
 - Each bay is a **continuous column** of 5 AF standoffs between the closure faces (rod in tension, standoffs in
-  compression): upper 45 + 45 = 90.0; lower 40 + disc 2.5 + 45 = 87.5 (gap 0.0, `check_bay`).
-- **Upper bay: on-board camera** (later, EXP motor). **Lower bay: all flight electronics on one disc** (x 290–292.5),
+  compression): upper 45 + 45 = 90.0; lower 40 + 35 + disc 2.5 + 10 = 87.5 (gap 0.0, `check_bay`).
+- **Upper bay: on-board camera** (later, EXP motor). **Lower bay: all flight electronics on one disc** (x 325–327.5,
+  moved next to `lower_closure_v2` in the revision of sub-layout 2),
   next to J6 → short conductors; switch slot and static ports in a lower-bay half-shell.
 - Upper rod end: nut + washer in the `upper_closure` nose-side counterbore, deepened 3 → ≈ 5 mm (Task 4). Lower rod
   end: in the `lower_closure_v2` shoulder, with the anchor bridge (sub-layout 3).
-- Standoffs: per rod 3 × 45 + 1 × 40 → **6 × 45 mm, 2 × 40 mm**. Rods: 300 mm stock.
+- Standoffs (after sub-layouts 2 rev. and 3): per rod 2 × 45, 40, 35, 10 (disc→bulkhead), 10 (rod end / anchor) →
+  **4 × 45, 2 × 40, 2 × 35, 4 × 10 mm**. Rods: 300 mm stock.
 - **E-bay sub-assembly** first (`assemblies/ebay_asm.FCStd`), checked alone, then used as one module in the main
   assembly (Lorenzo).
 
-## Sub-layout 2 — electronics disc ✔ approved (Lorenzo, 2026-11-26)
-![concept, side](figures/concept_ebay_side.png) ![concept, lower bay](figures/concept_lower_bay.png)
+## Sub-layout 2 — electronics disc ✔ approved, revised (Lorenzo, 2026-11-26)
+**Revision:** the disc moved from x 290 to **x 325–327.5** (Lorenzo: closer to `lower_closure_v2`, no long free
+brass rods) → conductors ≈ 10 mm, held by the disc and the bulkhead; switch slot x ≈ 331, static ports x ≈ 315.
+
+![concept, revised](figures/concept_ebay_v2.png)
+
+First version (disc at x 290): ![concept, side](figures/concept_ebay_side.png) ![concept, lower bay](figures/concept_lower_bay.png)
 
 *Concept renders (throwaway FreeCAD document `D_concept`, never saved): real closures from the assembly, simple
 shapes for the new parts.*
-- **Disc** Ø55 × 2.5 at x 290–292.5, 2 rod holes Ø3.4; standoffs (5 AF, reach r 26.3) clear the shell (r 28).
+- **Disc** Ø55 × 2.5 at x 325–327.5 (revised), 2 rod holes Ø3.4; standoffs (5 AF, reach r 26.3) clear the shell (r 28).
 - **EasyMini** on the fore side, board long side across the rod line, terminal end towards 270°; 4 printed bosses
   ≈ Ø6 × 4 with **M2 heat-set inserts**, board holes 31.75 × 13.97 (M3 holes, M2 screws + washers).
 - **LiPo** on the aft side in a printed cradle, **2 cable ties** through slots in the disc, wrapped in foam; JST lead
@@ -44,15 +51,29 @@ shapes for the new parts.*
 - **Slide switch** SS12D00 in a printed clip at the rim, **270°**, lever through a ≈ 8 × 3 slot in the lower-bay
   half-shell at 270°, just under the skin (operated with a small screwdriver). The half-shells mount sideways, so the
   lever enters the slot as the shell is fitted.
-- **Conductors:** 4 short wires from the terminals to 4 brass rods Ø1.5 through the disc, running 45 mm aft to the
-  bulkhead feedthroughs.
+- **Conductors:** 4 short wires from the terminals to 4 brass rods Ø1.5 through the disc and ≈ 10 mm straight into
+  the bulkhead feedthroughs (revised).
 - **Static ports:** both bays share one volume through the open `mid_closure` (≈ 430 cm³) → **3 × Ø2.0** at 90°,
-  210°, 330°, x ≈ 270 (clear of the seams at 0°/180°).
-- **Logo half-shell:** Lorenzo — `fuselage_w_logo` is in the **upper** bay on the real rocket; `lyskamm_asm` has it in
-  the lower bay → fixed in the e-bay sub-assembly (to confirm).
+  210°, 330°, x ≈ 315 (clear of the seams at 0°/180°).
+- **Logo half-shell:** `fuselage_w_logo` is in the **upper** bay on the real rocket (confirmed by Lorenzo 2026-11-26); `lyskamm_asm` has it in
+  the lower bay → fixed in the e-bay sub-assembly.
 
-## Sub-layout 3 — `lower_closure_v2`: bulkhead, rod ends, anchor bridge, J6 contacts, key
-(to do)
+## Sub-layout 3 — `lower_closure_v2`: bulkhead, rod ends, anchor, J6 contacts, key ✔ approved (Lorenzo, 2026-11-26)
+![concept, J6 closure](figures/concept_j6_closure.png) ![concept, J6 mated](figures/concept_j6_mated.png)
+- **Front (x 337.5–352.5)** unchanged in function: solid **bulkhead** (gas seal of the e-bay), J5 coupler with its
+  8 M2 inserts, ring. Rods and the 4 brass conductors pass through it; the holes are **potted**.
+- **Shoulder (x 352.5–377.5) hollow:** tube Ø55.8, wall ≈ 3 mm (was solid).
+- **Rod ends = upper anchor:** each rod ends in a **10 mm standoff** (acts as the nut, on a washer against the
+  bulkhead); an **M3 eye screw** (reused) goes in its free end; a short **kevlar Y-bridle** joins the two eyes; the
+  elastic cord is tied in its middle. The cord force goes straight into the rods (no insert, no printed part, no J5
+  wall). Y-bridle and not one eye: a single eye 23 mm off-axis would bend the e-bay with ≈ 14 N·m at the 30 m/s
+  load case (≈ 9 × the flight bending peak). Each rod alone holds ≈ 2.5 kN (M3 A2) vs ≈ 0.3–0.6 kN.
+- **Key:** rib on the **seat bore at 90°** (2.0 × 1.6, 25 mm long), slot in the shoulder (2.4 × 2.0); the rib is in
+  the seat because its 2 mm wall cannot take a slot.
+- **Pins:** 1 × 8 turned pin strip (4 used, 4 spare positions) in a block inside the tube at **270°**, protruding
+  ≈ 3.5 mm past the shoulder end; brass conductors from the disc soldered to the pin tails.
+- **Seat side:** 1 × 8 socket strip in the top of the side channel (arc r 20.9–28, ≈ 30 mm long, at 270°), flush
+  with the seat face at x 378.5 (sub-layout 4).
 
 ## Sub-layout 4 — seat: side channel grooves, socket holder, key slot
 (to do)
