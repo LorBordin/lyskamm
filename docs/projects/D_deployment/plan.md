@@ -200,7 +200,9 @@ modify `assemblies/lyskamm_asm.FCStd`, `scripts/asm_build.py` / `scripts/asm_sta
   `mid_closure` washer.)* **E-bay sub-assembly** `assemblies/ebay_asm.FCStd` (Lorenzo 2026-11-26): closures, half-shells,
   M3 rods, standoffs, disc, EasyMini/LiPo/switch envelopes, brass conductors, pin holder, anchor bridge. Check from a
   fresh open: fit, interference, conductor routing, switch slot and static ports, mass/CG. Lorenzo checks. Commit.
-- [ ] **Step 3b:** Main assembly: replace the e-bay links (closures, shells, aluminium bars) by **one link to the
+- [ ] **Step 3b:** *(2026-11-27: e-bay mounted as the rigid sub-assembly link `ebay`; 19 joints valid, 0 e-bay
+  interference, fresh open unmoved (`mount_ebay.py`, `check_main_asm.py`). Left, after Tasks 6–7: piston, seat
+  contacts, charge cups.)* Main assembly: replace the e-bay links (closures, shells, aluminium bars) by **one link to the
   e-bay sub-assembly** (modular); add piston (launch position, old Q17), seat contacts, charge cups, eyes. Re-solve
   from a fresh open; interference check; pin-to-socket offsets ≤ 0.5 mm (Review Focus 3). If the 1.1.3 solver bug
   appears, keep the joints inside the sub-assembly. Commit.

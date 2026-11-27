@@ -2,6 +2,9 @@
 
 Frame: nose tip at origin, rocket axis along -Z. Placements were solved from geometry
 (stack_solver.py): hole patterns, carbon/aluminium rod channels, connector, keys, zero interference.
+
+HISTORICAL: builds the old e-bay (single links, aluminium bars). Since 2026-11-27 the e-bay is the sub-assembly
+assemblies/ebay_asm.FCStd; do not run this over the current lyskamm_asm.
 """
 import FreeCAD as App, FreeCADGui as Gui, Part, math
 import JointObject, UtilsAssembly

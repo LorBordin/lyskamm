@@ -10,10 +10,11 @@ Only files whose status is not obvious from the assembly are listed. All 16 part
 
 | File | Status | Notes |
 |---|---|---|
-| `components/e-bay/fuselage_w_logo.FCStd` | **active** (flies) | 4th fuselage, ASA-CF. Matches the printed `fuselage_w_logo.3mf` (volume 17545.3 vs 17545.2 mm³ in the mesh; bbox 60×105×30). Missing from the assembly. |
+| `components/e-bay/fuselage_w_logo.FCStd` | **active** (flies) | 4th fuselage, ASA-CF. Matches the printed `fuselage_w_logo.3mf` (volume 17545.3 vs 17545.2 mm³ in the mesh; bbox 60×105×30). In the upper bay of `ebay_asm`. |
 | `components/e-bay/fuselage_w_logo_v2.FCStd` | **check** | Imported STEP only (no feature tree): ASA-CF fuselage + PLA logo inserts together, used to check that the inserts fit their slots. |
 | `components/e-bay/lower_closure.FCStd` | **deleted** (A3) | Replaced by `lower_closure_v2`. |
-| `components/e-bay/presa_elettrica.FCStd` | **active** | PLA insert (electrical connector) for `lower_closure_v2`. |
+| `components/e-bay/presa_elettrica.FCStd` | **active** | PLA insert (electrical connector) of the old `lower_closure_v2`; obsolete since 2026-11-27 (replaced by `conductor_plug`), delete with Task 6. |
+| `components/e-bay/conductor_plug.FCStd`, `altimeter_disc.FCStd` (draft), `lower_shell_switch.FCStd`, `lower_shell_ports.FCStd`, `ebay_hardware.FCStd` | **active** | New e-bay (project D); `ebay_hardware` = generated stand-ins of the bought hardware. |
 | `components/parachute_fuselage_seat/parachute_fuselage_seat.FCStd` | **deleted** (A4) | Replaced by `_v2`. |
 | `components/parachute_fuselage_seat/pistone.FCStd` | **active** (flies) | Missing from the assembly. |
 | `components/parachute_fuselage_seat/upper_closure.FCStd` | **deleted** (A5) | Old widget used in `parachute_fuselage_seat` (v1). |

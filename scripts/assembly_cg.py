@@ -8,6 +8,7 @@ or
 Each App::Link in the Assembly carries `Mass_g` (weighed mass per piece, docs/inventory/masses.md).
 The CG of each piece is its CAD centre of mass (uniform density). Frame: nose tip at origin,
 rocket axis along -Z, so "from nose tip" = -z.
+A sub-assembly (`ebay`) is opened up: put `Mass_g` on the links inside its own file (`ebay_asm.FCStd`).
 Parts without a CAD model (parachute, cord, electronics, motor...) are not included.
 """
 import os
@@ -24,18 +25,26 @@ def get_doc():
     return App.openDocument(os.path.normpath(ASM_FILE))
 
 
+def components(asm, plc=None):
+    """(link, placement of its assembly) for every part, sub-assemblies included."""
+    plc = plc or App.Placement()
+    for o in asm.Group:
+        if o.TypeId == 'App::Link':
+            yield o, plc
+        elif o.TypeId == 'Assembly::AssemblyLink':
+            yield from components(o.LinkedObject, plc * o.Placement)
+
+
 def assembly_cg(doc):
     asm = doc.getObject('Assembly')
     rows, total, moment = [], 0.0, App.Vector()
     missing = []
-    for o in asm.Group:
-        if o.TypeId != 'App::Link':
-            continue
+    for o, plc in components(asm):
         m = getattr(o, 'Mass_g', None)
         if not m:
             missing.append(o.Label)
             continue
-        c = o.Shape.CenterOfMass
+        c = plc.multVec(o.Shape.CenterOfMass)
         rows.append((o.Label, m, -c.z))
         total += m
         moment += c * m
