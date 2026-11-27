@@ -41,6 +41,9 @@ is not used in this mode.) Power-up check: **3 beeps = both e-matches connected*
 | 3 | Main − (top 1) | pin/socket 3 | rod 3 | T3 | B |
 | 4 | Main + (top 2) | pin/socket 4 | rod 4 | T4 | B |
 
+- **Plug orientation:** conductor 1 is at the end of `conductor_plug` marked with a Ø1 dimple on its fore face; in the
+  closure that end points towards the rod at 0°. Positions 1→4 run from the dimple. The seat plug follows the same
+  order.
 - Conductors 1–2 and 3–4 sit next to each other (each e-match's pair together). E-matches are not polarised: what
   matters is that each pair goes to one e-match, never one lead from each.
 - The holders have **8 positions**; 4 are used (one pin per conductor). A second pin per conductor goes in the free
