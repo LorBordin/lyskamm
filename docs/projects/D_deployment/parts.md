@@ -57,9 +57,11 @@ Search terms are suggestions for AliExpress; any listing with the same specs is 
 
 | ✓ | Item | Spec | Qty |
 |---|---|---|---|
-| ☐ | **Aluminium hex standoffs M3, female–female, 5 mm across flats** | **Threaded all the way through** (the listing must say "through thread" / "full thread"; many F-F standoffs longer than ≈ 10 mm are tapped only at the ends and will not pass the rod). **Lengths in multiples of 5 mm.** After sub-layouts 1–3 (2026-11-26): **45 mm × 4, 40 mm × 2, 35 mm × 2, 10 mm × 4** (+ spares); final list confirmed at the end of the e-bay design. | 12 (+4) |
+| ☐ | **Aluminium hex standoffs M3, female–female, 5 mm across flats** | **Threaded all the way through** (the listing must say "through thread" / "full thread"; many F-F standoffs longer than ≈ 10 mm are tapped only at the ends and will not pass the rod). **Lengths in multiples of 5 mm.** After sub-layouts 1–3 (2026-11-26): **45 mm × 4, 40 mm × 2, 35 mm × 2, 10 mm × 2** (+ spares); final list confirmed at the end of the e-bay design. | 12 (+4) |
 | ☐ | **Kevlar cord** for the Y-bridle (if not owned) | ≈ 30 cm, ≥ 100 kg rated. | 1 |
-| ☐ | **M3 eye screw** (same type as the existing ones: wire 3 mm, eye Ø7.3) | The Y-bridle needs 2 eyes on the rod-end standoffs: the one from today's `lower_closure_v2` is reused, **1 more** needed (+1 spare). | 2 |
+| ☐ | **M3 female eye (eye nut), stainless 304** | Ring Ø12.92 / Ø7, height 14.1, collar Ø7, thread 4 mm deep (owned by Lorenzo). On the two rod ends. | 2 | — |
+| ☐ | **Shim washers M3** | 0.05 and 0.1 mm thick, outer Ø ≤ 7: set the eye angle. | 10 + 10 | "M3 shim washer 0.05 0.1" |
+| ☐ | **PETG filament, unfilled** (if not owned) | Not PETG-CF; light colour preferred. Conductor plugs, disc, switch clip. | 1 | — |
 
 Search terms: "M3 aluminum hex standoff female female 5mm through thread".
 

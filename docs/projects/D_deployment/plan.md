@@ -22,7 +22,7 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
   recompute, all CLAUDE.md checks (Invalid, vol/CoM, DoF, Missing external geo, rebuild time, assembly from a fresh
   open) → Lorenzo checks in FreeCAD → one commit per change. **Never save without approval; save through the GUI.**
 - Check `doc.Partial` before editing a part opened through the assembly.
-- No glue on structural parts (glue/potting allowed only on the J6 pin holder seal — Lorenzo 2026-11-26).
+- No glue on structural parts (epoxy allowed on the two conductor plugs — Lorenzo 2026-11-27).
 - Fasteners: M2 + heat-set inserts (hole **Ø2.6**, depth 5; clearance **Ø2.2**, countersink 1.2); record the insert
   length (2.5 / 3 / 4 mm) of every redesigned part. Sliding fit **0.2 mm on Ø**. Joints 8 × M2 at 45°.
 - Carbon-rod channel: holes at `rod_r` = 23.4279, 45°, `rod_hole_d`, closed ends, total length 449.5 mm — unchanged.
@@ -33,26 +33,22 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 - Commits: English, one per task step marked "commit", attribution trailer.
 
 ## Review Focus
-1. **Spring-pin force pushes J6 apart.** 8 pins × their spring force act against the J6 fit friction (≥ 4.5 N
-   measured). A reasonable person expects the rocket not to come apart on the pad or in the coast. → Task 2 check:
-   total pin force at working stroke ≤ 50 % of the measured J6 friction (or the key/fit gives extra retention);
-   Task 9 test: hang test of the aft half with the pins installed.
-2. **ASA-CF may conduct.** Carbon-filled filament between adjacent brass rods could leak current or fire an e-match.
-   → Task 2: print a coupon with two brass rods at the real spacing, measure resistance (expect > 10 MΩ; below
-   1 MΩ → insulating sleeve or PETG/plain ASA insert for the grooves).
-3. **Roll alignment of everything at J6** — key, pins/pads, carbon-rod holes, 8 × 45° screws, side channel — must agree
-   in one roll position. → Task 8: compute every pin axis vs its pad centre in the assembly (offset ≤ 0.5 mm) and run
-   the interference check.
-4. **Standoff stack vs printed parts.** Standoff lengths are fixed (standard sizes), printed thicknesses are not: the
-   stack must place the closures so the J2–J5 screw holes still line up with the half-shells. → Task 3 test:
-   stack-length calculation vs shell hole spacing within ±0.2 mm; Task 9: dry assembly, screws go in by hand.
-5. **Ejection gas into the e-bay** through the pin holder or conductor passages → false barometric readings, wrong
-   apogee. → Task 9: seal test (blow / low-pressure test through the bay, no leak felt / no pressure drop).
+1. **J6 pins miss their sockets** (printed tolerances + key play; both holders were to be glued). Expected: J6 closes
+   by feel with no bent pin, 20 times. → Task 6 Step 4 (floating socket strip), Task 9 mating cycles.
+2. **Rod too long past J6:** the eye bottoms and clamps nothing. Expected: 2.9–3.9 mm, eye tight on its washer.
+   → Task 9 Step 1 caliper check.
+3. **Epoxy in the pins/sockets or a leaking hole.** Expected: contacts mate freely; no leak into the e-bay.
+   → Task 9 continuity after gluing + seal test.
+4. **A half-lap joint breaks when pushed back into the plug.** Expected: each loop < 1 Ω before and after gluing.
+   → Task 9 Step 2.
+5. **Roll alignment** (key, plugs, carbon rods, 8 × 45° screws). → Task 8 assembly check: pin/socket offsets
+   ≤ 0.5 mm, interference 0.
 
 ---
 
-**Progress (2026-11-26):** Tasks 0–3 done; Task 4 done except the Bambu masses. Next: Task 5 restart (see PLAN.md
-Status: solid closure, female eye screws in the Ø7 tunnels).
+**Progress (2026-11-27):** Tasks 0–3 done; Task 4 done except the Bambu masses. Task 5/6 rewritten from
+`lower_closure.md`. Next: Task 5 Step 1 (coupon). Tasks 7–9: no bare conductor touches ASA-CF; disc and switch clip
+in unfilled PETG; no J6 pin-holder part other than the two plugs; `low_chute_ret` needs its own design first.
 
 ### Task 0: Bought parts and datasheets
 **Files:** Create `docs/projects/D_deployment/parts.md`; datasheets in `docs/references/` (PDF, if licence allows,
@@ -138,34 +134,49 @@ the side channel, anchor bridge, switch hole, static ports.
 - [ ] **Step 3:** Export `.step`, Bambu Studio mass → `docs/inventory/masses.md` (new-part estimate). Commit.
   *STEP exports done 2026-11-26; Bambu masses pending (Lorenzo).*
 
-### Task 5: `lower_closure_v2` (rods, anchor, J6 pins, key, seal)
-**Files:** Modify `components/e-bay/lower_closure_v2.FCStd` (+ exports). New part for the pin holder if Task 3 chose
-one: `components/e-bay/pin_holder.FCStd`.
-**Consumes:** Tasks 1, 3.
-- [ ] **Step 1:** Rod holes + nut/washer seats (replaces bar pockets; removes the bar-end bearing, S C6.7). Protocol.
-  Commit.
-  *2026-11-26 (Lorenzo):* closure stays **solid** (hollow shoulder rejected: rod-end hardware clashes with the bore,
-  `figures/lc_rod_end_clash.png`). Rods through, washer on the Ø7 tunnel floor (z 3), **female eye screw** on each
-  rod end, eye out of the J6 end (= Y-bridle anchor, replaces Step 2's bridge). Fore face: fill bar seat + washer
-  recess (proposed). Connector slot kept as space for the electric part. Needs the eye-screw dimensions.
-- [ ] **Step 2:** Upper anchor bridge between the rods; remove the eye-screw insert hole. Protocol. Commit.
-- [ ] **Step 3:** Pin holder seat (+ pin holder part), conductor passages, glue/potting pocket for the seal; remove
-  the `presa_elettrica` slot. Protocol. Commit.
-- [ ] **Step 4:** Key on the shoulder; fallback cup space kept. Close the open-DoF sketches (SK_connector_slot 7 goes
-  with the slot). Protocol. Commit.
-- [ ] **Step 5:** Exports + mass. Commit.
+### Task 5: `lower_closure_v2` and `conductor_plug`
+**Spec:** `lower_closure.md` (approved 2026-11-27); it replaces the earlier Task 5 steps. Every CAD step: CAD change
+protocol, one commit, Lorenzo checks before the next. Executed inline, with Lorenzo.
+**Files:** Modify `parameters.FCStd`, `docs/proposal/parameters.md`, `components/e-bay/lower_closure_v2.FCStd` (+
+exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports), `docs/projects/D_deployment/coupon/`.
+**Produces:** `parameters#Params.plug_w` 12.4 mm, `plug_t` 4.6 mm, `plug_r` 23.5 mm, `plug_fit_d` (from the coupon),
+`pin_pitch` 2.54 mm — used by the closure, the plug and Task 6.
 
-### Task 6: `parachute_fuselage_seat_v2` (key, brass grooves, contact face)
-**Files:** Modify `components/parachute_fuselage_seat/parachute_fuselage_seat_v2.FCStd` (+ exports); retire
-`sede_presa_elettrica_sup.FCStd` if its function moves into the seat (delete, per `file_status.md` rule). Piston
-`pistone.FCStd` only if Task 3 found a clash.
-**Consumes:** Tasks 1, 3.
-- [ ] **Step 1:** Key slot matching Task 5 Step 4. Protocol. Commit.
-- [ ] **Step 2:** Brass-rod grooves along the side channel; top contact face with pads under the J6 pins; bottom ends
-  at the `low_chute_ret` face. Rod channel unchanged (check holes, closed ends, length). Protocol. Commit.
-- [ ] **Step 3:** Remove the old connector seats; close open-DoF sketches (SK_rod_bosses 8, SK_connector_seat 8,
-  SK_connector_seat_stop 9, SK_connector_slot 7). Protocol. Commit.
-- [ ] **Step 4:** Piston fit check (and change if needed, closing `pistone` SK_body 15). Exports + mass. Commit.
+- [ ] **Step 1: Test coupon (before any part is printed).** STEP files in `coupon/`: a PETG piece of the plug section
+  (12.4 × 4.6 × 20, 4 holes Ø1.7 at 2.54) and an ASA-CF block with 3 slots, clearance 0 / 0.05 / 0.1 mm on each
+  section dimension. Lorenzo prints both. Pass: > 10 MΩ between neighbouring rods; rods push through (1.6 mm drill
+  allowed); one slot is tight and goes in by hand without cracking → `plug_fit_d`. Record in `numbers.md`. Commit.
+- [ ] **Step 2: Parameters.** Add the five aliases (with units) and their rows in `parameters.md`. Expected: no part
+  changes volume. Commit.
+- [ ] **Step 3: Re-attach face-attached sketches to `XY_Plane`** (old 5.0). Expected: volume and CoM unchanged
+  within 1e-6 relative. Commit.
+- [ ] **Step 4: Rod line.** Fill tunnels, M3 head seats, bar seats and the centre insert hole; Ø3.5 (`m3_clear_d`)
+  holes at `rod_r`, 0°/180°; recesses Ø7.2 × 0.6 on the J6 face. Check: washer + eye solids interfere 0 mm³ with
+  closure and seat at 0° and ±30°. Commit.
+- [ ] **Step 5: Plug slot.** Remove the connector slot, its fillet and pin holes (closes `SK_connector_slot`); slot
+  (`plug_w`, `plug_t` + `plug_fit_d`) at `plug_r`, 270°, open from the fore face; 1.5 mm lip with 10.4 × 2.8 opening
+  at the J6 face. Check: outer wall ≥ 1.2 mm, ≥ 0.9 mm to every M2 insert hole. Commit.
+- [ ] **Step 6: Key slot** 2.4 × 2.0 at 90° on the shoulder, 25 mm; keep the room for a fallback charge cup. Check:
+  all sketches DoF 0; assembly re-solves from a fresh open, joints zero residual. Commit.
+- [ ] **Step 7: `conductor_plug`** new part: section, ≈ 38.5 mm (face of lip → fore face), 10.4 × 2.8 strip pocket
+  1.5 deep, 4 holes Ø1.7 at `pin_pitch`. Check: DoF 0, 0 mm³ interference with the closure, one solid. Commit.
+- [ ] **Step 8:** STEP exports, Bambu masses (closure ASA-CF, plug PETG) → `masses.md`; record insert length. Commit.
+
+### Task 6: `parachute_fuselage_seat_v2` and `seat_plug`
+**Files:** Modify `components/parachute_fuselage_seat/parachute_fuselage_seat_v2.FCStd`; create
+`components/parachute_fuselage_seat/seat_plug.FCStd` (+ exports); delete `sede_presa_elettrica_sup.FCStd`. Piston
+only if a clash is found.
+**Consumes:** Task 5 `plug_*`, `pin_pitch`.
+- [ ] **Step 1:** Remove the old connector seats; close the open sketches (SK_rod_bosses, SK_connector_seat,
+  SK_connector_seat_stop, SK_connector_slot). Carbon channel unchanged (holes, closed ends, length). Commit.
+- [ ] **Step 2:** Guide rails for the plug at `plug_r`, 270°, tight over ≈ 20 mm at each end, clearance between; lip
+  at the bottom. Check: the plug slides in from the top with 0 mm³ interference along its path. Commit.
+- [ ] **Step 3:** Key rib 2.0 × 1.6 × 25 at 90° (matches Task 5 Step 6); J7 key. Commit.
+- [ ] **Step 4:** `seat_plug`: one piece, ≈ 209 mm, printed flat, 4 open grooves facing the shell, open strip
+  pockets; sockets flush at x 378.5, pins at the bottom. **Socket pocket floats: 0.3 mm side clearance, retained by
+  a small lip, glue band below it** (to confirm with Lorenzo). Check: socket axes vs `conductor_plug` pin axes
+  ≤ 0.1 mm in CAD. Commit.
+- [ ] **Step 5:** Piston travel check; exports and masses. Commit.
 
 ### Task 7: `low_chute_ret` (charge cups, terminals, inserts)
 **Files:** Modify `components/lower_chute_retainer/low_chute_ret.FCStd` (+ exports); new charge-cup part if Task 3

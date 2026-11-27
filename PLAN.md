@@ -90,15 +90,10 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 ## Status
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
-- **Next step (D):** branch `d-deployment`. Tasks 0–4 done except the Bambu masses of `upper_closure` and
-  `mid_closure` (Lorenzo slices the `.step` files). **Next: Task 5 — `lower_closure_v2`, restart the design with
-  Lorenzo.** Decided 2026-11-26: the closure stays **solid** (no hollow shoulder, the rod-end hardware does not fit
-  next to a bore at rod_r: `figures/lc_rod_end_clash.png`); rods go through and end in the existing Ø7 tunnels
-  (z 3 → J6 end) with a washer on the tunnel floor and Lorenzo's **female eye screws** on the rod ends (Y-bridle);
-  the old connector slot at 270° stays as the space for the electric part. Proposed, not yet approved: fill the
-  fore-face bar seat (Ø5.25 × 5.5) + Ø7.2 × 0.6 washer recess. **Needed from Lorenzo:** female eye screw body Ø,
-  length, thread depth, eye OD (seat leaves ≈ Ø9 free around each rod past J6). Then 5.0 (re-attach face-attached
-  sketches to `XY_Plane`, no geometry change — approved, redo, it was not saved).
+- **Next step (D):** branch `d-deployment`. `lower_closure.md` approved 2026-11-27; D plan Tasks 5–6 rewritten.
+  **Next: Task 5 Step 1, PETG + ASA-CF test coupon** (insulation > 10 MΩ, tight-fit clearance). Open: floating socket
+  strip in the seat plug (to confirm); Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
+  design (insulating insert, no loss of anchor strength). `D_concept` is unsaved.
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
   Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order
@@ -120,8 +115,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
       the M3 rods (Y-bridle) removes J5 and the eye insert from the path; **backup (EasyMini Redundant Apogee, +2 s)
       opens at ≈ 21–28 m/s** → S pass 2 quantifies C_k + elastic cord (Lorenzo: option 1; fallback: accept damage in
       that fault case).
-  11. D: ASA-CF conductivity coupon test (Lorenzo) — brass rods 2.5 mm apart, expect > 10 MΩ.
-  12. D: female eye screw dimensions (Lorenzo) for the `lower_closure_v2` rod ends.
+  11. D: ASA-CF is dissipative (Lorenzo checked, 2026-11-27) → conductors only in unfilled PETG; coupon-test the PETG.
+  12. ~~D: female eye dimensions~~ → M3 eye nut, stainless 304 (`docs/projects/D_deployment/lower_closure.md`).
 
 ## Session log
 ### 2026-11-20 — Session 9 (cont.): roadmap
@@ -238,3 +233,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   the existing Ø7 tunnels.
 - **Left:** Bambu masses (upper/mid closure); eye-screw dimensions; Task 5 restart; Tasks 6–10.
 
+### 2026-11-27 — Session: project D, `lower_closure_v2` design
+- **Done:** short design `docs/projects/D_deployment/lower_closure.md` (approved) with concept checks in FreeCAD
+  (unsaved `D_concept`); D plan Tasks 5–6 rewritten. No CAD file changed.
+- **Decisions (Lorenzo):** female eye on a washer on the J6 face (angle by shims), washer recesses; 4 pins; half-lap
+  solder to the brass rods; ASA-CF is dissipative → conductors in separate unfilled **PETG** plugs; closure plug one
+  piece (rods pushed through), seat plug open grooves; tight fit + epoxy, lip as depth stop, no screw;
+  `low_chute_ret` solved separately.
+- **Left:** coupon, then Task 5 Step 2 onward.

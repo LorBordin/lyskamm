@@ -1,6 +1,6 @@
 # D — `lower_closure_v2`, conductor plug and J6 interface (short design)
 
-Date: 2026-11-27. Status: **waiting for Lorenzo's approval**. Where it differs from `design.md` / `layout.md`
+Date: 2026-11-27. Status: **approved by Lorenzo (2026-11-27)**. Where it differs from `design.md` / `layout.md`
 (sub-layouts 3–4), this document wins. Lines marked *(call)* were filled in by Claude and not discussed.
 
 ## Intent
@@ -59,7 +59,7 @@ room for a fallback charge cup; face-attached sketches re-attached to `XY_Plane`
 
 ## Seat interface (input to Task 6)
 - Same plug section and centre, ≈ 209 mm long, PETG, one piece printed flat with **open grooves** and open strip
-  pockets, grooves facing the shell *(proposed, to confirm)*: it has a strip at both ends, so the second strip could
+  pockets, grooves facing the shell (approved): it has a strip at both ends, so the second strip could
   not be pulled out to be soldered; the soldered set is laid in from the side. **Sockets** flush with the seat top face (x 378.5),
   **pins** at the bottom into the J7 coupling socket.
 - Slid in from the top onto a lip at the bottom. Tight and glued over ≈ 20 mm at each end only, clearance between.
