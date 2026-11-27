@@ -3,6 +3,10 @@
 Date: 2026-11-26. Status: **draft, for Lorenzo's review**. Sources: EasyMini manual v1.9.22.2 (terminals, switch,
 firing modes), `parts.md`, `design.md`.
 
+**2026-11-27 — changed since this diagram:** bottom terminals are a 4-way screw terminal block under
+`low_chute_ret` (not M2 brass screws), charges are floating containers (not cups): `low_chute_ret.md`. The channel ↔
+conductor map below still holds.
+
 ## Channels
 | EasyMini channel | Fires | E-match | Charge cup |
 |---|---|---|---|

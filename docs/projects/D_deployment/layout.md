@@ -1,7 +1,8 @@
 # Project D — layout of the new e-bay and J6 (Task 3)
 
 Reviewed with Lorenzo one sub-layout at a time. x = mm from the nose tip (assembly `lyskamm_asm`, read-only).
-**2026-11-27:** sub-layouts 3 and 4 are superseded by `lower_closure.md` where they differ.
+**2026-11-27:** sub-layouts 3 and 4 are superseded by `lower_closure.md`, sub-layout 5 by `low_chute_ret.md`; J6 keys are now two,
+at 45°/135° (not one at 90°).
 Stack check: `scripts/deployment/lyskamm_d/stack.py` (`check_bay`, tests `tests/test_stack.py`).
 
 ## Current geometry (measured 2026-11-26)

@@ -29,9 +29,7 @@ Search terms are suggestions for AliExpress; any listing with the same specs is 
 | ✓ | Item | Spec | Qty | Search terms |
 |---|---|---|---|---|
 | ☐ | **Brass rod Ø1.5 mm, solid**, 300 mm | Solid brass (not plated steel). | 8 | "brass rod 1.5mm 300mm" |
-| ☐ | **M2 brass screws** | M2 × 6 and M2 × 8, pan or cheese head, brass. Bottom e-match terminals. | 20 | "M2 brass screw" |
-| ☐ | **M2 brass nuts** | | 20 | "M2 brass nut" |
-| ☐ | **M2 brass washers** | DIN 125, Ø5 outer. | 20 | "M2 brass washer" |
+| ☐ | **Screw terminal block, 4-way, 3.5 mm pitch** (KF350 type) | ≈ 14 × 7 × 8.7 mm; **send Claude the listing before buying** (the pocket is sized on it). Under `low_chute_ret` (replaces the M2 brass screws, no longer needed). | 2 (+1) | "KF350 3.5mm 4 pin screw terminal" |
 | ☐ | **Silicone wire 24–26 AWG** | Red + black, a few metres; short links inside the e-bay (battery → switch → EasyMini). | 1 set | "silicone wire 26AWG" |
 | ☐ | **Heat-shrink tubing** | Ø1.5–3 mm assortment. | 1 set | "heat shrink tube assortment" |
 | ☐ | Solder (if not owned) | 60/40 or lead-free, with flux core. | — | — |
@@ -48,8 +46,9 @@ Search terms are suggestions for AliExpress; any listing with the same specs is 
 | ✓ | Item | Spec | Qty |
 |---|---|---|---|
 | ☐ | **Black powder FFFFg (4F)** | Commercial, bought legally. **Never** from firecrackers (flash powder). Mass per charge from Task 2. | — |
-| ☐ | **Two-part epoxy** | For the J6 contact-holder seal (non-structural). | 1 |
-| ☐ | Masking tape | Closing the charge cups. | 1 |
+| ☐ | **Two-part epoxy** | Conductor plugs and the wire pocket of `low_chute_ret` (non-structural). | 1 |
+| ☐ | **Neutral-cure silicone** | Rod holes, eye head, e-match holes (not vinegar-smelling: it corrodes copper). | 1 |
+| ☐ | Masking tape + small charge containers | Glove fingers or small vials ≥ 0.5 cm³ (floating charges). | 1 set |
 
 ---
 

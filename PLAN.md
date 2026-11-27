@@ -92,19 +92,10 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 ## Status
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
-- **Next step (D):** branch `d-deployment`. `lower_closure.md` approved 2026-11-27; D plan Tasks 5–6 rewritten.
-  Task 5 Steps 2–7 done (`lower_closure_v2` rebuilt with J6 chamfer, new `conductor_plug`, checked by Lorenzo
-  2026-11-27, STEPs exported; insert length assumed 2.5 mm). All e-bay parts now exist
-  (`altimeter_disc` draft, `lower_shell_switch`, `lower_shell_ports`). E-bay sub-assembly `assemblies/ebay_asm.FCStd`
-  built, checked, approved and mounted in `lyskamm_asm` as one rigid link (the broken-on-open assembly is fixed).
-  Seat done too (plug seats, two J6 keys at 45/135, guide rails, new `seat_plug`). **Next: `low_chute_ret` design,
-  then Task 7;** after it the parachute-bay sub-assembly and the main-assembly repair (do not save `lyskamm_asm`
-  before). Before printing: measure the 4-pin strip (assumed 10.16 × 2.54, body
-  ≈ 3), and the real altimeter, battery and switch (disc `Sizes` sheet, `ebay_hardware.py`). No slicer mass
-  estimates: weigh the printed parts (Lorenzo). At assembly: 0.1 mm shim under each `mid_closure` washer; tape the
-  switch slot after arming (→ project F checklist).
-  Open: `low_chute_ret` needs its own
-  design (insulating insert, no loss of anchor strength). `D_concept` is unsaved.
+- **Next step (D):** branch `d-deployment`. **Start from `docs/projects/D_deployment/plan.md` → "Where we stopped"**
+  (state of every part, next steps, decisions that constrain later work, things to measure). Next: `low_chute_ret` +
+  seat J7 key and insert holes (Task 7 Step 2), then the parachute-bay sub-assembly, then the main assembly.
+  ⚠ `lyskamm_asm` is stale since the seat work: do not save it before the repair.
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
   Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order
@@ -126,7 +117,7 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
       the M3 rods (Y-bridle) removes J5 and the eye insert from the path; **backup (EasyMini Redundant Apogee, +2 s)
       opens at ≈ 21–28 m/s** → S pass 2 quantifies C_k + elastic cord (Lorenzo: option 1; fallback: accept damage in
       that fault case).
-  11. D: ASA-CF is dissipative (Lorenzo checked, 2026-11-27) → conductors only in unfilled PETG; PETG > 10 MΩ measured.
+  11. D: ASA-CF is dissipative (Lorenzo checked, 2026-11-27) → no bare metal on it (PETG plugs, heat-shrink); PETG > 10 MΩ measured.
   12. ~~D: female eye dimensions~~ → M3 eye nut, stainless 304 (`docs/projects/D_deployment/lower_closure.md`).
 
 ## Session log
@@ -266,3 +257,6 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - 2026-11-27 (session 3, cont.): **parachute seat** — lower channel block kept as gas stop, new upper block, **two
   rounded J6 key ribs at 45/135** (a rib at 90° would have blocked the piston; closure slots moved), plug guide rails
   + funnel (Lorenzo's idea), new `seat_plug` (floating socket strip: 60 mm free rod). Left: `low_chute_ret`.
+- 2026-11-27 (session 3, end): **`low_chute_ret` step 1** (checked by Lorenzo): after three layouts, terminals on the
+  **underside**, original recess kept, two Ø2.5 e-match holes at the 90° side, floating charges (no `charge_cup`),
+  wire pocket filled with epoxy. Left: Task 7 Step 2, parachute-bay sub-assembly, main assembly repair.

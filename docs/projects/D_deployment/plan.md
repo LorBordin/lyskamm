@@ -50,6 +50,64 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 `lower_closure.md`. Next: Task 5 Step 2 (parameters). Tasks 7–9: no bare conductor touches ASA-CF; disc and switch clip
 in unfilled PETG; no J6 pin-holder part other than the two plugs; `low_chute_ret` needs its own design first.
 
+## Where we stopped (2026-11-27, evening) — read this first
+Branch `d-deployment`. Everything below is committed. Specs that win over older ones: `lower_closure.md`,
+`low_chute_ret.md` (over `layout.md` sub-layouts 3–5 and the bottom half of `wiring.md`).
+
+### State of the parts
+| Part | State |
+|---|---|
+| `upper_closure`, `mid_closure` | done (STEP; masses after printing) |
+| `lower_closure_v2`, `conductor_plug` | done, J6 keys at 45°/135° |
+| `altimeter_disc` | **draft**: sizes guessed (`Sizes` sheet), do not print before measuring |
+| `lower_shell_switch`, `lower_shell_ports` | done |
+| `ebay_asm` (+ `ebay_hardware`) | done and checked; mounted in `lyskamm_asm` as the rigid link `ebay` |
+| `parachute_fuselage_seat_v2` | plug seats, two J6 key ribs, guide rails: done. **Missing: J7 key rib at 90°** |
+| `seat_plug` | done |
+| `low_chute_ret` | step 1 done (terminals underneath, e-match holes). **Missing: step 2** |
+| `lyskamm_asm` | **stale since the seat work**: do not save it until the repair below |
+
+### Next, in this order
+1. **Task 7 Step 2:** J7 key — slot 2.4 × 2.0 in `low_chute_ret` at 90° (its local −x) and rib 2.0 × 1.6 on the seat
+   coupling socket (seat z 0–7.5, 0.5 entry chamfer); M2 insert holes Ø3.1 → Ø2.6 (Pocket004–007). Then exports.
+2. **Parachute-bay sub-assembly** `assemblies/parachute_bay_asm.FCStd` (same pattern as `ebay_asm`: seat, `seat_plug`,
+   piston, `low_chute_ret`, stand-ins: terminal block, socket and pin strips, brass rods, eyes). Check it: interference,
+   pin/socket axes at J6 and J7, piston travel over the whole bay, loading.
+3. **Main assembly:** mount that sub-assembly, repair the joints, check with `scripts/deployment/check_main_asm.py`
+   from a fresh open. Not checked since the J6 keys and the seat changed.
+4. Task 9 (bench and ground tests), Task 10 (close-out: `CLAUDE.md` e-bay description still says aluminium bars;
+   delete `presa_elettrica`, `sede_presa_elettrica_sup`; `.3mf` files of the changed parts are stale).
+
+### Decisions that constrain later work
+- **Order of work:** parts → section sub-assembly → main assembly. Main assembly not repaired after each part change.
+- **Keep solids simple:** remove obsolete features, do not fill over them. Show proposals as pictures, with the real
+  hardware, before changing CAD.
+- **Design for hands:** use both faces of a part, solder outside the part, leave room for fingers and screwdrivers.
+- **ASA-CF is dissipative:** no bare metal on it. Conductors in unfilled PETG plugs; joints heat-shrunk.
+- **J6 keys:** two, at 45°/135°, above the rod bosses (the piston has cut-outs there). **Any rib or protrusion in the
+  seat bore must be checked against the piston over its whole travel** (it fills the bore except at 270° and the
+  rod bosses).
+- **J7 key at 90°** → the piston can only be loaded from the top of the seat.
+- **Seat side channel:** closed at the bottom block (gas stop): never open it.
+- **Pins/sockets:** 4 conductors, 2.54 pitch, plug 12.4 × 4.6 at r 23.5, 270° (`parameters#Params.plug_*`,
+  `pin_pitch`, `plug_fit_d` 0.1). Conductor 1 at the +X end. Pins point aft at J6 and J7, 2.5 mm engagement.
+- **`seat_plug`:** top 60 mm of each rod unglued so the socket strip can float.
+- **`low_chute_ret`:** recess kept; terminals underneath; e-match leads through two Ø2.5 holes at the 90° side, sealed
+  with putty/silicone each flight; **no charge cups** (floating containers taped near the centre); wire pocket filled
+  with epoxy after a multimeter check, retainer mounted on the seat while it cures.
+- **Charges:** 0.20 g primary (EasyMini *Apogee* output), 0.25 g backup (EasyMini *Main* output).
+- **Masses:** no slicer estimates; Lorenzo weighs the printed parts, then CG (`scripts/assembly_cg.py`, set `Mass_g`
+  in `ebay_asm` too; the e-bay is excluded until then).
+
+### To measure or check before printing
+4-pin strip (assumed 10.16 × 2.54, body 3) and socket strip (body 4.2); 4-way screw terminal 3.5 pitch (assumed
+14 × 7 × 8.7, pin positions); piston eye length (assumed 14.1 like the retainer's); EasyMini, LiPo, switch;
+M2 insert length (assumed 2.5 in the closure).
+
+### For S pass 2
+Eyes: M3 female, stainless 304, on the M3 rods. Two Ø2.5 leak holes in `low_chute_ret` (sealed per flight). Backup
+opening speed 21–28 m/s (`numbers.md`). Walls 0.9 mm between the J7 socket slot and the bay.
+
 ### Task 0: Bought parts and datasheets
 **Files:** Create `docs/projects/D_deployment/parts.md`; datasheets in `docs/references/` (PDF, if licence allows,
 else URL).
@@ -191,12 +249,10 @@ only if a clash is found.
 **Files:** Modify `components/lower_chute_retainer/low_chute_ret.FCStd` (+ exports),
 `components/parachute_fuselage_seat/parachute_fuselage_seat_v2.FCStd` (J7 rib). Create
 `components/lower_chute_retainer/charge_cup.FCStd`.
-- [ ] **Step 1:** Remove the old connector slot, fillet and e-match / eye holes; central eye hole; terminal block
-  pocket, wire cavity, socket slot; cup insert holes. Check: no hole through the floor except the eye; ≥ 1.5 mm to
-  every rod and insert hole. Commit.
+- [x] **Step 1** *(2026-11-27, checked by Lorenzo: vol 37 170 → 36 051 mm³)*: terminals underneath,
+  recess kept, eye hole, socket slot, wire pocket, terminal seat, two e-match holes at the 90° side.
 - [ ] **Step 2:** J7 key slot (retainer) and rib (seat) at 90°; M2 insert holes Ø3.1 → Ø2.6. Commit.
-- [ ] **Step 3:** `charge_cup` (Ø12 × 12, bore Ø8 × 10, countersunk M2). Commit.
-- [ ] **Step 4:** Exports; masses after printing.
+- [ ] **Step 3:** Exports; masses after printing. (`charge_cup` dropped: floating charges.)
 
 ### Task 8: Discs, half-shell holes and the assembly
 **Files:** Create `components/e-bay/altimeter_disc.FCStd`, `battery_disc.FCStd`, `switch_disc.FCStd`; modify the
