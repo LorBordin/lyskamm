@@ -178,7 +178,9 @@ only if a clash is found.
 - [ ] **Step 3:** J6 keys *(done 2026-11-27: the rib at 90° blocked the piston → two rounded ribs (R0.6, 0.5 entry
   chamfer) at 45°/135° above the rod bosses, closure slots moved to match; seat vol 136 837 → 136 994, closure
   96 501 → 96 381 mm³)*. Left: **J7 key**, drawn together with `low_chute_ret` (Task 7).
-- [ ] **Step 4:** `seat_plug`: one piece, ≈ 209 mm, printed flat, 4 open grooves facing the shell, open strip
+- [x] **Step 4** *(2026-11-27: `seat_plug.FCStd` 6 982 mm³; seat guide rails + funnel, seat vol 136 994 → 140 176 mm³;
+  interference 0 along the insertion path; free rod length 60 mm, see `lower_closure.md`. Strip bodies still assumed:
+  pins 10.16 × 2.54 × 3, sockets × 4.2 — measure before printing):* `seat_plug`: one piece, ≈ 209 mm, printed flat, 4 open grooves facing the shell, open strip
   pockets; sockets flush at x 378.5, pins at the bottom. **Socket pocket floats: 0.3 mm side clearance, retained by
   a small lip, glue band below it** (approved by Lorenzo 2026-11-27). Check: socket axes vs `conductor_plug` pin axes
   ≤ 0.1 mm in CAD. Commit.

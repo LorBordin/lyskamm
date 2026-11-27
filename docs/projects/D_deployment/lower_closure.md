@@ -77,6 +77,15 @@ room for a fallback charge cup; face-attached sketches re-attached to `XY_Plane`
 - **Floating socket strip** (approved 2026-11-27): 0.3 mm side clearance in its pocket, held by a small lip, the top
   glue band below it, so J6 centres itself on the fixed closure pins.
 
+### Changes while building (2026-11-27, Lorenzo)
+- **Guide rails** (Lorenzo's idea): two C rails along the whole channel between the end blocks, 0.3 mm per side, and a
+  funnel from 0.3 to the tight fit into the lower block (z 32.5–39.5) so the pins cannot catch.
+- **Float needs free rod length:** with the glue just below the strip the rods hold it rigid. The **top 60 mm of each
+  rod stays unglued** (grooves 2.1 wide there); ≈ 1.7 N moves the strip 0.3 mm (beam estimate, bench test).
+- Two end tabs hold the socket strip, 0.5 above the J6 floor (0.5 to the closure face).
+- Gluing: rods only **below** the top 60 mm; fill the grooves completely at the bottom end (gas).
+- Frame of `seat_plug.FCStd`: z 0 = lower end; in the seat translate (0, −23.5, 9).
+
 ## Same insulation rule elsewhere
 Electronics disc and switch clip printed in unfilled PETG *(call)*. `low_chute_ret` terminals and sockets: own design.
 

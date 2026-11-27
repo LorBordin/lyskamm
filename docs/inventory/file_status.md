@@ -14,6 +14,7 @@ Only files whose status is not obvious from the assembly are listed. All 16 part
 | `components/e-bay/fuselage_w_logo_v2.FCStd` | **check** | Imported STEP only (no feature tree): ASA-CF fuselage + PLA logo inserts together, used to check that the inserts fit their slots. |
 | `components/e-bay/lower_closure.FCStd` | **deleted** (A3) | Replaced by `lower_closure_v2`. |
 | `components/e-bay/presa_elettrica.FCStd` | **active** | PLA insert (electrical connector) of the old `lower_closure_v2`; obsolete since 2026-11-27 (replaced by `conductor_plug`), delete with Task 6. |
+| `components/parachute_fuselage_seat/seat_plug.FCStd` | **active** | PETG conductor plug of the parachute seat (project D, 2026-11-27); replaces `sede_presa_elettrica_sup` (delete when the seat is mounted). |
 | `components/e-bay/conductor_plug.FCStd`, `altimeter_disc.FCStd` (draft), `lower_shell_switch.FCStd`, `lower_shell_ports.FCStd`, `ebay_hardware.FCStd` | **active** | New e-bay (project D); `ebay_hardware` = generated stand-ins of the bought hardware. |
 | `components/parachute_fuselage_seat/parachute_fuselage_seat.FCStd` | **deleted** (A4) | Replaced by `_v2`. |
 | `components/parachute_fuselage_seat/pistone.FCStd` | **active** (flies) | Missing from the assembly. |
