@@ -91,8 +91,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
 - **Next step (D):** branch `d-deployment`. `lower_closure.md` approved 2026-11-27; D plan Tasks 5–6 rewritten.
-  **Next: Task 5 Step 1, PETG + ASA-CF test coupon** (insulation > 10 MΩ, tight-fit clearance). Coupon STEP files in
-  `docs/projects/D_deployment/coupon/` (Lorenzo prints and tests). Open: Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
+  **Next: Task 5 Step 2, plug aliases in `parameters.FCStd`** (coupon skipped, fit 0.1 mm).
+  Open: Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
   design (insulating insert, no loss of anchor strength). `D_concept` is unsaved.
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
@@ -115,7 +115,7 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
       the M3 rods (Y-bridle) removes J5 and the eye insert from the path; **backup (EasyMini Redundant Apogee, +2 s)
       opens at ≈ 21–28 m/s** → S pass 2 quantifies C_k + elastic cord (Lorenzo: option 1; fallback: accept damage in
       that fault case).
-  11. D: ASA-CF is dissipative (Lorenzo checked, 2026-11-27) → conductors only in unfilled PETG; coupon-test the PETG.
+  11. D: ASA-CF is dissipative (Lorenzo checked, 2026-11-27) → conductors only in unfilled PETG; PETG > 10 MΩ measured.
   12. ~~D: female eye dimensions~~ → M3 eye nut, stainless 304 (`docs/projects/D_deployment/lower_closure.md`).
 
 ## Session log
@@ -240,4 +240,4 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   solder to the brass rods; ASA-CF is dissipative → conductors in separate unfilled **PETG** plugs; closure plug one
   piece (rods pushed through), seat plug open grooves; tight fit + epoxy, lip as depth stop, no screw;
   `low_chute_ret` solved separately.
-- **Left:** coupon, then Task 5 Step 2 onward.
+- **Left:** Task 5 Step 2 onward (coupon skipped by Lorenzo: PETG > 10 MΩ already measured, fit 0.1 mm).

@@ -47,7 +47,7 @@ conductors across J6 without touching ASA-CF, and fits the parachute seat in one
 - Each pin tail soldered on a ≈ 3 mm half-lap filed on the rod end. Assembly (Lorenzo): push the rods through, pull
   them out of the J6 end by a few cm, solder the strip, file any solder above Ø1.5, push back until the strip seats. Rods leave the fore face and run through the
   electronics disc (≈ 12.5 mm beyond the closure).
-- In the closure: slot with **0–0.1 mm** clearance (value from a test print), opened from the fore face; at the J6
+- In the closure: slot with **0.1 mm** clearance on each section dimension (Lorenzo; sand the plug if tight), opened from the fore face; at the J6
   face a **1.5 mm lip** with a 10.4 × 2.8 opening for the strip. ≈ 1.3 mm outer wall, ≥ 0.9 mm to the M2 inserts.
 - **Two-part epoxy**, faces lightly sanded. It must seal around the plug **and inside the holes** (gas path into
   the e-bay). Permanent → solder and test completely before gluing.
@@ -73,7 +73,8 @@ room for a fallback charge cup; face-attached sketches re-attached to `XY_Plane`
 Electronics disc and switch clip printed in unfilled PETG *(call)*. `low_chute_ret` terminals and sockets: own design.
 
 ## Tests
-1. **Before the CAD is printed:** test coupon in the chosen PETG — two rods 2.54 apart (> 10 MΩ) and the plug fit.
+1. No test coupon (Lorenzo, 2026-11-27): PETG already measured > 10 MΩ with a multimeter (different setup);
+   holes may be cleaned with a 1.6 mm drill; the fit is adjusted by sanding.
 2. Plug on the bench: each conductor < 1 Ω end to end, > 10 MΩ between conductors, light pull on every pin;
    repeat after gluing.
 3. Assembled: seal test of the e-bay, J6 shake test, eyes tight and within the angle.

@@ -47,7 +47,7 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 ---
 
 **Progress (2026-11-27):** Tasks 0–3 done; Task 4 done except the Bambu masses. Task 5/6 rewritten from
-`lower_closure.md`. Next: Task 5 Step 1 (coupon). Tasks 7–9: no bare conductor touches ASA-CF; disc and switch clip
+`lower_closure.md`. Next: Task 5 Step 2 (parameters). Tasks 7–9: no bare conductor touches ASA-CF; disc and switch clip
 in unfilled PETG; no J6 pin-holder part other than the two plugs; `low_chute_ret` needs its own design first.
 
 ### Task 0: Bought parts and datasheets
@@ -138,14 +138,12 @@ the side channel, anchor bridge, switch hole, static ports.
 **Spec:** `lower_closure.md` (approved 2026-11-27); it replaces the earlier Task 5 steps. Every CAD step: CAD change
 protocol, one commit, Lorenzo checks before the next. Executed inline, with Lorenzo.
 **Files:** Modify `parameters.FCStd`, `docs/proposal/parameters.md`, `components/e-bay/lower_closure_v2.FCStd` (+
-exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports), `docs/projects/D_deployment/coupon/`.
-**Produces:** `parameters#Params.plug_w` 12.4 mm, `plug_t` 4.6 mm, `plug_r` 23.5 mm, `plug_fit_d` (from the coupon),
+exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports).
+**Produces:** `parameters#Params.plug_w` 12.4 mm, `plug_t` 4.6 mm, `plug_r` 23.5 mm, `plug_fit_d` 0.1 mm,
 `pin_pitch` 2.54 mm — used by the closure, the plug and Task 6.
 
-- [ ] **Step 1: Test coupon (before any part is printed).** STEP files in `coupon/`: a PETG piece of the plug section
-  (12.4 × 4.6 × 20, 4 holes Ø1.7 at 2.54) and an ASA-CF block with 3 slots, clearance 0 / 0.05 / 0.1 mm on each
-  section dimension. Lorenzo prints both. Pass: > 10 MΩ between neighbouring rods; rods push through (1.6 mm drill
-  allowed); one slot is tight and goes in by hand without cracking → `plug_fit_d`. Record in `numbers.md`. Commit.
+- [x] **Step 1: Test coupon — skipped** (Lorenzo, 2026-11-27): PETG already measured > 10 MΩ (different setup);
+  1.6 mm drill for the holes; `plug_fit_d` = 0.1 mm, sand the plug if tight.
 - [ ] **Step 2: Parameters.** Add the five aliases (with units) and their rows in `parameters.md`. Expected: no part
   changes volume. Commit.
 - [ ] **Step 3: Re-attach face-attached sketches to `XY_Plane`** (old 5.0). Expected: volume and CoM unchanged
