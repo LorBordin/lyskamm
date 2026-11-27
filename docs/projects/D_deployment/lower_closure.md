@@ -41,14 +41,15 @@ conductors across J6 without touching ASA-CF, and fits the parachute seat in one
 
 ## Conductor plug (new part, `components/e-bay/conductor_plug`)
 - **PETG, unfilled** (not PETG-CF), light colour preferred.
-- Section 12.4 × 4.6, centre r 23.5 at 270°, ≈ 38.5 mm long. Two halves with grooves *(split call, proposed and not
-  objected)*, 4 rods Ø1.5 at 2.54 pitch (≈ 0.8 mm between grooves).
+- Section 12.4 × 4.6, centre r 23.5 at 270°, ≈ 38.5 mm long. **One piece with four holes**, printed upright
+  *(call)*, 4 rods Ø1.5 at 2.54 pitch (≈ 0.8 mm between holes).
 - 4-way turned **pin** strip at the J6 end. Pins protrude 3.5 past the face → 2.5 mm engagement (1 mm face gap).
-- Each pin tail soldered on a ≈ 3 mm half-lap filed on the rod end. Rods leave the fore face and run through the
+- Each pin tail soldered on a ≈ 3 mm half-lap filed on the rod end. Assembly (Lorenzo): push the rods through, pull
+  them out of the J6 end by a few cm, solder the strip, file any solder above Ø1.5, push back until the strip seats. Rods leave the fore face and run through the
   electronics disc (≈ 12.5 mm beyond the closure).
 - In the closure: slot with **0–0.1 mm** clearance (value from a test print), opened from the fore face; at the J6
   face a **1.5 mm lip** with a 10.4 × 2.8 opening for the strip. ≈ 1.3 mm outer wall, ≥ 0.9 mm to the M2 inserts.
-- **Two-part epoxy**, faces lightly sanded. It must seal around the plug **and inside the grooves** (gas path into
+- **Two-part epoxy**, faces lightly sanded. It must seal around the plug **and inside the holes** (gas path into
   the e-bay). Permanent → solder and test completely before gluing.
 - Old connector slot, its fillet and the two pin holes removed.
 
@@ -57,7 +58,9 @@ Bulkhead front, J5 coupler and 8 M2 inserts (Ø2.6; record insert length, 2.5 mm
 room for a fallback charge cup; face-attached sketches re-attached to `XY_Plane` first (Task 5.0).
 
 ## Seat interface (input to Task 6)
-- Same plug section and centre, ≈ 209 mm long, PETG, two halves. **Sockets** flush with the seat top face (x 378.5),
+- Same plug section and centre, ≈ 209 mm long, PETG, one piece printed flat with **open grooves** and open strip
+  pockets, grooves facing the shell *(proposed, to confirm)*: it has a strip at both ends, so the second strip could
+  not be pulled out to be soldered; the soldered set is laid in from the side. **Sockets** flush with the seat top face (x 378.5),
   **pins** at the bottom into the J7 coupling socket.
 - Slid in from the top onto a lip at the bottom. Tight and glued over ≈ 20 mm at each end only, clearance between.
 - The existing channel is much wider than the plug → guide rails; old connector seats removed. No M2 screw and no
@@ -73,5 +76,5 @@ Electronics disc and switch clip printed in unfilled PETG *(call)*. `low_chute_r
 3. Assembled: seal test of the e-bay, J6 shake test, eyes tight and within the angle.
 
 ## Left to the builder
-Feature order in CAD, groove and half details, lip fillets, which tangential end is conductor 1 (record in
+Feature order in CAD, hole and groove details, lip fillets, which tangential end is conductor 1 (record in
 `wiring.md`), rod cut length.
