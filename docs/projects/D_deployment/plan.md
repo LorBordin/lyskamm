@@ -174,7 +174,7 @@ only if a clash is found.
 - [ ] **Step 3:** Key rib 2.0 × 1.6 × 25 at 90° (matches Task 5 Step 6); J7 key. Commit.
 - [ ] **Step 4:** `seat_plug`: one piece, ≈ 209 mm, printed flat, 4 open grooves facing the shell, open strip
   pockets; sockets flush at x 378.5, pins at the bottom. **Socket pocket floats: 0.3 mm side clearance, retained by
-  a small lip, glue band below it** (to confirm with Lorenzo). Check: socket axes vs `conductor_plug` pin axes
+  a small lip, glue band below it** (approved by Lorenzo 2026-11-27). Check: socket axes vs `conductor_plug` pin axes
   ≤ 0.1 mm in CAD. Commit.
 - [ ] **Step 5:** Piston travel check; exports and masses. Commit.
 

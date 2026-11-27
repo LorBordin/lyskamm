@@ -66,6 +66,9 @@ room for a fallback charge cup; face-attached sketches re-attached to `XY_Plane`
 - The existing channel is much wider than the plug → guide rails; old connector seats removed. No M2 screw and no
   separate cartridge strip (replaces sub-layout 4).
 
+- **Floating socket strip** (approved 2026-11-27): 0.3 mm side clearance in its pocket, held by a small lip, the top
+  glue band below it, so J6 centres itself on the fixed closure pins.
+
 ## Same insulation rule elsewhere
 Electronics disc and switch clip printed in unfilled PETG *(call)*. `low_chute_ret` terminals and sockets: own design.
 

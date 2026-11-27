@@ -91,8 +91,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
 - **Next step (D):** branch `d-deployment`. `lower_closure.md` approved 2026-11-27; D plan Tasks 5–6 rewritten.
-  **Next: Task 5 Step 1, PETG + ASA-CF test coupon** (insulation > 10 MΩ, tight-fit clearance). Open: floating socket
-  strip in the seat plug (to confirm); Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
+  **Next: Task 5 Step 1, PETG + ASA-CF test coupon** (insulation > 10 MΩ, tight-fit clearance). Coupon STEP files in
+  `docs/projects/D_deployment/coupon/` (Lorenzo prints and tests). Open: Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
   design (insulating insert, no loss of anchor strength). `D_concept` is unsaved.
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
