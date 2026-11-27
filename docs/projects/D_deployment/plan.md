@@ -146,9 +146,10 @@ exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports).
   1.6 mm drill for the holes; `plug_fit_d` = 0.1 mm, sand the plug if tight.
 - [x] **Step 2: Parameters.** Add the five aliases (with units) and their rows in `parameters.md`. Expected: no part
   changes volume. Commit.
-- [ ] **Step 3: Re-attach face-attached sketches to `XY_Plane`** (old 5.0). Expected: volume and CoM unchanged
+- [x] **Step 3: Re-attach face-attached sketches to `XY_Plane`** (old 5.0). Expected: volume and CoM unchanged
   within 1e-6 relative. Commit.
-- [ ] **Step 4: Rod line.** Fill tunnels, M3 head seats, bar seats and the centre insert hole; Ø3.5 (`m3_clear_d`)
+- [ ] **Step 4: Rod line.** **Remove** the features of the tunnels, M3 holes and head seats, bar seats and centre
+  insert hole (no fill material); Ø3.5 (`m3_clear_d`)
   holes at `rod_r`, 0°/180°; recesses Ø7.2 × 0.6 on the J6 face. Check: washer + eye solids interfere 0 mm³ with
   closure and seat at 0° and ±30°. Commit.
 - [ ] **Step 5: Plug slot.** Remove the connector slot, its fillet and pin holes (closes `SK_connector_slot`); slot

@@ -117,11 +117,18 @@ scripts/                    see "Scripts" below
   - no sketch external geometry flagged `Missing` (in `Document.xml`: `ExternalGeo` with `flags & 8`);
   - **rebuild time from the first sketch** (a slow feature freezes the GUI when a sketch is closed; reference:
     mid/lower fuselage and rear_transition ≈ 6–8 s);
-  - if the part is in the assembly: the assembly re-solves from a **fresh open** with unchanged placements and no
-    new interferences, **and every joint valid with zero residual** (global frame of side 1 = side 2, position and
-    axes). Adding features renumbers edges: joints on the changed part break, and a broken joint upstream lets the
-    chain below float, hiding wrong joints there ("no link moved" alone proves nothing). Repair: the largest circle
-    whose frame (with the existing offset) matches the saved placements; verify from a fresh open (2026-11-26).
+  - **assemblies are not checked or repaired after each part change** — see "Order of work" below.
+- **Order of work, every session** (Lorenzo, 2026-11-27):
+  1. edit the main pieces (e.g. the closures);
+  2. assemble the section as a sub-assembly (e.g. the e-bay) and check it for inconsistencies;
+  3. mount the finished sub-assembly in the main assembly, and only then repair and verify it.
+- **Main assembly check** (step 3): it re-solves from a **fresh open** with unchanged placements and no new
+  interferences, **and every joint valid with zero residual** (global frame of side 1 = side 2, position and axes).
+  Adding features renumbers edges: joints on a changed part break, and a broken joint upstream lets the chain below
+  float, hiding wrong joints there ("no link moved" alone proves nothing). Repair: the largest circle whose frame
+  (with the existing offset) matches the saved placements; verify from a fresh open (2026-11-26).
+- **Keep solids simple** (Lorenzo, 2026-11-27): a redesign **removes** the obsolete features from the tree; never
+  cover them with added material.
 - Small CAD vs measured differences are expected; don't flag them.
 
 ## Workflows
