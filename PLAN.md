@@ -92,9 +92,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
 - **Next step (D):** branch `d-deployment`. `lower_closure.md` approved 2026-11-27; D plan Tasks 5–6 rewritten.
   Task 5 Steps 2–7 done (`lower_closure_v2` rebuilt with J6 chamfer, new `conductor_plug`, checked by Lorenzo
-  2026-11-27, STEPs exported; insert length assumed 2.5 mm). **Next: Lorenzo's choice, seat (Task 6) or e-bay
-  disc + sub-assembly (Task 8).** Before printing: measure the 4-pin strip (assumed 10.16 × 2.54, body ≈ 3). Bambu
-  masses: closure, plug.
+  2026-11-27, STEPs exported; insert length assumed 2.5 mm). All e-bay parts now exist
+  (`altimeter_disc` draft, `lower_shell_switch`, `lower_shell_ports`). **Next: e-bay sub-assembly
+  `assemblies/ebay_asm.FCStd` (Task 8 Step 3a)**, then the seat (Task 6). Before printing: measure the 4-pin strip
+  (assumed 10.16 × 2.54, body ≈ 3), and the real altimeter, battery and switch (disc `Sizes` sheet). Bambu masses of
+  the new / changed parts.
   **Main `lyskamm_asm` is broken on a fresh open since Step 3**
   (`Fixed_parachute_seat` remaps to an ellipse, 18 parts roll 90°; fix = Ø60 circle at z 0, now `Edge33`): do not
   save it; repaired when the e-bay sub-assembly is mounted (Task 8).
@@ -252,3 +254,5 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   96 501 mm³); new `conductor_plug` (1 816 mm³, conductor-1 dimple). **Decisions (Lorenzo):** remove obsolete
   features instead of filling; order of work parts → sub-assembly → main assembly (in `CLAUDE.md`); coupon skipped;
   rod holes sealed with neutral silicone.
+  Later the same day: `altimeter_disc` (switch moved to 90°) and the two lower half-shells (switch slot 8 × 3 at 90°,
+  3 × Ø2 static ports at 90/210/330, x 315). Left: e-bay sub-assembly.

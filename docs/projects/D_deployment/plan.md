@@ -192,8 +192,9 @@ chose a separate one.
 **Files:** Create `components/e-bay/altimeter_disc.FCStd`, `battery_disc.FCStd`, `switch_disc.FCStd`; modify the
 half-shell that carries the switch hole and static ports (`fuselage.FCStd` or `fuselage_w_logo.FCStd`, Task 3);
 modify `assemblies/lyskamm_asm.FCStd`, `scripts/asm_build.py` / `scripts/asm_stack_solver.py` as needed.
-- [ ] **Step 1:** Three discs (new parts, DoF 0, named per conventions). Lorenzo approves each. Commit.
-- [ ] **Step 2:** Switch hole + static ports in the half-shell. Protocol. Commit.
+- [x] **Step 1:** *(2026-11-27: one disc, `altimeter_disc`, draft with guessed sizes)* ~~Three discs~~ (new parts, DoF 0, named per conventions). Lorenzo approves each. Commit.
+- [x] **Step 2:** *(2026-11-27: new parts `lower_shell_switch` (90°) and `lower_shell_ports` (270°); `fuselage`
+  unchanged, used in the upper bay)* Switch hole + static ports in the half-shell. Protocol. Commit.
 - [ ] **Step 3a:** **E-bay sub-assembly** `assemblies/ebay_asm.FCStd` (Lorenzo 2026-11-26): closures, half-shells,
   M3 rods, standoffs, disc, EasyMini/LiPo/switch envelopes, brass conductors, pin holder, anchor bridge. Check from a
   fresh open: fit, interference, conductor routing, switch slot and static ports, mass/CG. Lorenzo checks. Commit.
