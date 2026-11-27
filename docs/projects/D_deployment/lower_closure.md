@@ -28,7 +28,7 @@ conductors across J6 without touching ASA-CF, and fits the parachute seat in one
 
 ## Rod ends and eyes
 - M3 female eye (`figures/lc_female_eye.png`): ring Ø12.92 / Ø7, wire 3.14, height 14.1, collar Ø7, thread **4 mm**.
-  **Material to be confirmed** (stainless or zinc alloy) → input to S pass 2.
+  **Stainless steel 304** (Lorenzo, 2026-11-27) → input to S pass 2.
 - Tunnels, M3 head seats and bar seats filled; one Ø3.5 hole per rod, straight through.
 - J6 face: recess Ø7.2 × 0.6 per rod, M3 washer Ø7 × 0.5, eye on the washer. The eyes stick out ≈ 14 mm into the bay.
 - Eye ring tangential, **at most ≈ 30° off** (clear up to 33°, collides with the seat bore beyond). Set with 0.05 and
