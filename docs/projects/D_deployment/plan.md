@@ -157,6 +157,7 @@ exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports).
   at the J6 face. Check: outer wall ≥ 1.2 mm, ≥ 0.9 mm to every M2 insert hole. Commit.
 - [x] **Step 6: Key slot** 2.4 × 2.0 at 90° on the shoulder, 25 mm; keep the room for a fallback charge cup. Check:
   all sketches DoF 0; assembly re-solves from a fresh open, joints zero residual. Commit.
+- [x] **Step 6b:** 0.5 lead-in chamfer on the J6 end edge and key slot mouth (approved 2026-11-27).
 - [ ] **Step 7: `conductor_plug`** new part: section, ≈ 38.5 mm (face of lip → fore face), 10.4 × 2.8 strip pocket
   1.5 deep, 4 holes Ø1.7 at `pin_pitch`. Check: DoF 0, 0 mm³ interference with the closure, one solid. Commit.
 - [ ] **Step 8:** STEP exports, Bambu masses (closure ASA-CF, plug PETG) → `masses.md`; record insert length. Commit.
@@ -170,7 +171,7 @@ only if a clash is found.
   SK_connector_seat_stop, SK_connector_slot). Carbon channel unchanged (holes, closed ends, length). Commit.
 - [ ] **Step 2:** Guide rails for the plug at `plug_r`, 270°, tight over ≈ 20 mm at each end, clearance between; lip
   at the bottom. Check: the plug slides in from the top with 0 mm³ interference along its path. Commit.
-- [ ] **Step 3:** Key rib 2.0 × 1.6 × 25 at 90° (matches Task 5 Step 6); J7 key. Commit.
+- [ ] **Step 3:** Key rib 2.0 wide × 1.6 high × 25 at 90° (matches Task 5 Step 6), 0.5 lead-in chamfer; J7 key. Commit.
 - [ ] **Step 4:** `seat_plug`: one piece, ≈ 209 mm, printed flat, 4 open grooves facing the shell, open strip
   pockets; sockets flush at x 378.5, pins at the bottom. **Socket pocket floats: 0.3 mm side clearance, retained by
   a small lip, glue band below it** (approved by Lorenzo 2026-11-27). Check: socket axes vs `conductor_plug` pin axes
@@ -205,6 +206,8 @@ modify `assemblies/lyskamm_asm.FCStd`, `scripts/asm_build.py` / `scripts/asm_sta
 
 ### Task 9: Build and bench tests (Lorenzo runs, results recorded)
 **Files:** Create `docs/projects/D_deployment/tests.md`.
+- [ ] **Step 0:** Assembly: neutral-cure silicone in both Ø3.5 rod holes of `lower_closure_v2` and under their washers
+  (gas seal of the e-bay).
 - [ ] **Step 1:** Dry assembly: standoff stack, J2–J5 screws by hand (Review Focus 4), J6 mates in one orientation only.
 - [ ] **Step 2:** Electrical: resistance of each circuit end to end (target < 1 Ω, record), insulation between
   conductors (> 10 MΩ), EasyMini power-up continuity report with test e-matches/resistors, both channels fired into

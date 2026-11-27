@@ -37,7 +37,10 @@ conductors across J6 without touching ASA-CF, and fits the parachute seat in one
   nothing. Check with a caliper before fitting the eyes.
 - The two eyes carry the Y-bridle. The rod-end 10 mm standoffs and eye screws of `layout.md` are dropped: standoffs
   needed 4 × 45, 2 × 40, 2 × 35, **2 × 10**.
-- The centre eye-insert hole is filled.
+- The centre eye-insert hole is removed.
+- **Seal the two rod holes** (approved 2026-11-27): a little **neutral-cure** silicone in each Ø3.5 hole and under its
+  washer at assembly (not vinegar-smelling silicone: it corrodes copper). Removable; no CAD change.
+- **Lead-in chamfer 0.5** on the J6 end edge and the key slot mouth (approved 2026-11-27); same on the seat rib.
 
 ## Conductor plug (new part, `components/e-bay/conductor_plug`)
 - **PETG, unfilled** (not PETG-CF), light colour preferred.
@@ -77,7 +80,7 @@ Electronics disc and switch clip printed in unfilled PETG *(call)*. `low_chute_r
    holes may be cleaned with a 1.6 mm drill; the fit is adjusted by sanding.
 2. Plug on the bench: each conductor < 1 Ω end to end, > 10 MΩ between conductors, light pull on every pin;
    repeat after gluing.
-3. Assembled: seal test of the e-bay, J6 shake test, eyes tight and within the angle.
+3. Assembled: seal test of the e-bay (rod holes sealed), J6 shake test, eyes tight and within the angle.
 
 ## Left to the builder
 Feature order in CAD, hole and groove details, lip fillets, which tangential end is conductor 1 (record in
