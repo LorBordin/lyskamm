@@ -94,8 +94,7 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   Task 5 Steps 2–6 done (`lower_closure_v2` rebuilt, checked by Lorenzo 2026-11-27; vol 96 053 →
   96 523 mm³; insert length assumed 2.5 mm). **Next: Step 7, `conductor_plug`.** Open: sealing of the two rod holes. **Main `lyskamm_asm` is broken on a fresh open since Step 3**
   (`Fixed_parachute_seat` remaps to an ellipse, 18 parts roll 90°; fix = Ø60 circle at z 0, now `Edge33`): do not
-  save it; repaired when the e-bay sub-assembly is mounted (Task 8). **Next: Task 5 Step 3, re-attach the
-  face-attached sketches of `lower_closure_v2` to `XY_Plane`** (coupon skipped, fit 0.1 mm).
+  save it; repaired when the e-bay sub-assembly is mounted (Task 8).
   Open: Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
   design (insulating insert, no loss of anchor strength). `D_concept` is unsaved.
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
