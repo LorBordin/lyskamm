@@ -175,7 +175,9 @@ only if a clash is found.
   SK_connector_seat_stop, SK_connector_slot). Carbon channel unchanged (holes, closed ends, length). Commit.
 - [x] **Step 2:** Guide rails for the plug at `plug_r`, 270°, tight over ≈ 20 mm at each end, clearance between; lip
   at the bottom. Check: the plug slides in from the top with 0 mm³ interference along its path. Commit.
-- [ ] **Step 3:** Key rib 2.0 wide × 1.6 high × 25 at 90° (matches Task 5 Step 6), 0.5 lead-in chamfer; J7 key. Commit.
+- [ ] **Step 3:** J6 keys *(done 2026-11-27: the rib at 90° blocked the piston → two rounded ribs (R0.6, 0.5 entry
+  chamfer) at 45°/135° above the rod bosses, closure slots moved to match; seat vol 136 837 → 136 994, closure
+  96 501 → 96 381 mm³)*. Left: **J7 key**, drawn together with `low_chute_ret` (Task 7).
 - [ ] **Step 4:** `seat_plug`: one piece, ≈ 209 mm, printed flat, 4 open grooves facing the shell, open strip
   pockets; sockets flush at x 378.5, pins at the bottom. **Socket pocket floats: 0.3 mm side clearance, retained by
   a small lip, glue band below it** (approved by Lorenzo 2026-11-27). Check: socket axes vs `conductor_plug` pin axes

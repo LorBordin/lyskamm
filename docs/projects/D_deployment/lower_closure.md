@@ -11,7 +11,7 @@ conductors across J6 without touching ASA-CF, and fits the parachute seat in one
   shoulder fit.
 - **Anti-goals:** a bare conductor, pin or terminal touching ASA-CF (it is dissipative, checked by Lorenzo); a
   connection that cannot be checked with a multimeter before it is glued.
-- **Constraints:** closure stays solid; 25 mm shoulder, 0.2 mm on Ø; key at 90°, conductors at 270°; rods at 0°/180°,
+- **Constraints:** closure stays solid; 25 mm shoulder, 0.2 mm on Ø; two J6 keys at 45° and 135° (see below), conductors at 270°; rods at 0°/180°,
   r 23.43; rods are screwed into `upper_closure` first.
 
 ![concept](figures/lc_plug_concept.png)
@@ -40,7 +40,12 @@ conductors across J6 without touching ASA-CF, and fits the parachute seat in one
 - The centre eye-insert hole is removed.
 - **Seal the two rod holes** (approved 2026-11-27): a little **neutral-cure** silicone in each Ø3.5 hole and under its
   washer at assembly (not vinegar-smelling silicone: it corrodes copper). Removable; no CAD change.
-- **Lead-in chamfer 0.5** on the J6 end edge and the key slot mouth (approved 2026-11-27); same on the seat rib.
+- **Lead-in chamfer 0.5** on the J6 end edge and the key slot mouth (approved 2026-11-27); same on the seat ribs.
+
+## J6 keys (changed 2026-11-27, Lorenzo)
+The single rib at 90° would have **blocked the piston** (it fills the bore there). Now **two ribs on the seat**, rising
+from the tops of the two rod bosses opposite the conductors (45°, 135°), where the piston has cut-outs: 2.0 wide ×
+1.6 high, corners R0.6, 0.5 entry chamfer; closure slots 2.4 × 2.0 × 25 at the same angles. One orientation only.
 
 ## Conductor plug (new part, `components/e-bay/conductor_plug`)
 - **PETG, unfilled** (not PETG-CF), light colour preferred.
@@ -57,7 +62,7 @@ conductors across J6 without touching ASA-CF, and fits the parachute seat in one
 - Old connector slot, its fillet and the two pin holes removed.
 
 ## Kept from the approved layout
-Bulkhead front, J5 coupler and 8 M2 inserts (Ø2.6; record insert length, 2.5 mm assumed); key slot 2.4 × 2.0 at 90°;
+Bulkhead front, J5 coupler and 8 M2 inserts (Ø2.6; record insert length, 2.5 mm assumed); J6 key slots 2.4 × 2.0 (45° and 135°);
 room for a fallback charge cup; face-attached sketches re-attached to `XY_Plane` first (Task 5.0).
 
 ## Seat interface (input to Task 6)
