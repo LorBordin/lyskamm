@@ -49,7 +49,9 @@ shapes for the new parts.*
   ≈ Ø6 × 4 with **M2 heat-set inserts**, board holes 31.75 × 13.97 (M3 holes, M2 screws + washers).
 - **LiPo** on the aft side in a printed cradle, **2 cable ties** through slots in the disc, wrapped in foam; JST lead
   through a disc hole.
-- **Slide switch** SS12D00 in a printed clip at the rim, **270°**, lever through a ≈ 8 × 3 slot in the lower-bay
+- **2026-11-27:** disc = one part `altimeter_disc` (draft, sizes in its `Sizes` sheet); **switch moved to 90°** (it
+  hit the brass rods at 270°); measure the real parts before printing.
+- **Slide switch** SS12D00 in a printed clip at the rim, ~~270°~~ **90°**, lever through a ≈ 8 × 3 slot in the lower-bay
   half-shell at 270°, just under the skin (operated with a small screwdriver). The half-shells mount sideways, so the
   lever enters the slot as the shell is fitted.
 - **Conductors:** 4 short wires from the terminals to 4 brass rods Ø1.5 through the disc and ≈ 10 mm straight into
