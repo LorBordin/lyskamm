@@ -167,9 +167,13 @@ exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports).
 `components/parachute_fuselage_seat/seat_plug.FCStd` (+ exports); delete `sede_presa_elettrica_sup.FCStd`. Piston
 only if a clash is found.
 **Consumes:** Task 5 `plug_*`, `pin_pitch`.
-- [ ] **Step 1:** Remove the old connector seats; close the open sketches (SK_rod_bosses, SK_connector_seat,
+- [x] **Step 1 + 2 (2026-11-27, approved):** lower end block **kept** as the channel's gas stop and extended to z 7.5
+  (deviation: an open channel would bypass the piston); old slot/pins and top shelf removed; top block 196.5–216.5;
+  slot `plug_w`/`plug_t` + `plug_fit_d` at `plug_r`, 1.5 lip; open sketches closed; vol 133 083 → 136 837 mm³.
+  At assembly the epoxy must fill the plug grooves in the bottom block. Original steps:
+- [x] ~~**Step 1:** Remove the old connector seats; close the open sketches (SK_rod_bosses, SK_connector_seat,
   SK_connector_seat_stop, SK_connector_slot). Carbon channel unchanged (holes, closed ends, length). Commit.
-- [ ] **Step 2:** Guide rails for the plug at `plug_r`, 270°, tight over ≈ 20 mm at each end, clearance between; lip
+- [x] **Step 2:** Guide rails for the plug at `plug_r`, 270°, tight over ≈ 20 mm at each end, clearance between; lip
   at the bottom. Check: the plug slides in from the top with 0 mm³ interference along its path. Commit.
 - [ ] **Step 3:** Key rib 2.0 wide × 1.6 high × 25 at 90° (matches Task 5 Step 6), 0.5 lead-in chamfer; J7 key. Commit.
 - [ ] **Step 4:** `seat_plug`: one piece, ≈ 209 mm, printed flat, 4 open grooves facing the shell, open strip
