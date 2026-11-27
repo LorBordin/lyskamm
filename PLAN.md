@@ -91,7 +91,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
 - **Next step (D):** branch `d-deployment`. `lower_closure.md` approved 2026-11-27; D plan Tasks 5–6 rewritten.
-  **Next: Task 5 Step 2, plug aliases in `parameters.FCStd`** (coupon skipped, fit 0.1 mm).
+  Task 5 Step 2 done (plug aliases in `parameters.FCStd`). **Next: Task 5 Step 3, re-attach the
+  face-attached sketches of `lower_closure_v2` to `XY_Plane`** (coupon skipped, fit 0.1 mm).
   Open: Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
   design (insulating insert, no loss of anchor strength). `D_concept` is unsaved.
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model

@@ -53,6 +53,19 @@ Sources: `docs/inventory/shared_dims.md`, `geometry.md`, `openrocket.md`, `parts
 | `carbon_rod_len` | 450 | — | `carbon_rod` | Part-local unless an interface depends on it. |
 | `alu_bar_len` | 100 | — | `alluminium_rod` | Commercial stock length. May change if the e-bay is redesigned. |
 
+## 3b. Conductor plug (project D, added 2026-11-27)
+
+Sheet section "Conductor plug". Design: `docs/projects/D_deployment/lower_closure.md`. Bound by Task 5–6 parts
+(none yet).
+
+| Alias | Value | Used in | Notes |
+|---|---|---|---|
+| `plug_w` | 12.4 | `conductor_plug`, `seat_plug`, closure and seat slots | Section width (tangential). |
+| `plug_t` | 4.6 | same | Section thickness (radial). |
+| `plug_r` | 23.5 | same | Plug centre radius from the rocket axis, at 270°. |
+| `plug_fit_d` | 0.1 | closure and seat slots | On each section dimension (slot = plug + `plug_fit_d`). Tighter than `fit_slide_d` on purpose (glued fit). |
+| `pin_pitch` | 2.54 | plugs | J6/J7 pins and brass rods. |
+
 ## 4. Motor mount
 
 | Alias | Value | Formula | Used in | `.ork` | Notes |

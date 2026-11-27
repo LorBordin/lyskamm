@@ -144,7 +144,7 @@ exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports).
 
 - [x] **Step 1: Test coupon — skipped** (Lorenzo, 2026-11-27): PETG already measured > 10 MΩ (different setup);
   1.6 mm drill for the holes; `plug_fit_d` = 0.1 mm, sand the plug if tight.
-- [ ] **Step 2: Parameters.** Add the five aliases (with units) and their rows in `parameters.md`. Expected: no part
+- [x] **Step 2: Parameters.** Add the five aliases (with units) and their rows in `parameters.md`. Expected: no part
   changes volume. Commit.
 - [ ] **Step 3: Re-attach face-attached sketches to `XY_Plane`** (old 5.0). Expected: volume and CoM unchanged
   within 1e-6 relative. Commit.
