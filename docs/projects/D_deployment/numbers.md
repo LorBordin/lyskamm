@@ -75,6 +75,8 @@ the parachute ≈ **2.5–3 s after the true apogee**.
   earlier than 2 s.
 
 ## 6. Checks for the ground and bench tests
+- **Superseded 2026-11-27:** ASA-CF is dissipative (Lorenzo) → no bare conductor touches it (unfilled PETG plugs,
+  `lower_closure.md`). PETG measured > 10 MΩ by Lorenzo (different setup). The coupon below is not needed.
 - **ASA-CF conductivity coupon** (Review Focus 2): print a 20 × 10 × 5 mm block with two Ø1.6 grooves/holes 2.5 mm
   apart (centre to centre), press in two brass rods, measure the resistance between them with the multimeter on the
   highest range. Expect "open" / > 10 MΩ. Below 1 MΩ → the grooves need an insulating sleeve (heat-shrink) or a
