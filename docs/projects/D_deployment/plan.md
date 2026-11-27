@@ -148,14 +148,14 @@ exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports).
   changes volume. Commit.
 - [x] **Step 3: Re-attach face-attached sketches to `XY_Plane`** (old 5.0). Expected: volume and CoM unchanged
   within 1e-6 relative. Commit.
-- [ ] **Step 4: Rod line.** **Remove** the features of the tunnels, M3 holes and head seats, bar seats and centre
+- [x] **Step 4: Rod line.** **Remove** the features of the tunnels, M3 holes and head seats, bar seats and centre
   insert hole (no fill material); Ø3.5 (`m3_clear_d`)
   holes at `rod_r`, 0°/180°; recesses Ø7.2 × 0.6 on the J6 face. Check: washer + eye solids interfere 0 mm³ with
   closure and seat at 0° and ±30°. Commit.
-- [ ] **Step 5: Plug slot.** Remove the connector slot, its fillet and pin holes (closes `SK_connector_slot`); slot
+- [x] **Step 5: Plug slot.** Remove the connector slot, its fillet and pin holes (closes `SK_connector_slot`); slot
   (`plug_w`, `plug_t` + `plug_fit_d`) at `plug_r`, 270°, open from the fore face; 1.5 mm lip with 10.4 × 2.8 opening
   at the J6 face. Check: outer wall ≥ 1.2 mm, ≥ 0.9 mm to every M2 insert hole. Commit.
-- [ ] **Step 6: Key slot** 2.4 × 2.0 at 90° on the shoulder, 25 mm; keep the room for a fallback charge cup. Check:
+- [x] **Step 6: Key slot** 2.4 × 2.0 at 90° on the shoulder, 25 mm; keep the room for a fallback charge cup. Check:
   all sketches DoF 0; assembly re-solves from a fresh open, joints zero residual. Commit.
 - [ ] **Step 7: `conductor_plug`** new part: section, ≈ 38.5 mm (face of lip → fore face), 10.4 × 2.8 strip pocket
   1.5 deep, 4 holes Ø1.7 at `pin_pitch`. Check: DoF 0, 0 mm³ interference with the closure, one solid. Commit.
