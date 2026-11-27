@@ -184,7 +184,7 @@ only if a clash is found.
   pockets; sockets flush at x 378.5, pins at the bottom. **Socket pocket floats: 0.3 mm side clearance, retained by
   a small lip, glue band below it** (approved by Lorenzo 2026-11-27). Check: socket axes vs `conductor_plug` pin axes
   ≤ 0.1 mm in CAD. Commit.
-- [ ] **Step 5:** Piston travel check; exports and masses. Commit.
+- [x] **Step 5:** Piston travel check (clear, 2026-11-27); STEP exports done; masses after printing. J7 key → Task 7.
 
 ### Task 7: `low_chute_ret` (charge cups, terminals, inserts)
 **Files:** Modify `components/lower_chute_retainer/low_chute_ret.FCStd` (+ exports); new charge-cup part if Task 3
