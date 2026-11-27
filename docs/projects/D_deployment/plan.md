@@ -186,15 +186,17 @@ only if a clash is found.
   ≤ 0.1 mm in CAD. Commit.
 - [x] **Step 5:** Piston travel check (clear, 2026-11-27); STEP exports done; masses after printing. J7 key → Task 7.
 
-### Task 7: `low_chute_ret` (charge cups, terminals, inserts)
-**Files:** Modify `components/lower_chute_retainer/low_chute_ret.FCStd` (+ exports); new charge-cup part if Task 3
-chose a separate one.
-**Consumes:** Tasks 1–3.
-- [ ] **Step 1:** Two charge cups (main, backup) bolted to the face (no glue); e-match lead passages. Protocol. Commit.
-- [ ] **Step 2:** Screw terminals at the brass-rod lower ends; remove the 18–22 AWG connector seat; close
-  SK_connector_slot 7, SK_screw_eye_cable_holes 6. Protocol. Commit.
-- [ ] **Step 3:** Insert holes Ø3.1 → Ø2.6 (Pocket004–007, backlog); eye-nut Ø9 washer seat. Protocol. Commit.
-- [ ] **Step 4:** Exports + mass. Commit.
+### Task 7: `low_chute_ret` and `charge_cup`
+**Spec:** `low_chute_ret.md` (approved 2026-11-27); it replaces the earlier Task 7 steps.
+**Files:** Modify `components/lower_chute_retainer/low_chute_ret.FCStd` (+ exports),
+`components/parachute_fuselage_seat/parachute_fuselage_seat_v2.FCStd` (J7 rib). Create
+`components/lower_chute_retainer/charge_cup.FCStd`.
+- [ ] **Step 1:** Remove the old connector slot, fillet and e-match / eye holes; central eye hole; terminal block
+  pocket, wire cavity, socket slot; cup insert holes. Check: no hole through the floor except the eye; ≥ 1.5 mm to
+  every rod and insert hole. Commit.
+- [ ] **Step 2:** J7 key slot (retainer) and rib (seat) at 90°; M2 insert holes Ø3.1 → Ø2.6. Commit.
+- [ ] **Step 3:** `charge_cup` (Ø12 × 12, bore Ø8 × 10, countersunk M2). Commit.
+- [ ] **Step 4:** Exports; masses after printing.
 
 ### Task 8: Discs, half-shell holes and the assembly
 **Files:** Create `components/e-bay/altimeter_disc.FCStd`, `battery_disc.FCStd`, `switch_disc.FCStd`; modify the
