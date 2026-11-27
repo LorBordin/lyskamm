@@ -91,8 +91,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
 - **Next step (D):** branch `d-deployment`. `lower_closure.md` approved 2026-11-27; D plan Tasks 5–6 rewritten.
-  Task 5 Steps 2–6 done (`lower_closure_v2` rebuilt, checked by Lorenzo 2026-11-27; vol 96 053 →
-  96 523 mm³; insert length assumed 2.5 mm). **Next: Step 7, `conductor_plug`.** Open: sealing of the two rod holes. **Main `lyskamm_asm` is broken on a fresh open since Step 3**
+  Task 5 Steps 2–7 done (`lower_closure_v2` rebuilt with J6 chamfer, new `conductor_plug`, checked by Lorenzo
+  2026-11-27, STEPs exported; insert length assumed 2.5 mm). **Next: Lorenzo's choice, seat (Task 6) or e-bay
+  disc + sub-assembly (Task 8).** Before printing: measure the 4-pin strip (assumed 10.16 × 2.54, body ≈ 3). Bambu
+  masses: closure, plug.
+  **Main `lyskamm_asm` is broken on a fresh open since Step 3**
   (`Fixed_parachute_seat` remaps to an ellipse, 18 parts roll 90°; fix = Ø60 circle at z 0, now `Edge33`): do not
   save it; repaired when the e-bay sub-assembly is mounted (Task 8).
   Open: Bambu masses of `upper_closure` / `mid_closure`. `low_chute_ret` needs its own
@@ -244,3 +247,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   piece (rods pushed through), seat plug open grooves; tight fit + epoxy, lip as depth stop, no screw;
   `low_chute_ret` solved separately.
 - **Left:** Task 5 Step 2 onward (coupon skipped by Lorenzo: PETG > 10 MΩ already measured, fit 0.1 mm).
+- 2026-11-27 (session 2): **CAD** — plug aliases in `parameters.FCStd`; `lower_closure_v2` sketches on `XY_Plane`,
+  obsolete features removed, rod holes, washer recesses, plug slot + lip, J6 key slot, 0.5 chamfer (vol 96 053 →
+  96 501 mm³); new `conductor_plug` (1 816 mm³, conductor-1 dimple). **Decisions (Lorenzo):** remove obsolete
+  features instead of filling; order of work parts → sub-assembly → main assembly (in `CLAUDE.md`); coupon skipped;
+  rod holes sealed with neutral silicone.

@@ -158,9 +158,9 @@ exports). Create `components/e-bay/conductor_plug.FCStd` (+ exports).
 - [x] **Step 6: Key slot** 2.4 × 2.0 at 90° on the shoulder, 25 mm; keep the room for a fallback charge cup. Check:
   all sketches DoF 0; assembly re-solves from a fresh open, joints zero residual. Commit.
 - [x] **Step 6b:** 0.5 lead-in chamfer on the J6 end edge and key slot mouth (approved 2026-11-27).
-- [ ] **Step 7: `conductor_plug`** new part: section, ≈ 38.5 mm (face of lip → fore face), 10.4 × 2.8 strip pocket
+- [x] **Step 7: `conductor_plug`** new part: section, ≈ 38.5 mm (face of lip → fore face), 10.4 × 2.8 strip pocket
   1.5 deep, 4 holes Ø1.7 at `pin_pitch`. Check: DoF 0, 0 mm³ interference with the closure, one solid. Commit.
-- [ ] **Step 8:** STEP exports, Bambu masses (closure ASA-CF, plug PETG) → `masses.md`; record insert length. Commit.
+- [ ] **Step 8:** (STEP exports done 2026-11-27; masses pending) STEP exports, Bambu masses (closure ASA-CF, plug PETG) → `masses.md`; record insert length. Commit.
 
 ### Task 6: `parachute_fuselage_seat_v2` and `seat_plug`
 **Files:** Modify `components/parachute_fuselage_seat/parachute_fuselage_seat_v2.FCStd`; create
