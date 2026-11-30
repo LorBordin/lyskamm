@@ -68,7 +68,7 @@ Branch `d-deployment`. Everything below is committed. Specs that win over older 
 | `lyskamm_asm` | **stale since the seat work**: do not save it until the repair below |
 
 ### Next, in this order
-1. **Task 7 Step 2:** J7 key — slot 2.4 × 2.0 in `low_chute_ret` at 90° (its local −x) and rib 2.0 × 1.6 on the seat
+1. ~~**Task 7 Step 2:**~~ *(done 2026-11-30)* J7 key — slot 2.4 × 2.0 in `low_chute_ret` at 90° (its local −x) and rib 2.0 × 1.6 on the seat
    coupling socket (seat z 0–7.5, 0.5 entry chamfer); M2 insert holes Ø3.1 → Ø2.6 (Pocket004–007). Then exports.
 2. **Parachute-bay sub-assembly** `assemblies/parachute_bay_asm.FCStd` (same pattern as `ebay_asm`: seat, `seat_plug`,
    piston, `low_chute_ret`, stand-ins: terminal block, socket and pin strips, brass rods, eyes). Check it: interference,
@@ -251,7 +251,10 @@ only if a clash is found.
 `components/lower_chute_retainer/charge_cup.FCStd`.
 - [x] **Step 1** *(2026-11-27, checked by Lorenzo: vol 37 170 → 36 051 mm³)*: terminals underneath,
   recess kept, eye hole, socket slot, wire pocket, terminal seat, two e-match holes at the 90° side.
-- [ ] **Step 2:** J7 key slot (retainer) and rib (seat) at 90°; M2 insert holes Ø3.1 → Ø2.6. Commit.
+- [x] **Step 2** *(2026-11-30, approved)*: J7 key slot 2.4 × 2.0 in the retainer (local −X, `joint_len`, 0.5 mouth
+  chamfer) and rib 2.0 × 1.6 on the seat socket (+Y, z 0–7.5, J6 profile, 0.5 chamfer); interference 0, wrong roll
+  20.8 mm³. Retainer insert holes → `m2_insert_d` / `m2_insert_depth` (upper holes were 7 deep and broke into the
+  recess). Retainer vol 36 051 → 36 313, seat 140 176 → 140 198 mm³. STEP exports done.
 - [ ] **Step 3:** Exports; masses after printing. (`charge_cup` dropped: floating charges.)
 
 ### Task 8: Discs, half-shell holes and the assembly
