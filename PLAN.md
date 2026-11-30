@@ -92,10 +92,10 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 ## Status
 - **Current stage:** stage 0 done; stage 1 — project S pass 1 report v2 done (tests pending); **project D active**
   (2026-11-26): design approved, plan written (`docs/projects/D_deployment/`).
-- **Next step (D):** branch `d-deployment`. **Start from `docs/projects/D_deployment/plan.md` → "Where we stopped"**
-  (state of every part, next steps, decisions that constrain later work, things to measure). Next: `low_chute_ret` +
-  seat J7 key and insert holes (Task 7 Step 2), then the parachute-bay sub-assembly, then the main assembly.
-  ⚠ `lyskamm_asm` is stale since the seat work: do not save it before the repair.
+- **Next step (D):** branch `d-deployment`. **Design finished 2026-11-30** (J7 key, parachute-bay sub-assembly,
+  main assembly repaired and checked). Waiting for the filament (ordered); next session: decide what to buy now
+  (blocking + needed for dimensions), then measure, update the `GUESS` sizes, plan the print order.
+  Read `docs/projects/D_deployment/plan.md` → "Where we stopped".
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
   Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order
@@ -260,3 +260,14 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - 2026-11-27 (session 3, end): **`low_chute_ret` step 1** (checked by Lorenzo): after three layouts, terminals on the
   **underside**, original recess kept, two Ø2.5 e-match holes at the 90° side, floating charges (no `charge_cup`),
   wire pocket filled with epoxy. Left: Task 7 Step 2, parachute-bay sub-assembly, main assembly repair.
+
+### 2026-11-30 — Session: project D, design finished
+- **Done:** Task 7 Step 2 — J7 key (slot 2.4 × 2.0 in `low_chute_ret` at local −X, rib 2.0 × 1.6 on the seat at 90°,
+  wrong roll clashes) and retainer insert holes → `m2_insert_d` / `m2_insert_depth` (upper holes were 7 deep and
+  broke into the recess); STEP exports. **Parachute-bay sub-assembly** `parachute_bay_asm` (seat, `seat_plug`,
+  retainer, piston + 14 stand-ins): interference 0, J6/J7 pins on axis with 2.5 mm engagement, 8/8 J7 screws on
+  inserts, piston travel clear, terminal block 2.8 mm to `mid_fuselage`. **Main assembly** repaired with the
+  sub-assembly mounted: 18 joints zero residual, interference 0, fresh open unmoved.
+- **Decisions (Lorenzo):** retainer upper insert depth 5 (was 7); filament ordered — printing waits for it; first
+  finish the design, then decide what to buy now.
+- **Left:** purchase list (blocking items), measurements, `GUESS` sizes, print order, masses/CG, Tasks 9–10.

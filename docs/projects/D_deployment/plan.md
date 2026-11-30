@@ -50,9 +50,10 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 `lower_closure.md`. Next: Task 5 Step 2 (parameters). Tasks 7–9: no bare conductor touches ASA-CF; disc and switch clip
 in unfilled PETG; no J6 pin-holder part other than the two plugs; `low_chute_ret` needs its own design first.
 
-## Where we stopped (2026-11-27, evening) — read this first
-Branch `d-deployment`. Everything below is committed. Specs that win over older ones: `lower_closure.md`,
-`low_chute_ret.md` (over `layout.md` sub-layouts 3–5 and the bottom half of `wiring.md`).
+## Where we stopped (2026-11-30) — read this first
+Branch `d-deployment`. Everything below is committed. **Design finished** (CAD of every D part + both
+sub-assemblies + main assembly checked). Specs that win over older ones: `lower_closure.md`, `low_chute_ret.md`
+(over `layout.md` sub-layouts 3–5 and the bottom half of `wiring.md`).
 
 ### State of the parts
 | Part | State |
@@ -61,22 +62,20 @@ Branch `d-deployment`. Everything below is committed. Specs that win over older 
 | `lower_closure_v2`, `conductor_plug` | done, J6 keys at 45°/135° |
 | `altimeter_disc` | **draft**: sizes guessed (`Sizes` sheet), do not print before measuring |
 | `lower_shell_switch`, `lower_shell_ports` | done |
-| `ebay_asm` (+ `ebay_hardware`) | done and checked; mounted in `lyskamm_asm` as the rigid link `ebay` |
-| `parachute_fuselage_seat_v2` | plug seats, two J6 key ribs, guide rails: done. **Missing: J7 key rib at 90°** |
+| `parachute_fuselage_seat_v2` | done (plug seats, J6 ribs, guide rails, **J7 rib at 90°**) |
 | `seat_plug` | done |
-| `low_chute_ret` | step 1 done (terminals underneath, e-match holes). **Missing: step 2** |
-| `lyskamm_asm` | **stale since the seat work**: do not save it until the repair below |
+| `low_chute_ret` | done (step 2: J7 slot, inserts Ø2.6 × 5) |
+| `ebay_asm`, `parachute_bay_asm` (+ hardware files) | done and checked (`check_ebay.py`, `check_parachute_bay.py`) |
+| `lyskamm_asm` | **repaired 2026-11-30**: both sub-assemblies mounted, 18 joints zero residual, interference 0, fresh open ok |
 
 ### Next, in this order
-1. ~~**Task 7 Step 2:**~~ *(done 2026-11-30)* J7 key — slot 2.4 × 2.0 in `low_chute_ret` at 90° (its local −x) and rib 2.0 × 1.6 on the seat
-   coupling socket (seat z 0–7.5, 0.5 entry chamfer); M2 insert holes Ø3.1 → Ø2.6 (Pocket004–007). Then exports.
-2. **Parachute-bay sub-assembly** `assemblies/parachute_bay_asm.FCStd` (same pattern as `ebay_asm`: seat, `seat_plug`,
-   piston, `low_chute_ret`, stand-ins: terminal block, socket and pin strips, brass rods, eyes). Check it: interference,
-   pin/socket axes at J6 and J7, piston travel over the whole bay, loading.
-3. **Main assembly:** mount that sub-assembly, repair the joints, check with `scripts/deployment/check_main_asm.py`
-   from a fresh open. Not checked since the J6 keys and the seat changed.
-4. Task 9 (bench and ground tests), Task 10 (close-out: `CLAUDE.md` e-bay description still says aluminium bars;
-   delete `presa_elettrica`, `sede_presa_elettrica_sup`; `.3mf` files of the changed parts are stale).
+1. **Wait for the filament** (ordered by Lorenzo, 2026-11-30); meanwhile decide what to buy now (blocking items and
+   parts needed only for their dimensions — see "To measure" below and `parts.md`).
+2. Measure the bought parts, update the `GUESS` sizes in `ebay_hardware.py` / `parachute_bay_hardware.py` and the
+   `altimeter_disc` `Sizes` sheet, re-run the checks; then print order with Lorenzo. Refresh the stale `.3mf` files.
+3. Weigh the printed parts → `Mass_g` in `ebay_asm` / `parachute_bay_asm`, CG (Task 8 Step 4).
+4. Task 9 (bench and ground tests), Task 10 (close-out: `CLAUDE.md` still says aluminium bars; delete `presa_elettrica`,
+   `sede_presa_elettrica_sup`).
 
 ### Decisions that constrain later work
 - **Order of work:** parts → section sub-assembly → main assembly. Main assembly not repaired after each part change.
@@ -255,7 +254,7 @@ only if a clash is found.
   chamfer) and rib 2.0 × 1.6 on the seat socket (+Y, z 0–7.5, J6 profile, 0.5 chamfer); interference 0, wrong roll
   20.8 mm³. Retainer insert holes → `m2_insert_d` / `m2_insert_depth` (upper holes were 7 deep and broke into the
   recess). Retainer vol 36 051 → 36 313, seat 140 176 → 140 198 mm³. STEP exports done.
-- [ ] **Step 3:** Exports; masses after printing. (`charge_cup` dropped: floating charges.)
+- [x] **Step 3:** *(STEP exports 2026-11-30)* Exports; masses after printing. (`charge_cup` dropped: floating charges.)
 
 ### Task 8: Discs, half-shell holes and the assembly
 **Files:** Create `components/e-bay/altimeter_disc.FCStd`, `battery_disc.FCStd`, `switch_disc.FCStd`; modify the
@@ -269,7 +268,8 @@ modify `assemblies/lyskamm_asm.FCStd`, `scripts/asm_build.py` / `scripts/asm_sta
   `mid_closure` washer.)* **E-bay sub-assembly** `assemblies/ebay_asm.FCStd` (Lorenzo 2026-11-26): closures, half-shells,
   M3 rods, standoffs, disc, EasyMini/LiPo/switch envelopes, brass conductors, pin holder, anchor bridge. Check from a
   fresh open: fit, interference, conductor routing, switch slot and static ports, mass/CG. Lorenzo checks. Commit.
-- [ ] **Step 3b:** *(2026-11-27: e-bay mounted as the rigid sub-assembly link `ebay`; 19 joints valid, 0 e-bay
+- [x] **Step 3b:** *(2026-11-30: `parachute_bay_asm` built and mounted as the rigid link `parachute_bay`;
+  7 broken joints replaced by 6; 18 joints zero residual, interference 0, fresh open unmoved; pins at J6/J7 on axis.)* *(2026-11-27: e-bay mounted as the rigid sub-assembly link `ebay`; 19 joints valid, 0 e-bay
   interference, fresh open unmoved (`mount_ebay.py`, `check_main_asm.py`). Left, after Tasks 6–7: piston, seat
   contacts, charge cups.)* Main assembly: replace the e-bay links (closures, shells, aluminium bars) by **one link to the
   e-bay sub-assembly** (modular); add piston (launch position, old Q17), seat contacts, charge cups, eyes. Re-solve
