@@ -96,6 +96,8 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   main assembly repaired and checked). Waiting for the filament (ordered); next session: decide what to buy now
   (blocking + needed for dimensions), then measure, update the `GUESS` sizes, plan the print order.
   Read `docs/projects/D_deployment/plan.md` → "Where we stopped".
+  **Purchase list to discuss:** `docs/projects/D_deployment/plan.md` → "To buy — discuss next session" (pin/socket
+  strips, terminal block, inserts, EasyMini + LiPo + switch first: they fix sizes still marked `GUESS`).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
   Lorenzo re-reads the changed parts (Summary, ch. 4–12, appendix B), then merge the branch; then tests in the order

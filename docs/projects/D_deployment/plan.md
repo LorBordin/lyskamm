@@ -77,6 +77,22 @@ sub-assemblies + main assembly checked). Specs that win over older ones: `lower_
 4. Task 9 (bench and ground tests), Task 10 (close-out: `CLAUDE.md` still says aluminium bars; delete `presa_elettrica`,
    `sede_presa_elettrica_sup`).
 
+### To buy — discuss next session (2026-11-30)
+Nothing is ticked in `parts.md` yet: confirm with Lorenzo what he already owns and what he has ordered. Priority = what
+blocks printing (exact sizes for pockets/slots), then what is needed only for tests.
+
+| Priority | Items (`parts.md` section) | Why now |
+|---|---|---|
+| 1 — blocks printing | turned pin header + turned socket strip (A2); 4-way 3.5 mm terminal block KF350 (A3, send the listing first); M2 heat-set inserts (length) | sizes of `seat_plug`, `conductor_plug`, `low_chute_ret` pockets (`GUESS` in the hardware scripts) |
+| 1 — blocks `altimeter_disc` | EasyMini (EU seller), 1S LiPo (+ on pin 1, unprotected), SS12D00G switch (A1) | the disc and switch slot are drawn on guessed sizes |
+| 2 — e-bay assembly | M3 threaded rod 304, nuts, nylocks, washers Ø7/Ø9 (A4); **standoffs M3 F-F 5 AF, through thread**: 45 × 4, 40 × 2, 35 × 2, 10 × 2 (B); shim washers 0.05/0.1 (B) | e-bay stack, rod length past J6 (Review Focus 2) |
+| 2 — conductors | brass rod Ø1.5 solid (A3); silicone wire 24–26 AWG; heat-shrink | conductor plugs, wiring |
+| 3 — tests / build | epoxy, neutral-cure silicone, unfilled PETG (plugs, disc), kevlar for the Y-bridle, charger + data cable if missing | Task 9 bench tests |
+| 3 — ground test | black powder FFFFg (commercial only), charge containers | project F |
+
+Open points for the discussion: Lorenzo's existing eye screws vs the modelled ones (ring Ø12.92, h 14.1); whether
+the EasyMini order (EU) is long — if so, print the parts that do not depend on it first.
+
 ### Decisions that constrain later work
 - **Order of work:** parts → section sub-assembly → main assembly. Main assembly not repaired after each part change.
 - **Keep solids simple:** remove obsolete features, do not fill over them. Show proposals as pictures, with the real
