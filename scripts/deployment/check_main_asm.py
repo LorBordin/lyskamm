@@ -1,6 +1,7 @@
 """Check assemblies/lyskamm_asm.FCStd (read-only). Run in the FreeCAD GUI.
 
-Every joint valid with zero residual; interference of the e-bay sub-assembly with the other parts.
+Every joint valid with zero residual; interference of the sub-assemblies (e-bay, parachute bay) with the
+other parts and with each other.
 """
 import math
 
@@ -25,19 +26,25 @@ for j in joints:
         bad.append((j.Name, j.State, round(dp, 5), round(axis, 6)))
 print("joints:", len(joints), "| bad:", bad or "none")
 
-ebay = A.getObject("ebay")
-inner = {o.Name: Part.getShape(o).transformed(ebay.Placement.toMatrix()) for o in ebay.Group
-         if hasattr(o, "LinkedObject")}
+subs = [o for o in asm.Group if o.TypeId == "Assembly::AssemblyLink"]
+inner = {}
+for sub in subs:
+    for o in sub.Group:
+        if hasattr(o, "LinkedObject"):
+            inner[sub.Name + "/" + o.Name] = Part.getShape(o).transformed(sub.Placement.toMatrix())
 others = {o.Name: Part.getShape(o) for o in asm.Group if o.TypeId == "App::Link"}
-print("e-bay items:", len(inner), "| other parts:", len(others))
-print("--- interference e-bay x rest (> 0.001 mm3)")
+print("sub-assemblies:", [s.Name for s in subs], "| items:", len(inner), "| other parts:", len(others))
+print("--- interference sub-assembly items x rest and x other sub-assemblies (> 0.001 mm3)")
 count = 0
-for a, sa in inner.items():
-    for b, sb in others.items():
-        if sa.BoundBox.intersect(sb.BoundBox):
-            common = sa.common(sb)
-            if common.Volume > 0.001:
-                bb = common.BoundBox
-                count += 1
-                print(f"  {a} x {b}: {common.Volume:.3f} mm3, station {-bb.ZMax:.2f}..{-bb.ZMin:.2f}")
+pairs = [(a, sa, b, sb) for a, sa in inner.items() for b, sb in others.items()]
+names = list(inner)
+pairs += [(a, inner[a], b, inner[b]) for i, a in enumerate(names) for b in names[i + 1:]
+          if a.split("/")[0] != b.split("/")[0]]
+for a, sa, b, sb in pairs:
+    if sa.BoundBox.intersect(sb.BoundBox):
+        common = sa.common(sb)
+        if common.Volume > 0.001:
+            bb = common.BoundBox
+            count += 1
+            print(f"  {a} x {b}: {common.Volume:.3f} mm3, station {-bb.ZMax:.2f}..{-bb.ZMin:.2f}")
 print("  pairs:", count)
