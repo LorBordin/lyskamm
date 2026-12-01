@@ -28,6 +28,13 @@ LOOK = {
     'battery':  ((0.04, 0.13, 0.45), 0.40, 0.2, False),
     'plastic':  ((0.012, 0.012, 0.012), 0.45, 0.0, False),
     'dark':     ((0.004, 0.004, 0.004), 0.60, 0.0, False),
+    # inside views only
+    'cut':      ((0.42, 0.40, 0.37), 0.60, 0.0, False),     # sectioned faces
+    'petg':     ((0.62, 0.63, 0.65), 0.35, 0.0, False),
+    'chute':    ((0.80, 0.07, 0.01), 0.65, 0.0, False),
+    'kevlar':   ((0.75, 0.48, 0.04), 0.70, 0.0, False),
+    'elastic':  ((0.70, 0.70, 0.68), 0.70, 0.0, False),
+    'charge':   ((0.45, 0.01, 0.01), 0.45, 0.0, False),
 }
 # first matching substring wins
 RULES = (('logo_', 'logo'), ('_fin_', 'fin'), ('carbon_rod', 'carbon'), ('brass', 'brass'), ('standoff', 'alu'),
@@ -130,7 +137,12 @@ def pose(nose_up_deg, roll_deg):
 
 def world_points(objects):
     bpy.context.view_layer.update()
-    return [o.matrix_world @ v.co for o in objects for v in o.data.vertices]
+    points = []
+    for o in objects:
+        # cords are curves: their bounding box is enough
+        local = [v.co for v in o.data.vertices] if o.type == 'MESH' else [Vector(c) for c in o.bound_box]
+        points += [o.matrix_world @ p for p in local]
+    return points
 
 
 def stage(objects, gap_mm=18, backdrop=(0.80, 0.81, 0.83)):
@@ -139,6 +151,8 @@ def stage(objects, gap_mm=18, backdrop=(0.80, 0.81, 0.83)):
     pts = world_points(objects)
     low = min(p.z for p in pts) - gap_mm * MM
     centre = sum(pts, Vector()) / len(pts)
+    # lamps follow the size of the subject (1 = the whole rocket), so every picture is exposed alike
+    k = max((max(p[i] for p in pts) - min(p[i] for p in pts)) for i in range(3)) / 8.6
     bpy.ops.mesh.primitive_plane_add(size=2000, location=(0, 0, low))
     floor = bpy.context.object
     mat = bpy.data.materials.new('ly_floor')
@@ -157,13 +171,13 @@ def stage(objects, gap_mm=18, backdrop=(0.80, 0.81, 0.83)):
     for name, offset, size, power in (('key', (-3, -5, 7), 4.0, 700), ('fill', (7, -6, 2), 6.0, 220),
                                       ('rim', (1, 5, 3), 2.0, 500), ('strip', (0, -4, 4), 0.6, 150)):
         light = bpy.data.lights.new(name, 'AREA')
-        light.energy = power
-        light.size = size
+        light.energy = power * k * k
+        light.size = size * k
         if name in ('strip', 'rim'):
             light.shape = 'RECTANGLE'
-            light.size, light.size_y = 9.0, size
+            light.size, light.size_y = 9.0 * k, size * k
         obj = bpy.data.objects.new(name, light)
-        obj.location = centre + Vector(offset)
+        obj.location = centre + Vector(offset) * k
         obj.rotation_euler = (-Vector(offset)).to_track_quat('-Z', 'Y').to_euler()
         scene.collection.objects.link(obj)
 
@@ -205,3 +219,67 @@ def render(path, samples, scale=100):
     scene.render.image_settings.compression = 100
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
+
+
+def ghost_material(color=(0.10, 0.13, 0.17), face=0.05, edge=0.75):
+    """Glassy shell: almost clear where seen face-on, denser at grazing angles so the outline still reads."""
+    mat = bpy.data.materials.new('ly_ghost')
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    nodes.remove(nodes['Principled BSDF'])
+    clear = nodes.new('ShaderNodeBsdfTransparent')
+    body = nodes.new('ShaderNodeBsdfPrincipled')
+    body.inputs['Base Color'].default_value = (*color, 1)
+    body.inputs['Roughness'].default_value = 0.25
+    weight = nodes.new('ShaderNodeLayerWeight')
+    weight.inputs['Blend'].default_value = 0.35
+    ramp = nodes.new('ShaderNodeMapRange')
+    ramp.inputs['To Min'].default_value = face
+    ramp.inputs['To Max'].default_value = edge
+    mix = nodes.new('ShaderNodeMixShader')
+    links.new(weight.outputs['Facing'], ramp.inputs['Value'])
+    links.new(ramp.outputs[0], mix.inputs['Fac'])
+    links.new(clear.outputs[0], mix.inputs[1])
+    links.new(body.outputs[0], mix.inputs[2])
+    links.new(mix.outputs[0], nodes['Material Output'].inputs['Surface'])
+    return mat
+
+
+def cut(obj, lo, hi):
+    """Remove the box lo..hi (CAD mm) from the object; the sectioned faces get the 'cut' look. Applied for good,
+    so that framing and floor placement see the real shape."""
+    mesh = bpy.data.meshes.new('cutter')
+    corners = [(x, y, z) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    mesh.from_pydata(corners, [], faces)
+    mesh.materials.append(material('cut'))
+    box = bpy.data.objects.new('cutter', mesh)
+    bpy.context.scene.collection.objects.link(box)
+    box.parent = bpy.data.objects['rocket']
+    mod = obj.modifiers.new('cut', 'BOOLEAN')
+    mod.object = box
+    mod.operation = 'DIFFERENCE'
+    mod.solver = 'EXACT'
+    mod.material_mode = 'TRANSFER'
+    bpy.context.view_layer.update()
+    result = bpy.data.meshes.new_from_object(obj.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    obj.modifiers.clear()
+    obj.data = result
+    bpy.data.objects.remove(box)
+
+
+def keep(objects, wanted):
+    """Delete every loaded part whose name `wanted(name)` rejects; returns the remaining dict."""
+    for name in [n for n in objects if not wanted(n)]:
+        bpy.data.objects.remove(objects.pop(name))
+    return objects
+
+
+def finish(name, width, height):
+    """Render docs/images/<name>.png, or a quick renders/build/preview/<name>.png with --preview."""
+    import sys
+    preview = '--preview' in sys.argv
+    out = os.path.join(BUILD, 'preview', name + '.png') if preview \
+        else os.path.join(REPO, 'docs', 'images', name + '.png')
+    render(out, samples=32 if preview else 256, scale=60 if preview else 100)
+    print('RENDERED', out)
