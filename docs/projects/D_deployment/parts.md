@@ -66,6 +66,27 @@ Search terms: "M3 aluminum hex standoff female female 5mm through thread".
 
 ---
 
+## Purchase notes (2026-11-30)
+- **EasyMini:** no EU stock → LOC Precision (US); they cannot ship batteries.
+- **LiPo (replaces the "unprotected" requirement of A1):** 502030, 3.7 V, 250 mAh, PH 2.0 (nominal 5 × 20 × 30 mm),
+  2–3 pieces. A protected cell is fine **only if the protection board is removed** before use (it can cut power when
+  a charge fires). Check polarity against the EasyMini `+` before plugging in. Drone cells (≈ 55–58 mm) do not fit.
+- **Removing the board** (when we do the electronics, D Task 9): https://altusmetrum.org/Documents/FixBattery/ ·
+  background https://gag.com/bdale/blog/posts/Batteries_and_Pyro_Circuits.html. One pole at a time, insulate at once,
+  never bridge both tabs. Afterwards there is no over-discharge protection: unplug after use, keep above ≈ 3.3 V.
+- **Pin strips:** turned, round, gold, 1 × 40, male (L10 variant) + female. Square-pin headers are wrong. Mating pin
+  length and socket body height to be measured on arrival.
+- **LiPo search:** the connector does not matter (wires are re-soldered when the board is removed; add JST PH 2.0
+  pigtails, or use the EasyMini battery screw terminals). 402030 / 602030 are also fine.
+- **Switch:** SS12D00**G3** (G3 = 3 mm lever). Seller drawing: 8.8 × 3.9, body 3.5 (side view 4.0), travel 2.0,
+  pins 2.5 pitch, 0.3 A DC, ≤ 200 mΩ. CAD assumed radial body 4.6 + lever 3.3 → after measuring, move the switch
+  clip on `altimeter_disc` ≈ 1 mm outward. It carries the firing pulse: check on the bench (Task 9).
+- **Brass rod:** solid, round, Ø1.5; sold in 500 mm → 5 pieces (4 minimum). One set ≈ 4 × 210 (`seat_plug`) +
+  4 × 60 (`conductor_plug`); do not cut before the dry fit.
+- **PETG unfilled:** Lorenzo takes care of it.
+- **Standoffs (B):** the quantities add up to 10 (not 12) + spares.
+- **Terminal block:** KF350-3.5, 4 positions (not the 3.96 version), 10 pieces.
+
 ## C. Already owned / reused
 - E-matches (old stock, brand unknown) → **tested** before use: resistance of each with a multimeter, then 2–3
   bench firings from the EasyMini + LiPo (Task 9).

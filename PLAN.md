@@ -96,7 +96,9 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   main assembly repaired and checked). Waiting for the filament (ordered); next session: decide what to buy now
   (blocking + needed for dimensions), then measure, update the `GUESS` sizes, plan the print order.
   Read `docs/projects/D_deployment/plan.md` → "Where we stopped".
-  **Purchase list to discuss:** `docs/projects/D_deployment/plan.md` → "To buy — discuss next session" (pin/socket
+  **2026-11-30 (session 2):** priority-1 purchases chosen (`parts.md` → "Purchase notes"); priority 2–3 still to
+  order. `upper_closure`, `mid_closure`, `lower_shell_ports` can be printed as soon as the ASA-CF arrives.
+  **Purchase list:** `docs/projects/D_deployment/plan.md` → "To buy — discuss next session" (pin/socket
   strips, terminal block, inserts, EasyMini + LiPo + switch first: they fix sizes still marked `GUESS`).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
   re-run, `docs/projects/S_structural/report/structural_pass1.pdf` v2 (50 pages, appendix B "Changes from v1").
@@ -273,3 +275,23 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Decisions (Lorenzo):** retainer upper insert depth 5 (was 7); filament ordered — printing waits for it; first
   finish the design, then decide what to buy now.
 - **Left:** purchase list (blocking items), measurements, `GUESS` sizes, print order, masses/CG, Tasks 9–10.
+
+### 2026-11-30 — Session 2: project D, purchases
+- **Done:** priorities set by which print each purchase blocks; listings checked (turned pin strips, KF350-3.5,
+  LiPo 502030, SS12D00G3); pin soldering to the brass rods explained (half-lap).
+- **Decisions (Lorenzo):** EasyMini from LOC Precision (US, no EU stock); LiPo with protection board removed by hand
+  (Altus Metrum guide, noted in D Task 9); brass in 500 mm pieces; PETG handled by Lorenzo.
+- **Left:** priority 2–3 purchases; measure parts on arrival → `GUESS` sizes (switch clip ≈ 1 mm outward).
+
+### 2026-12-01 — Session: README and renders (branch `d-deployment`)
+- **Done:** rewrote `README.md` around five renders (hero, exploded view, carbon rods, recovery cutaway, e-bay) and
+  two photos; render pipeline `scripts/renders/` (FreeCAD mesh export on copies → headless Blender). Design
+  `docs/superpowers/specs/2026-12-01-readme-renders-design.md`. No `.FCStd` changed.
+- **Decisions (Lorenzo):** product-style renders with the real colours; the Pollux story and photo are public.
+- **Left:** Lorenzo reads the README; videos (separate session); re-run the renders after part changes.
+
+### 2026-12-03 — Session: README photos (branch `d-deployment`)
+- **Done:** Pollux shown by two cut-out photos (assembled, taken apart; background removed with `rembg`, BiRefNet);
+  unused original photos deleted; README committed and pushed.
+- **Decisions (Lorenzo):** no picture of themselves in the README (replaces the 2026-12-01 decision); likes the README.
+- **Left:** videos (separate session); re-run the renders after part changes. Project D next step unchanged.

@@ -77,7 +77,13 @@ sub-assemblies + main assembly checked). Specs that win over older ones: `lower_
 4. Task 9 (bench and ground tests), Task 10 (close-out: `CLAUDE.md` still says aluminium bars; delete `presa_elettrica`,
    `sede_presa_elettrica_sup`).
 
-### To buy — discuss next session (2026-11-30)
+### Purchase status (2026-11-30, session 2)
+Priority 1 discussed and listings checked with Lorenzo (details: `parts.md` → "Purchase notes"): pin strips,
+KF350-3.5, SS12D00G3, LiPo 502030 (faster seller wanted), brass rod, EasyMini (LOC Precision), PETG (Lorenzo).
+Orders not confirmed as placed. **Still to buy:** priority 2 and 3 of the table below + PH 2.0 pigtails.
+Print without waiting for purchases: `upper_closure`, `mid_closure`, `lower_shell_ports`.
+
+### To buy — table (2026-11-30)
 Nothing is ticked in `parts.md` yet: confirm with Lorenzo what he already owns and what he has ordered. Priority = what
 blocks printing (exact sizes for pockets/slots), then what is needed only for tests.
 
@@ -297,6 +303,9 @@ modify `assemblies/lyskamm_asm.FCStd`, `scripts/asm_build.py` / `scripts/asm_sta
 
 ### Task 9: Build and bench tests (Lorenzo runs, results recorded)
 **Files:** Create `docs/projects/D_deployment/tests.md`.
+- [ ] **Battery prep (before any test):** remove the LiPo protection board
+  (https://altusmetrum.org/Documents/FixBattery/, notes in `parts.md` → "Purchase notes"), then check polarity against
+  the EasyMini `+`.
 - [ ] **Step 0:** Assembly: neutral-cure silicone in both Ø3.5 rod holes of `lower_closure_v2` and under their washers
   (gas seal of the e-bay).
 - [ ] **Step 1:** Dry assembly: standoff stack, J2–J5 screws by hand (Review Focus 4), J6 mates in one orientation only.
