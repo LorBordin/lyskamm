@@ -14,7 +14,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BUILD = os.path.join(REPO, 'renders', 'build')
 MM = 0.01
 
-# name -> (linear RGB, roughness, metallic, printed); airframe, fin and logo sampled from docs/images/lyskamm.jpg
+# name -> (linear RGB, roughness, metallic, printed); airframe, fin and logo sampled from docs/images/printed_rocket.jpg
 LOOK = {
     'airframe': ((0.0030, 0.0037, 0.0060), 0.46, 0.0, True),  # ASA-CF, matte black
     'fin':      ((0.003, 0.082, 0.048), 0.50, 0.0, True),     # PETG-CF, green

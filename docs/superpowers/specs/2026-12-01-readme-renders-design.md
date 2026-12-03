@@ -24,7 +24,8 @@ later session.
 - The first rocket Lorenzo kept is **Pollux**. That Pollux is also a Monte Rosa peak next to Lyskamm is pure
   coincidence (Lorenzo knew nothing of alpinism or Monte Rosa then): tell it as a coincidence, never as a plan.
 - Pollux is built in the style of Richard Nakka's rockets (the well-known amateur experimental rocketry author).
-- `pollux.JPG` shows Lorenzo; they agreed to publish it as it is (2026-12-01).
+- No picture of Lorenzo in the README (2026-12-03, replaces the 2026-12-01 choice to publish one): Pollux is shown
+  by `docs/images/pollux.png` and `pollux_disassembled.png` (background removed).
 
 ## Non-goals and anti-goals
 - Not here: videos, social media posts, a website, a licence choice.
@@ -40,8 +41,8 @@ performance, and why it was built anyway. Sections:
 | # | Section | Content | Picture |
 |---|---|---|---|
 | 1 | Title | one-line pitch (screws, not glue), status: not flown yet | hero |
-| 2 | Why | high school rockets, the break, learning something new | photo of the first rocket (`pollux.JPG`) |
-| 3 | The idea | weaker and heavier than fiberglass, but precise: every part comes apart and can be swapped | exploded view, photo of the printed rocket (`lyskamm.jpg`) |
+| 2 | Why | high school rockets, the break, learning something new | photos of Pollux, assembled and taken apart |
+| 3 | The idea | weaker and heavier than fiberglass, but precise: every part comes apart and can be swapped | exploded view, photo of the printed rocket (`printed_rocket.jpg`) |
 | 4 | Under stress | carbon rods, what the analysis found, what is open, link to the report | see-through rods |
 | 5 | Recovery | piston, black-powder charge, backup, parachute at apogee | recovery cutaway |
 | 6 | The brain | altimeter, discs on rods, room for experiments | e-bay close-up |
@@ -64,7 +65,7 @@ Five renders: **hero** (whole rocket), **exploded view**, **carbon rods** (see-t
 (piston, charge, parachute), **e-bay close-up**. PNG in `docs/images/`, wide format, about 2000 px on the long side,
 compressed, each ideally under 1.5 MB.
 
-Look (colours taken from Lorenzo's photo of the printed rocket, `docs/images/lyskamm.jpg`, 2026-12-01):
+Look (colours taken from Lorenzo's photo of the printed rocket, `docs/images/printed_rocket.jpg`, 2026-12-01):
 - Studio look: soft light-grey backdrop and soft shadows, readable on GitHub light and dark.
 - Airframe matte black (ASA-CF), fins green (PETG-CF), logo inserts bronze.
 - Insides get colour so they read: carbon rods and key parts in amber/orange accents, aluminium, brass, green
