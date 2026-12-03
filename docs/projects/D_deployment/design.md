@@ -57,7 +57,7 @@ the first F35 flight deploys reliably at apogee with a backup.
 
 ## Constraints
 - CLAUDE.md design constraints: no glue on structural parts, M2 + heat-set inserts, 8 × M2 joints, 0.2 mm sliding fit,
-  ASA-CF 15 %, P1S printer, rod channel continuous and aligned (`rod_r`, 45°, closed ends, 449.5 mm).
+  ASA-CF 15 % (Fiberon ASA-CF08 from 2026-12-03), P1S printer, rod channel continuous and aligned (`rod_r`, 45°, closed ends, 449.5 mm).
 - Lorenzo **opens the e-bay half-shells before every launch** (that is why they are half-shells).
 - Redesign of `parachute_fuselage_seat_v2` is allowed (Lorenzo, 2026-11-26).
 - Every CAD change follows the CAD change protocol; masses of new parts from Bambu Studio.

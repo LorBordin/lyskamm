@@ -46,6 +46,11 @@ structural parts**. Every part can be replaced or upgraded on its own. Single st
 - **Aluminium bars (e-bay):** 4 × Ø5/3 × 100 mm (commercial stock) between the e-bay closures, secured with M3.
 - **Printer:** Bambu Lab P1S, 0.4 mm hardened-steel nozzle. **ASA-CF** for all parts, **PETG-CF** for the fins,
   15 % infill. Settings live in the `.3mf` files (Bambu Studio); `scripts/print_settings.py` extracts them.
+  - **ASA-CF brand (2026-12-03):** new parts are printed in **Fiberon ASA-CF08** (Polymaker; Bambu ASA-CF is out of
+    production). TDS: `docs/references/Fiberon_ASA_CF_Technical_Data_Sheet.pdf` — 1.09 g/cm³, nozzle 260–280 °C,
+    bed 90–100 °C, fan off, dry 90 °C 6 h, store < 20 % RH, surface resistivity > 10¹² Ω. The parts printed so far
+    (and the weighed masses in `masses.md`) are Bambu ASA-CF. The `.3mf` files still carry the Bambu ASA-CF profile:
+    switch the filament profile in Bambu Studio before slicing.
 - **Units:** mm (and g for masses).
 
 ## Sources of truth
@@ -203,7 +208,8 @@ scripts/                    see "Scripts" below
 ### Bambu Studio
 - `.3mf` files next to the part sources hold the print settings; `scripts/print_settings.py` (`--json`) lists them.
   Some `.3mf` names differ from their content — see `docs/inventory/file_status.md`.
-- Mass of a new part = Bambu Studio's slicer estimate with the project settings (ASA-CF / PETG-CF, 15 %).
+- Mass of a new part = Bambu Studio's slicer estimate with the project settings (Fiberon ASA-CF08 profile, density
+  1.09 / PETG-CF, 15 %). Estimates made with the Bambu ASA-CF profile (1.02) must be redone.
 
 ### Scripts (`scripts/`)
 | Script | What | Runs with |

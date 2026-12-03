@@ -9,6 +9,10 @@ Row order is only for convenience; it is not a verified stacking order.
 
 **Confirmed by Lorenzo (2026-11-16):** all printed parts ASA-CF with 15% infill, except fins (PETG-CF); `upper_closure`/`mid_closure` 5 top layers; printed seat is `parachute_fuselage_seat_v2`; per-piece values for multi-piece parts are averages. Masses are **as weighed, including the hardware listed in Notes** (inserts, screw eyes, connectors). Small/inner parts (e.g. `pistone`, `fuselage_w_logo`) fly but are not in the A2plus assembly. No volume-based mass estimate: for new parts use Bambu Studio's slicer estimate.
 
+**Material change (2026-12-03):** every part below was printed in **Bambu ASA-CF** (1.02 g/cm³). New prints use
+**Fiberon ASA-CF08** (1.09 g/cm³, ≈ +7 % mass for the same slicing): slicer estimates for new parts must use the
+Fiberon filament profile; a reprinted part must be re-weighed.
+
 ## Printed and bought parts (active = in the assembly)
 
 | # | Part | Qty in rocket | Volume (cm³) | Print params candidates from 3MF (filament · layer · walls · infill · pattern · top/bottom) | Confirmed / actual params | Mass per piece (g) | Notes |

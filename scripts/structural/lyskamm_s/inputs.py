@@ -105,8 +105,8 @@ PRINT = {
 ORIENTATION = {"body": "z_along_axis", "fins": "z_along_span"}
 
 KNOCKDOWN = {
-    # Data-sheet specimens are 100 % infill and annealed (80 °C 12 h ASA-CF; 65 °C 8 h PETG-CF). Lorenzo's
-    # parts are not annealed and use his own settings: strengths and moduli are multiplied by this factor.
+    # Data-sheet specimens are 100 % infill (ASA-CF08 dried 90 °C 6 h, not annealed; PETG-CF annealed 65 °C 8 h).
+    # Lorenzo's parts are not annealed and use his own settings: strengths and moduli are multiplied by this factor.
     "k_print": num(0.8, "assumption: no annealing, real settings vs data-sheet specimens"),
     # Allowable = (mean - n_sigma * tol) * k_print: the data-sheet ± is treated as one standard deviation.
     "n_sigma": num(2, "assumption: mean - 2 x data-sheet scatter"),
@@ -197,9 +197,13 @@ class Material:
     G: Value | None = None   # shear modulus (fins: flutter); None = E/(2(1+ν))
 
 
-_ASA = ("Bambu ASA-CF Technical Data Sheet V1.0, https://store.bblcdn.com/s7/default/44b0a48ab1d84e819647c980eb179ae9/"
-        "Bambus_ASA-CF_Technical_Data_Sheet.pdf (accessed 2026-11-24; ISO 527 / ISO 178, 100 % infill, "
-        "annealed + dried 80 °C 12 h)")
+_ASA = ("Fiberon ASA-CF08 Technical Data Sheet V1.0 (Polymaker), www.fiberon3d.com, local copy "
+        "docs/references/Fiberon_ASA_CF_Technical_Data_Sheet.pdf (2026-12-03; ISO 527 / ISO 178, 100 % infill, "
+        "dried 90 °C 6 h, not annealed)")
+# Until 2026-12-03 the parts were planned in Bambu ASA-CF (out of production). Its TDS V1.0 values, for
+# traceability: E_xy 4200±270, E_z 2290±260, σ_t_xy 34±3, σ_t_z 30±4, σ_b_xy 72±5, σ_b_z 33±3 MPa, 1020 kg/m3.
+# Fiberon ASA-CF08 (8 % CF) also lists: elongation 1.8 % (XY) / 2.7 % (Z), Tg 106.6 °C, HDT 97.3 °C @ 1.8 MPa
+# (103.0 °C @ 0.45 MPa), surface resistivity > 1e12 Ω (insulating).
 _PETG = ("Bambu PETG-CF Technical Data Sheet V3.0, https://store.bblcdn.com/626e4f424bf345ae965ad0ddfcaf2459.pdf "
          "(accessed 2026-11-24; ISO 527 / ISO 178, 100 % infill, annealed + dried 65 °C 8 h)")
 _CF = "typical pultruded carbon tube (UD, ~60 % fibre); supplier unknown"
@@ -207,12 +211,12 @@ _AL = ("Ø5 tube with M3 threaded ends, AliExpress, 'anodized aluminium, RoHS', 
        "2026-11-25) → lower bound of common tube alloys (6063-T5 class)")
 MATERIALS = {
     "asa_cf": Material(
-        "ASA-CF (Bambu)",
-        E_xy=MPa(4200, _ASA, tol=270), E_z=MPa(2290, _ASA, tol=260),
-        sigma_t_xy=MPa(34, _ASA, tol=3), sigma_t_z=MPa(30, _ASA, tol=4),
-        sigma_b_xy=MPa(72, _ASA, tol=5), sigma_b_z=MPa(33, _ASA, tol=3),
+        "ASA-CF08 (Fiberon)",
+        E_xy=MPa(3611.7, _ASA, tol=181.1), E_z=MPa(1903.8, _ASA, tol=71.0),
+        sigma_t_xy=MPa(43.5, _ASA, tol=0.7), sigma_t_z=MPa(25.0, _ASA, tol=0.4),
+        sigma_b_xy=MPa(69.1, _ASA, tol=1.62), sigma_b_z=MPa(46.5, _ASA, tol=0.8),
         nu=num(0.35, "typical for amorphous thermoplastics", "literature"),
-        density=Value(1020.0, "kg/m3", _ASA, "datasheet"),
+        density=Value(1090.0, "kg/m3", _ASA, "datasheet"),
     ),
     "petg_cf": Material(
         "PETG-CF (Bambu)",

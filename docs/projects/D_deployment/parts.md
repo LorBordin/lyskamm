@@ -37,10 +37,10 @@ Search terms are suggestions for AliExpress; any listing with the same specs is 
 ### A4. E-bay structure (sizes independent of the layout)
 | ✓ | Item | Spec | Qty | Search terms |
 |---|---|---|---|---|
-| ☐ | **M3 threaded rod**, stainless A2 / 304 | **300 mm** (cut to ≈ 235–260 mm, exact length after sub-layout 3). | 2 (+1) | "M3 threaded rod 304 stainless 300mm" |
-| ☐ | **M3 nuts**, stainless | DIN 934. | 10 | "M3 nut 304" |
+| ✓ | **M3 threaded rod**, stainless A2 / 304 | **300 mm** (cut to ≈ 235–260 mm, exact length after sub-layout 3). Bought 2026-12-03. | 2 (+1) | "M3 threaded rod 304 stainless 300mm" |
+| ✓ | **M3 nuts**, stainless | DIN 934. Bought 2026-12-03. | 10 | "M3 nut 304" |
 | ☐ | **M3 nylock nuts**, stainless | DIN 985 (outer ends). | 10 | "M3 nylon lock nut 304" |
-| ☐ | **M3 washers**, stainless | DIN 125 (Ø7) **and** DIN 9021 (Ø9, large). | 10 + 10 | "M3 washer DIN125 304", "M3 DIN9021" |
+| ☐ | **M3 washers**, stainless | DIN 125 (Ø7) **and** DIN 9021 (Ø9, large). **Must be M3 Ø7 × 0.5:** the 8 e-bay seats (upper nut slot, `mid_closure` and `lower_closure_v2` recesses) are Ø7.2 × 0.6; M4 washers (Ø9/Ø12) do not fit (checked 2026-12-03). Lorenzo buys them locally. | 10 + 10 | "M3 washer DIN125 304", "M3 DIN9021" |
 
 ### A5. Deployment consumables (not AliExpress)
 | ✓ | Item | Spec | Qty |

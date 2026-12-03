@@ -104,7 +104,8 @@ see the stress concentration around the screw holes near the part end. Linear-el
 (layer) properties as a conservative bound; the report explains this limit.
 
 ## Material data
-Starting point: manufacturer datasheets (Bambu ASA-CF, PETG-CF), carbon tube and aluminium generic values, M2 screw
+Starting point: manufacturer datasheets (Bambu ASA-CF until report v2; **Fiberon ASA-CF08** from v2.1, 2026-12-03;
+Bambu PETG-CF), carbon tube and aluminium generic values, M2 screw
 class. Printed-part knock-downs stated explicitly: Z (layer) strength, 15 % infill (load carried by walls only:
 2 walls × 0.4 mm unless the `.3mf` says otherwise), heat-set insert values from literature. Each value is
 tagged with its source and a confidence level in the report; test results replace them.

@@ -505,15 +505,15 @@ def allowables_table():
     asa = I.MATERIALS["asa_cf"]
     kd = {k: v.v for k, v in I.KNOCKDOWN.items()}
     rows = [
-        [r"tension across layers $\sigma_{z}$", f"{asa.sigma_t_z.v / 1e6:.0f} ± {asa.sigma_t_z.tol / 1e6:.0f}",
+        [r"tension across layers $\sigma_{z}$", f"{asa.sigma_t_z.v / 1e6:.1f} ± {asa.sigma_t_z.tol / 1e6:.1f}",
          r"$(\bar\sigma - 2s)\,k_p$", num(Jt.asa_z() / 1e6, 1)],
-        [r"tension in the layer plane $\sigma_{xy}$", f"{asa.sigma_t_xy.v / 1e6:.0f} ± {asa.sigma_t_xy.tol / 1e6:.0f}",
+        [r"tension in the layer plane $\sigma_{xy}$", f"{asa.sigma_t_xy.v / 1e6:.1f} ± {asa.sigma_t_xy.tol / 1e6:.1f}",
          r"$(\bar\sigma - 2s)\,k_p$", num(Jt.asa_xy() / 1e6, 1)],
         [r"shear across layers $\tau_z$", "--", rf"${kd['shear_ratio']:.2f}\,\sigma_z$", num(Jt.tau_z() / 1e6, 1)],
         [r"bearing, axial $\sigma_{br,z}$", "--", rf"${kd['bearing_ratio']:.1f}\,\sigma_z$", num(Jt.bear_z() / 1e6, 1)],
         [r"bearing, radial $\sigma_{br,xy}$", "--", rf"${kd['bearing_ratio']:.1f}\,\sigma_{{xy}}$",
          num(Jt.bear_xy() / 1e6, 1)],
-        [r"bending in the layer plane (bulkhead) $\sigma_{b,xy}$", f"{asa.sigma_b_xy.v / 1e6:.0f} ± {asa.sigma_b_xy.tol / 1e6:.0f}",
+        [r"bending in the layer plane (bulkhead) $\sigma_{b,xy}$", f"{asa.sigma_b_xy.v / 1e6:.1f} ± {asa.sigma_b_xy.tol / 1e6:.1f}",
          r"$(\bar\sigma - 2s)\,k_p$", num(Jt.allow(asa.sigma_b_xy) / 1e6, 1)],
     ]
     table("allowables", "X r l r", ["ASA-CF allowable", "data sheet (MPa)", "rule", "allowable (MPa)"], rows,

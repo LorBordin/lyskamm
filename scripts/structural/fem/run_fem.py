@@ -31,7 +31,9 @@ from femmesh.gmshtools import GmshTools
 W = os.environ["W"]
 OUT = os.path.join(W, "res")
 os.makedirs(OUT, exist_ok=True)
-E_MPA, NU = 2290.0, 0.35          # ASA-CF E_z (data sheet), ν typical (inputs.py)
+# Bambu ASA-CF E_z (data sheet; Fiberon ASA-CF08 E_z is 1904). Results are not re-run: the model is linear,
+# isotropic, single-material and load-driven, so stresses per newton do not depend on E (only on ν).
+E_MPA, NU = 2290.0, 0.35          # ν typical (inputs.py)
 R_AVG = 0.4                       # mm, averaging sphere (one 0.4 mm line width)
 H_MAX = 1.2                       # mm, coarse element size away from the holes
 N_REF = 294e3                     # nodes of the largest benchmark (J5_outer_A, h 0.1 at one hole)

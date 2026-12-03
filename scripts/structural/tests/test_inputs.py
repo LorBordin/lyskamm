@@ -76,7 +76,10 @@ def test_review_inputs():
     assert (p.sigma_t_xy.v, p.sigma_t_z.v, p.sigma_b_xy.v, p.sigma_b_z.v) == pytest.approx((35e6, 29e6, 70e6, 48e6))
     assert (p.E_xy.v, p.E_z.v) == pytest.approx((2460e6, 1340e6))
     assert "V3.0" in p.sigma_t_xy.source and "bblcdn.com" in p.sigma_t_xy.source
-    assert "bblcdn.com" in I.MATERIALS["asa_cf"].sigma_t_z.source
+    a = I.MATERIALS["asa_cf"]
+    assert "Fiberon ASA-CF08" in a.sigma_t_z.source and "fiberon3d.com" in a.sigma_t_z.source
+    assert (a.sigma_t_xy.v, a.sigma_t_z.v, a.sigma_b_xy.v, a.sigma_b_z.v) == pytest.approx((43.5e6, 25e6, 69.1e6, 46.5e6))
+    assert (a.E_xy.v, a.E_z.v, a.density.v) == pytest.approx((3611.7e6, 1903.8e6, 1090.0))
     assert I.MATERIALS["aluminium"].sigma_t_xy.v == pytest.approx(110e6)
     assert I.CONFIGS["g154_b50"].motor_mass.confidence == "assumed"
     assert I.CONFIGS["f35"].motor_mass.confidence == "datasheet"

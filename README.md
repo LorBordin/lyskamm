@@ -146,7 +146,7 @@ Details are in [PLAN.md](PLAN.md). A motor of my own may come after that.
 | Stiffening | 4 carbon tubes Ø5/3 through the aft airframe |
 | Recovery | Ø1 m parachute, deployed at apogee by the altimeter, backup charge |
 | Electronics | EasyMini altimeter, 1S LiPo |
-| Printing | Bambu Lab P1S; ASA-CF (airframe), PETG-CF (fins) |
+| Printing | Bambu Lab P1S; ASA-CF (airframe; Fiberon ASA-CF08 from December 2026, Bambu ASA-CF before), PETG-CF (fins) |
 
 ```
 lyskamm/

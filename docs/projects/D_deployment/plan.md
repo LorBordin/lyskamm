@@ -28,7 +28,7 @@ interference, CG); then bench tests run by Lorenzo; then the inputs for S pass 2
 - Carbon-rod channel: holes at `rod_r` = 23.4279, 45°, `rod_hole_d`, closed ends, total length 449.5 mm — unchanged.
 - New names: English, `snake_case`, no version suffix; feature/sketch naming per `docs/proposal/conventions.md`;
   driving constraints named; parameters bound to `parameters#Params.<alias>`; every new sketch DoF 0.
-- Masses of new printed parts: Bambu Studio estimate (ASA-CF 15 %). Bought parts: datasheet or weighed.
+- Masses of new printed parts: Bambu Studio estimate (Fiberon ASA-CF08 profile, 1.09 g/cm³, 15 %). Bought parts: datasheet or weighed.
 - Bought parts available in Europe.
 - Commits: English, one per task step marked "commit", attribution trailer.
 
@@ -58,10 +58,10 @@ sub-assemblies + main assembly checked). Specs that win over older ones: `lower_
 ### State of the parts
 | Part | State |
 |---|---|
-| `upper_closure`, `mid_closure` | done (STEP; masses after printing) |
+| `upper_closure`, `mid_closure` | **printed 2026-12-03** (Fiberon ASA-CF08, fit perfect); weigh after the inserts → `Mass_g` |
 | `lower_closure_v2`, `conductor_plug` | done, J6 keys at 45°/135° |
 | `altimeter_disc` | **draft**: sizes guessed (`Sizes` sheet), do not print before measuring |
-| `lower_shell_switch`, `lower_shell_ports` | done |
+| `lower_shell_switch`, `lower_shell_ports` | done in CAD; **not reprinted** (Lorenzo, 2026-12-03): the existing v1 shells are reused, static ports drilled by hand (3 × Ø2 at station 315 = 72.5 mm from the fore edge, at 90/210/330°), switch slot cut after the switch arrives |
 | `parachute_fuselage_seat_v2` | done (plug seats, J6 ribs, guide rails, **J7 rib at 90°**) |
 | `seat_plug` | done |
 | `low_chute_ret` | done (step 2: J7 slot, inserts Ø2.6 × 5) |
@@ -105,6 +105,8 @@ the EasyMini order (EU) is long — if so, print the parts that do not depend on
   hardware, before changing CAD.
 - **Design for hands:** use both faces of a part, solder outside the part, leave room for fingers and screwdrivers.
 - **ASA-CF is dissipative:** no bare metal on it. Conductors in unfilled PETG plugs; joints heat-shrunk.
+  (Measured on Bambu ASA-CF. The Fiberon ASA-CF08 TDS gives > 10¹² Ω, insulating — re-measure a printed part,
+  `PLAN.md` open question 13; the design is unchanged until then.)
 - **J6 keys:** two, at 45°/135°, above the rod bosses (the piston has cut-outs there). **Any rib or protrusion in the
   seat bore must be checked against the piston over its whole travel** (it fills the bore except at 270° and the
   rod bosses).

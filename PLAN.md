@@ -97,7 +97,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   (blocking + needed for dimensions), then measure, update the `GUESS` sizes, plan the print order.
   Read `docs/projects/D_deployment/plan.md` → "Where we stopped".
   **2026-11-30 (session 2):** priority-1 purchases chosen (`parts.md` → "Purchase notes"); priority 2–3 still to
-  order. `upper_closure`, `mid_closure`, `lower_shell_ports` can be printed as soon as the ASA-CF arrives.
+  order. **2026-12-03:** filament arrived (Fiberon ASA-CF08); `upper_closure` + `mid_closure` printed (fit perfect;
+  Lorenzo weighs them after the inserts). Lower e-bay shells not reprinted (ports drilled by hand). **Next print:
+  `parachute_fuselage_seat_v2`** (from the STEP, Fiberon profile); everything else waits for pins/sockets, KF350,
+  switch, EasyMini/LiPo, PETG. Bought: M3 rod + nuts; still to buy: **M3 washers Ø7 × 0.5** (M4 do not fit the
+  e-bay seats), standoffs 4×45, 2×40, 2×35, 2×10 (5 AF, through thread).
   **Purchase list:** `docs/projects/D_deployment/plan.md` → "To buy — discuss next session" (pin/socket
   strips, terminal block, inserts, EasyMini + LiPo + switch first: they fix sizes still marked `GUESS`).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
@@ -123,6 +127,17 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
       that fault case).
   11. D: ASA-CF is dissipative (Lorenzo checked, 2026-11-27) → no bare metal on it (PETG plugs, heat-shrink); PETG > 10 MΩ measured.
   12. ~~D: female eye dimensions~~ → M3 eye nut, stainless 304 (`docs/projects/D_deployment/lower_closure.md`).
+  13. D: **material changed to Fiberon ASA-CF08** (2026-12-03; Bambu ASA-CF out of production). Its TDS gives
+      surface resistivity **> 10¹² Ω (insulating)**, while question 11 (dissipative) was measured on Bambu ASA-CF.
+      Lorenzo re-measures on a printed Fiberon part; until then the design (PETG plugs, no bare metal) is unchanged —
+      it is safe either way.
+  14. Fiberon ASA-CF08 print settings differ from the Bambu profile in the `.3mf` files (nozzle 260–280 °C, bed
+      90–100 °C, fan off, dry 90 °C 6 h, store < 20 % RH): switch the filament profile in Bambu Studio before
+      slicing; slicer mass estimates of new parts with density 1.09 (was 1.02). The `.3mf` files are not edited.
+  15. S: report **v2.1** (2026-12-03) re-run with the ASA-CF08 data sheet — margins up (J5 0.56 → 0.72, bulkhead
+      0.70 → 1.56, k_q 1.56 → 1.72, v_lim 16.6 → 17.5 m/s, J5 boss −0.02 → +0.08), but only because the TDS scatter
+      is 10× smaller; the mean strength across the layers is **lower** (25 vs 30 MPa). Test T1 on Fiberon coupons
+      decides. FEM not re-run (stresses independent of E).
 
 ## Session log
 ### 2026-11-20 — Session 9 (cont.): roadmap
@@ -295,3 +310,15 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   unused original photos deleted; README committed and pushed.
 - **Decisions (Lorenzo):** no picture of themselves in the README (replaces the 2026-12-01 decision); likes the README.
 - **Left:** videos (separate session); re-run the renders after part changes. Project D next step unchanged.
+
+### 2026-12-03 — Session 2: new filament, first prints (branch `d-deployment`)
+- **Done:** material switched to **Fiberon ASA-CF08** (Bambu ASA-CF out of production; TDS in `docs/references/`):
+  structural inputs, tests (79 passed), report v2.1 regenerated, docs updated (open questions 13–15). Checked which
+  parts can be printed without the ordered hardware. Checked the M4 washers Lorenzo bought: they do not fit the 8
+  e-bay seats (Ø7.2 recesses/slots); fine only under the piston and `low_chute_ret` nuts. Static-port positions on
+  the existing lower shells computed. Standoff list confirmed from `ebay_hardware.py`.
+- **Printed:** `upper_closure`, `mid_closure` (Fiberon, fit perfect).
+- **Decisions (Lorenzo):** M3 Ø7 washers bought locally, M4 dropped; lower e-bay shells reused, static ports drilled
+  by hand (3 × Ø2, 72.5 mm from the fore edge, 90/210/330°), switch slot cut once the switch arrives.
+- **Left:** weigh the closures with inserts → `Mass_g`; print `parachute_fuselage_seat_v2`; re-measure Fiberon
+  resistivity (Q13); order standoffs; rest of project D unchanged.

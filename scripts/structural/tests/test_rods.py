@@ -57,15 +57,16 @@ def test_bulkhead_uses_tension_allowable():
     from lyskamm_s import joints as J
     c = next(c for c in R.bulkhead_checks() if "plate bending" in c.mode)
     assert c.allowable == pytest.approx(J.allow(R.ASA.sigma_t_xy))
-    assert c.ms == pytest.approx(0.70, abs=0.03)
+    assert c.ms == pytest.approx(1.56, abs=0.03)  # 0.70 with Bambu ASA-CF
 
 
 def test_preload_limits():
     """Contacts that limit the e-bay bar-screw preload (review C6.7): bar end on the closure floor, washer side."""
     lim = R.preload_limits()
-    assert lim["bar_end_floor"] == pytest.approx(211, rel=0.02)
-    assert lim["lower_closure_head"] == pytest.approx(397, rel=0.02)
-    assert lim["upper_closure_head"] == pytest.approx(610, rel=0.02)
+    # Fiberon ASA-CF08 (Bambu ASA-CF: 211 / 397 / 610 N)
+    assert lim["bar_end_floor"] == pytest.approx(233, rel=0.02)
+    assert lim["lower_closure_head"] == pytest.approx(438, rel=0.02)
+    assert lim["upper_closure_head"] == pytest.approx(671, rel=0.02)
 
 
 def test_ebay_bar_line_checks():

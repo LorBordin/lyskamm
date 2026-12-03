@@ -21,7 +21,10 @@ cases:
 - Load: cosine bearing pressure on the loaded half of each hole, 1 N per hole (linear: scaled by the screw force
   of the load case: J5 LC5 73.2 N, LC2 12.2 N; J8 LC5 59.1 N, LC2 8.8 N). Same direction used for LC2 (the
   most loaded screw under bending).
-- Material: isotropic linear elastic with the **Z (weakest) properties** of ASA-CF, E 2290 MPa, ν 0.35. Stresses
+- Material: isotropic linear elastic with the **Z (weakest) properties** of ASA-CF, E 2290 MPa (Bambu), ν 0.35.
+  **2026-12-03:** material now Fiberon ASA-CF08 (E_z 1904 MPa). Not re-run: linear, single-material, load-driven →
+  stresses per newton do not depend on E; the report (v2.1) recomputes the margins with the new allowables
+  (σ_z 19.4, τ_z 11.2, bearing 23.2 MPa). The allowables listed next are the Bambu ones. Stresses
   are split into the printed-part directions (parts printed standing): σ_zz and τ_z across the layers, σ_θθ in the
   layer plane, and compared with the same allowables as the hand checks (σ_z 17.6, τ_z 10.2, bearing 21.1,
   σ_xy 22.4 MPa).
