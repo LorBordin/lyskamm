@@ -285,6 +285,10 @@ only if a clash is found.
   20.8 mm³. Retainer insert holes → `m2_insert_d` / `m2_insert_depth` (upper holes were 7 deep and broke into the
   recess). Retainer vol 36 051 → 36 313, seat 140 176 → 140 198 mm³. STEP exports done.
 - [x] **Step 3:** *(STEP exports 2026-11-30)* Exports; masses after printing. (`charge_cup` dropped: floating charges.)
+- [x] **Step 4** *(2026-12-14, approved)*: first print — the KF350 PCB pins (kept: the socket wires are soldered on
+  them; the "cut flush" note was wrong) span 11.3 mm and hit the 10.76 wire pocket. `SK_wire_pocket` stepped: **12.4**
+  wide at r 12.5–17.2 (`pin_zone_w`, `pin_zone_x_end`), 10.76 beyond (insert walls unchanged). Vol 36 313 → 36 247 mm³.
+  The printed part is trimmed by hand. STEP exported. Inserts: 16 × M2 × 4 mm, M2 × 6 screws.
 
 ### Task 8: Discs, half-shell holes and the assembly
 **Files:** Create `components/e-bay/altimeter_disc.FCStd`, `battery_disc.FCStd`, `switch_disc.FCStd`; modify the

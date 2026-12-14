@@ -22,14 +22,14 @@ anchor as strong as before. ASA-CF is dissipative → every metal contact sits i
 | Charges | **no cups**: floating containers (glove finger / small vial, taped), short leads, held near the centre with a strip of tape so the piston skirt cannot pinch them |
 | Terminal block | **underside** at 270°, r 10–17.2, seat 1.5 deep, screws facing down, wire entries toward the centre; 2.8 mm to `mid_fuselage` |
 | Socket strip | in the ring at r 23.5, top 1 mm below the shoulder (2.5 mm pin engagement); slot from the top |
-| Wire pocket | from the underside up to the socket slot (10.76 wide, from r 12.5); 2.5 mm skin to the bay floor; **filled with two-part epoxy after wiring** (Lorenzo) |
+| Wire pocket | from the underside up to the socket slot (10.76 wide, from r 12.5; **12.4 wide at r 12.5–17.2** under the terminal block, for its PCB pins — 2026-12-14, the first print needed hand trimming); 2.5 mm skin to the bay floor; **filled with two-part epoxy after wiring** (Lorenzo) |
 | J7 key | rib 2.0 × 1.6 on the seat coupling socket (z 0–7.5) at 90°, slot 2.4 × 2.0 in the retainer (step 2) |
 | M2 insert holes | Ø3.1 → Ø2.6 (step 2) |
 | Removed | old connector slot and fillet, old e-match holes, off-centre eye hole |
 
 ## Wiring and epoxy
-1. Wires on the socket tails (heat-shrink), through the pocket, to the block pins (heat-shrink). Every bare joint
-   sleeved: nothing bare may touch the ASA-CF.
+1. Wires soldered on the socket tails, through the pocket, soldered on the block PCB pins (**pins kept**, not cut).
+   No heat-shrink (Lorenzo, 2026-12-14): the epoxy fill insulates every joint; joints must not touch the walls.
 2. **Multimeter check before the epoxy** (< 1 Ω per path, > 10 MΩ between conductors and to the ASA-CF): epoxy is
    permanent.
 3. First close the gap around the socket with a small dab of silicone (so epoxy cannot run through to the seat and

@@ -104,7 +104,7 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   e-bay seats), standoffs 4×45, 2×40, 2×35, 2×10 (5 AF, through thread).
   **2026-12-14:** pins, brass rod, terminal block, charger and switch received; pin/socket strips measured and
   KF350 from its datasheet; **`lower_closure_v2`, `conductor_plug`, `seat_plug`, `parachute_fuselage_seat_v2` updated
-  and ready to print** (`low_chute_ret` unchanged, ready). Checklist: `docs/projects/D_deployment/print_checklist.md`
+  and ready to print** (`low_chute_ret` printed; wire pocket widened in CAD for the KF350 pins, printed part trimmed by hand). Checklist: `docs/projects/D_deployment/print_checklist.md`
   (untracked, Lorenzo's own). Next: print them, weigh, solder the strips on the rods; EasyMini/LiPo/switch
   measurements → `altimeter_disc`.
   **Purchase list:** `docs/projects/D_deployment/plan.md` → "To buy — discuss next session" (pin/socket
@@ -352,3 +352,15 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Left:** print `lower_closure_v2`, `conductor_plug`, `seat_plug`, `parachute_fuselage_seat_v2`, `low_chute_ret`
   (new `.3mf`, Fiberon profile), weigh → `Mass_g`; dry fit of the brass rods; EasyMini/LiPo/switch sizes →
   `altimeter_disc`; main assembly repair/check after the prints.
+### 2026-12-14 — Session 2: `low_chute_ret` printed, KF350 pins (branch `d-deployment`)
+- **Done:** `low_chute_ret` printed; the KF350 PCB pins hit the wire pocket (outer pins span 11.3, pocket 10.76).
+  The pins stay (wires soldered on them; the "cut flush" note was wrong, fixed in `parts.md` and the checklist).
+  CAD: `SK_wire_pocket` 12.4 wide under the block only (vol 36 313 → 36 247 mm³), STEP exported. The printed part is
+  trimmed by hand.
+- **Decisions (Lorenzo):** no heat-shrink in the potted pocket (epoxy insulates); pierced plastic tape (pre-punched)
+  between retainer and seat while potting; socket aligned by the J7 male pins (retainer mounted on the seat); seat +
+  `seat_plug` assembled before the retainer. Inserts: `low_chute_ret` 16 × M2 × 4 (M2 × 6 screws, × 8 bottoms out),
+  `lower_closure_v2` 8 × M2 × 2.5 (M2 × 6).
+- **Assembly instructions** written in `print_checklist.md` (untracked). Check there: `lower_closure.md` says both
+  "glued ≈ 20 mm at each end" and "rods free in the top 60 mm" for `seat_plug` — the checklist follows the latter.
+- **Left:** fit the inserts; print the other D parts; assemblies not re-checked (order of work).

@@ -30,7 +30,7 @@ J7_SOCKET_TOP = 588.5                    # 1 mm below the retainer top face (587
 
 # low_chute_ret (station = 607.5 - z_local; local +X = main -Y)
 RET_FLOOR, RET_BOTTOM = 595.0, 607.5     # bay floor (recess bottom), underside
-TERMINAL = (14.0, 6.9, 8.8)              # datasheet 2026-12-14 (figures/terminal_block.png, 3-way drawing, 4-way = 4 x 3.5): tangential, radial, height; PCB pins 3.4 long, not modelled (to be cut flush)
+TERMINAL = (14.0, 6.9, 8.8)              # datasheet 2026-12-14 (figures/terminal_block.png, 3-way drawing, 4-way = 4 x 3.5): tangential, radial, height; PCB pins 3.4 long, not modelled (kept: socket wires soldered to them)
 TERMINAL_R, TERMINAL_SEAT = 13.6, 1.5    # centre radius (seat r 10..17.2), seat depth
 EYE_RING_OD, EYE_RING_ID, EYE_H, EYE_COLLAR_D = 12.92, 7.0, 14.1, 7.0   # same eye as the e-bay (GUESS for these two)
 EYE_SHANK_D = 3.0
