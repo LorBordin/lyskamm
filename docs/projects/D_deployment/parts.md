@@ -87,6 +87,12 @@ Search terms: "M3 aluminum hex standoff female female 5mm through thread".
 - **Standoffs (B):** the quantities add up to 10 (not 12) + spares.
 - **Terminal block:** KF350-3.5, 4 positions (not the 3.96 version), 10 pieces.
 
+## Measured 2026-12-14
+- **Turned strips, 4-pin:** body 10 × 2.5 × 3. Male: pin 5 mm on the mating side (cut to 3.5), tail 4. Female: flat top, body 3 + tail 4,
+  holes ≥ 4 mm deep (a pin goes in to ≈ 0.5 mm short of the bottom); mated pair 15 mm tail to tail. Pin Ø ≈ 0.5 (estimate). Brass rod Ø1.5.
+- **KF350-3.5, 4-way** (datasheet drawing `figures/terminal_block.png`, 3-way, ×4/3): 14.0 × 6.9 × 8.8, pitch 3.5, PCB pins 3.4 long
+  (cut flush, insulate the base: bare metal must not touch ASA-CF).
+
 ## C. Already owned / reused
 - E-matches (old stock, brand unknown) → **tested** before use: resistance of each with a multimeter, then 2–3
   bench firings from the EasyMini + LiPo (Task 9).

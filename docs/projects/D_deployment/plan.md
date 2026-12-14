@@ -68,6 +68,12 @@ sub-assemblies + main assembly checked). Specs that win over older ones: `lower_
 | `ebay_asm`, `parachute_bay_asm` (+ hardware files) | done and checked (`check_ebay.py`, `check_parachute_bay.py`) |
 | `lyskamm_asm` | **repaired 2026-11-30**: both sub-assemblies mounted, 18 joints zero residual, interference 0, fresh open ok |
 
+### Update 2026-12-14
+Strips and terminal block measured (`parts.md` → "Measured 2026-12-14"); `lower_closure_v2`, `conductor_plug`, `seat_plug`,
+`parachute_fuselage_seat_v2` changed (opening/pocket 10.2 × 2.7, `seat_plug` socket pocket 3.0 deep, grooves 1.2 mm longer);
+`low_chute_ret` unchanged. All five are print-ready: see `print_checklist.md`. Only `altimeter_disc` still waits for the
+EasyMini, LiPo and switch.
+
 ### Next, in this order
 1. **Wait for the filament** (ordered by Lorenzo, 2026-11-30); meanwhile decide what to buy now (blocking items and
    parts needed only for their dimensions — see "To measure" below and `parts.md`).

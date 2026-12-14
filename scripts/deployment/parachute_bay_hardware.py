@@ -22,8 +22,8 @@ SOCKET_DEPTH = 4.0                       # measured: a pin goes in >= 4 mm (stop
 
 # J6: socket strip at the top of seat_plug (sockets flush with the plug top, station 378.5)
 J6_SOCKET_TOP = 378.5
-# Brass rods in the seat_plug grooves: from the top of the J7 pin pocket to the bottom of the socket pocket
-BRASS_D, BRASS_TOP, BRASS_END = 1.5, 382.7, 584.5
+# Brass rods in the seat_plug grooves: from the J7 pin pocket floor to the bottom of the socket body (381.5; was 382.7 with the 4.2 body)
+BRASS_D, BRASS_TOP, BRASS_END = 1.5, 381.5, 584.5
 # J7: pin strip at the bottom of seat_plug (body 584.5..587.5, pins aft), socket strip in low_chute_ret
 J7_PIN_BODY_TOP = 584.5
 J7_SOCKET_TOP = 588.5                    # 1 mm below the retainer top face (587.5)

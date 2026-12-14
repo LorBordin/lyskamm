@@ -102,6 +102,11 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   `parachute_fuselage_seat_v2`** (from the STEP, Fiberon profile); everything else waits for pins/sockets, KF350,
   switch, EasyMini/LiPo, PETG. Bought: M3 rod + nuts; still to buy: **M3 washers Ø7 × 0.5** (M4 do not fit the
   e-bay seats), standoffs 4×45, 2×40, 2×35, 2×10 (5 AF, through thread).
+  **2026-12-14:** pins, brass rod, terminal block, charger and switch received; pin/socket strips measured and
+  KF350 from its datasheet; **`lower_closure_v2`, `conductor_plug`, `seat_plug`, `parachute_fuselage_seat_v2` updated
+  and ready to print** (`low_chute_ret` unchanged, ready). Checklist: `docs/projects/D_deployment/print_checklist.md`
+  (untracked, Lorenzo's own). Next: print them, weigh, solder the strips on the rods; EasyMini/LiPo/switch
+  measurements → `altimeter_disc`.
   **Purchase list:** `docs/projects/D_deployment/plan.md` → "To buy — discuss next session" (pin/socket
   strips, terminal block, inserts, EasyMini + LiPo + switch first: they fix sizes still marked `GUESS`).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
@@ -333,3 +338,17 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   shells, `lower_closure_v2`, hardware, parachute bay, electronics and motor still have no `Mass_g`.
 - **Left:** commit after Lorenzo checks `ebay_asm` in FreeCAD; the other e-bay and parachute-bay parts need `Mass_g`
   once printed and weighed; insert lengths for the backlog (C2.2): 3 mm upper, 2.5 mm mid.
+
+### 2026-12-14 — Session: measured strips and terminal block, print-ready D parts (branch `d-deployment`)
+- **Measured (Lorenzo):** 4-pin turned strips 10 × 2.5 × 3 mm body, male pin 5 mm (trim to 3.5), tails 4 mm;
+  female flat top, body 3 + tail 4, pin enters ≥ 4 mm; brass Ø1.5 OK. KF350-3.5 4-way from the datasheet
+  (`figures/terminal_block.png`): 14.0 × 6.9 × 8.8, PCB pins 3.4 mm (to be cut flush and insulated).
+- **CAD (approved, one commit each batch):** pin opening / strip pocket 10.4 × 2.8 → **10.2 × 2.7** in
+  `lower_closure_v2` (`opening_inner_r` now `plug_r − opening_t/2`), `conductor_plug`, `parachute_fuselage_seat_v2`
+  (each +2.37 mm³); `seat_plug`: socket pocket 3.0 deep, 10.6 × 3.95, pin pocket 10.2, rod grooves start at z 204.5
+  (1.2 mm longer), vol +28.7 mm³. `low_chute_ret` unchanged. Hardware scripts and stand-ins updated (strips, terminal,
+  `BRASS_TOP` 381.5). `check_ebay.py` / `check_parachute_bay.py`: 0 interferences, pins on-axis, engagement 2.5.
+- **Not done:** main assembly not re-checked (order of work); socket/pin tails not modelled in the stand-ins.
+- **Left:** print `lower_closure_v2`, `conductor_plug`, `seat_plug`, `parachute_fuselage_seat_v2`, `low_chute_ret`
+  (new `.3mf`, Fiberon profile), weigh → `Mass_g`; dry fit of the brass rods; EasyMini/LiPo/switch sizes →
+  `altimeter_disc`; main assembly repair/check after the prints.
