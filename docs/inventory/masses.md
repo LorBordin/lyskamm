@@ -18,10 +18,10 @@ Fiberon filament profile; a reprinted part must be re-weighed.
 | # | Part | Qty in rocket | Volume (cm³) | Print params candidates from 3MF (filament · layer · walls · infill · pattern · top/bottom) | Confirmed / actual params | Mass per piece (g) | Notes |
 |---|---|---|---|---|---|---|---|
 | 1 | `nose_cone` | 1 | 193.1 | ASA-CF · 0.16 · 5w · 0% · grid · 6/4 (`nose_cone.3mf`) | ok | 20 | |
-| 2 | `upper_closure` | 1 | 14.9 | ⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 5/3 (`e-bay/upper_closure.3mf`)<br>(PLA · crosszag in `parachute_fuselage_seat/upper_closure.3mf` is a *different* part with the same name — ignore)<br>⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 3/3 (`upper_retainer.3mf`) | ✅ ASA-CF · 15% · 5 top layers | 8 | mass includes 16 heat-set inserts |
+| 2 | `upper_closure` | 1 | 14.9 | ⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 5/3 (`e-bay/upper_closure.3mf`)<br>(PLA · crosszag in `parachute_fuselage_seat/upper_closure.3mf` is a *different* part with the same name — ignore)<br>⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 3/3 (`upper_retainer.3mf`) | ✅ ASA-CF · 15% · 5 top layers | 13 | **Fiberon ASA-CF08 reprint (2026-12-09)**, weighed with 16 heat-set inserts M2 × **3 mm** long (was 8 g, Bambu ASA-CF) |
 | 3 | `fuselage` | 3 | 18.8 | ASA-CF · 0.2 · 2w · 15% · gyroid · 5/3 (`fuselage.3mf`) | ok | 14 | 3 of the 4 e-bay fuselage segments |
 | 3bis | `fuselage_w_logo` | 1 | 17.5 | ASA-CF · 0.2 · 2w · 15% · grid · 5/3 + logo inserts PLA (`fuselage_w_logo.3mf`) | ok | 14 (weighed together with the other 3) | 4th fuselage segment, printed exactly from `fuselage_w_logo.3mf`; logo inserts in PLA (colour only, non-structural); not in the A2plus assembly |
-| 4 | `mid_closure` | 1 | 15.3 | ⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 5/3 (`e-bay/upper_closure.3mf`)<br>⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 3/3 (`upper_retainer.3mf`) | ✅ ASA-CF · 15% · 5 top layers | 10.33 (avg) | includes threaded rod to screw the alluminium rods and 16 heat-set inserts |
+| 4 | `mid_closure` | 1 | 15.3 | ⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 5/3 (`e-bay/upper_closure.3mf`)<br>⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 3/3 (`upper_retainer.3mf`) | ✅ ASA-CF · 15% · 5 top layers | 13 | **Fiberon ASA-CF08 reprint (2026-12-09)**, weighed with 16 heat-set inserts M2 × **2.5 mm** long, without the M3 threaded rods/standoffs (was 10.33 g avg, Bambu ASA-CF, with the old threaded rod) |
 | 5 | `lower_closure_v2` | 1 | 96.1 | ⚠ ASA-CF · 0.2 · 3w · 10% · gyroid · 5/3 (`lower_closure.3mf`)<br>⚠ ASA-CF · 0.2 · 2w · 15% · gyroid · 5/3 (`parachute_fuselage_seat_v2.3mf`) | ✅ ASA-CF · 15% (walls not confirmed) | 28 | mass includes screw eye, elettrical connector for deployment system and 8 heat-set inserts |
 | 6 | `alluminium_rod` | 4 | 1.3 | bought part (not printed) | ok | 3.67 (avg) | |
 | 7 | `parachute_fuselage_seat_v2` | 1 | 133.1 | ASA-CF · 0.2 · 2w · 15% · gyroid · 5/3 (`parachute_fuselage_seat.3mf`) | ok | 103 | mass includes `sede_presa_elettrica_sup.3mf` and lower electrical connector (bought piece)|
@@ -69,9 +69,9 @@ Files not in the assembly: ~~`fuselage_w_logo`~~ (flies), `fuselage_w_logo_v2`, 
 | Item | Qty | Mass/piece (g) | Subtotal (g) |
 |---|---|---|---|
 | nose_cone | 1 | 20 | 20.00 |
-| upper_closure | 1 | 8 | 8.00 |
+| upper_closure | 1 | 13 | 13.00 |
 | fuselage | 4 | 14 | 56.00 |
-| mid_closure | 1 | 10.33 | 10.33 |
+| mid_closure | 1 | 13 | 13.00 |
 | lower_closure_v2 | 1 | 28 | 28.00 |
 | alluminium_rod | 4 | 3.67 | 14.68 |
 | parachute_fuselage_seat (+ sede_presa_elettrica_sup + connector) | 1 | 103 | 103.00 |

@@ -98,7 +98,7 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   Read `docs/projects/D_deployment/plan.md` → "Where we stopped".
   **2026-11-30 (session 2):** priority-1 purchases chosen (`parts.md` → "Purchase notes"); priority 2–3 still to
   order. **2026-12-03:** filament arrived (Fiberon ASA-CF08); `upper_closure` + `mid_closure` printed (fit perfect;
-  Lorenzo weighs them after the inserts). Lower e-bay shells not reprinted (ports drilled by hand). **Next print:
+  **2026-12-09:** inserts fitted and both weighed: 13 g each). Lower e-bay shells not reprinted (ports drilled by hand). **Next print:
   `parachute_fuselage_seat_v2`** (from the STEP, Fiberon profile); everything else waits for pins/sockets, KF350,
   switch, EasyMini/LiPo, PETG. Bought: M3 rod + nuts; still to buy: **M3 washers Ø7 × 0.5** (M4 do not fit the
   e-bay seats), standoffs 4×45, 2×40, 2×35, 2×10 (5 AF, through thread).
@@ -322,3 +322,14 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   by hand (3 × Ø2, 72.5 mm from the fore edge, 90/210/330°), switch slot cut once the switch arrives.
 - **Left:** weigh the closures with inserts → `Mass_g`; print `parachute_fuselage_seat_v2`; re-measure Fiberon
   resistivity (Q13); order standoffs; rest of project D unchanged.
+
+### 2026-12-09 — Session: closure masses (branch `d-deployment`)
+- **Done:** Lorenzo fitted the heat-set inserts and weighed the Fiberon prints: `upper_closure` (16 × M2 × **3 mm**)
+  and `mid_closure` (16 × M2 × **2.5 mm**) are **13 g each** (no M3 rods/standoffs). Recorded in
+  `docs/inventory/masses.md` (rows + totals; old 8 / 10.33 g were Bambu ASA-CF) and `D_deployment/plan.md`.
+- **CAD (approved):** `ebay_asm.FCStd` — added `Mass_g` (property, group Lyskamm) = 13 on the `upper_closure` and
+  `mid_closure` links, forced recompute (93 objects, no Invalid), saved through the GUI. No geometry change.
+- **CG (`assembly_cg.py`):** weighed parts only = **302.5 g, CG 626.9 mm from the nose tip**. Not the rocket CG: e-bay
+  shells, `lower_closure_v2`, hardware, parachute bay, electronics and motor still have no `Mass_g`.
+- **Left:** commit after Lorenzo checks `ebay_asm` in FreeCAD; the other e-bay and parachute-bay parts need `Mass_g`
+  once printed and weighed; insert lengths for the backlog (C2.2): 3 mm upper, 2.5 mm mid.

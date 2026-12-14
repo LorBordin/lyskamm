@@ -58,7 +58,7 @@ sub-assemblies + main assembly checked). Specs that win over older ones: `lower_
 ### State of the parts
 | Part | State |
 |---|---|
-| `upper_closure`, `mid_closure` | **printed 2026-12-03** (Fiberon ASA-CF08, fit perfect); weigh after the inserts → `Mass_g` |
+| `upper_closure`, `mid_closure` | **printed 2026-12-03** (Fiberon ASA-CF08, fit perfect); inserts fitted and weighed 2026-12-09: **13 g each** (`upper_closure` 16 × M2 × 3 mm, `mid_closure` 16 × M2 × 2.5 mm) → `masses.md`; `Mass_g` = 13 set in `ebay_asm` 2026-12-14 |
 | `lower_closure_v2`, `conductor_plug` | done, J6 keys at 45°/135° |
 | `altimeter_disc` | **draft**: sizes guessed (`Sizes` sheet), do not print before measuring |
 | `lower_shell_switch`, `lower_shell_ports` | done in CAD; **not reprinted** (Lorenzo, 2026-12-03): the existing v1 shells are reused, static ports drilled by hand (3 × Ø2 at station 315 = 72.5 mm from the fore edge, at 90/210/330°), switch slot cut after the switch arrives |
@@ -125,7 +125,7 @@ the EasyMini order (EU) is long — if so, print the parts that do not depend on
 ### To measure or check before printing
 4-pin strip (assumed 10.16 × 2.54, body 3) and socket strip (body 4.2); 4-way screw terminal 3.5 pitch (assumed
 14 × 7 × 8.7, pin positions); piston eye length (assumed 14.1 like the retainer's); EasyMini, LiPo, switch;
-M2 insert length (assumed 2.5 in the closure).
+M2 insert length (assumed 2.5 in the closure; **used 2026-12-09: 3 mm in `upper_closure`, 2.5 mm in `mid_closure`**).
 
 ### For S pass 2
 Eyes: M3 female, stainless 304, on the M3 rods. Two Ø2.5 leak holes in `low_chute_ret` (sealed per flight). Backup
