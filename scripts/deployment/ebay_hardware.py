@@ -26,8 +26,8 @@ EYE_RING_OD, EYE_RING_ID, EYE_H, EYE_COLLAR_D, EYE_THREAD = 12.92, 7.0, 14.1, 7.
 BRASS_D, BRASS_TOP, BRASS_END = 1.5, 322.0, 374.5
 PLUG_R = 23.5
 PIN_X = [-3.81, -1.27, 1.27, 3.81]
-STRIP = (10.16, 2.54, 3.0)                # GUESS pin strip body
-PIN_D, PIN_OUT = 0.5, 3.5                 # GUESS pin diameter
+STRIP = (10.0, 2.5, 3.0)                  # measured 2026-12-14: 4-pin turned male strip body (length, radial, height)
+PIN_D, PIN_OUT = 0.5, 3.5                 # pin D ~0.5 (estimated); PIN_OUT = 5 mm pin trimmed to 3.5 (tail 4 mm) before soldering
 
 DISC_AFT = 327.5
 BOARD = (20.3, 38.1, 1.6)                 # EasyMini outline (datasheet), long side along Y

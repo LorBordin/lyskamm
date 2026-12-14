@@ -14,10 +14,11 @@ PATH = os.path.join(ROOT, "components/parachute_fuselage_seat/parachute_bay_hard
 
 PLUG_R = 23.5
 PIN_X = [-3.81, -1.27, 1.27, 3.81]       # 2.54 pitch, conductor 1 at +X
-PIN_D, PIN_OUT = 0.5, 3.5                # GUESS pin diameter / length out of the strip (as ebay_hardware)
-PIN_STRIP = (10.16, 2.54, 3.0)           # GUESS
-SOCKET_STRIP = (10.16, 2.54, 4.2)        # GUESS socket strip body
+PIN_D, PIN_OUT = 0.5, 3.5                # pin D ~0.5 (estimated); 5 mm pin trimmed to 3.5 (as ebay_hardware)
+PIN_STRIP = (10.0, 2.5, 3.0)             # measured 2026-12-14 (tail 4 mm)
+SOCKET_STRIP = (10.0, 2.5, 3.0)          # measured 2026-12-14: flat top, body 3 + tail 4; holes >= 4 mm deep (reach into the tail)
 SOCKET_HOLE_D = 1.0                      # GUESS
+SOCKET_DEPTH = 4.0                       # measured: a pin goes in >= 4 mm (stops 0.5 short of full)
 
 # J6: socket strip at the top of seat_plug (sockets flush with the plug top, station 378.5)
 J6_SOCKET_TOP = 378.5
@@ -29,7 +30,7 @@ J7_SOCKET_TOP = 588.5                    # 1 mm below the retainer top face (587
 
 # low_chute_ret (station = 607.5 - z_local; local +X = main -Y)
 RET_FLOOR, RET_BOTTOM = 595.0, 607.5     # bay floor (recess bottom), underside
-TERMINAL = (14.0, 7.0, 8.7)              # GUESS 4-way 3.5 pitch block: tangential, radial, height
+TERMINAL = (14.0, 6.9, 8.8)              # datasheet 2026-12-14 (figures/terminal_block.png, 3-way drawing, 4-way = 4 x 3.5): tangential, radial, height; PCB pins 3.4 long, not modelled (to be cut flush)
 TERMINAL_R, TERMINAL_SEAT = 13.6, 1.5    # centre radius (seat r 10..17.2), seat depth
 EYE_RING_OD, EYE_RING_ID, EYE_H, EYE_COLLAR_D = 12.92, 7.0, 14.1, 7.0   # same eye as the e-bay (GUESS for these two)
 EYE_SHANK_D = 3.0
@@ -94,7 +95,7 @@ def strip_with_pins(body_top):
 def socket_strip(top):
     s = box(SOCKET_STRIP[0], SOCKET_STRIP[1], top, top + SOCKET_STRIP[2], 0, -PLUG_R)
     for x in PIN_X:
-        s = s.cut(cyl(SOCKET_HOLE_D, top, top + SOCKET_STRIP[2] - 0.5, x, -PLUG_R))
+        s = s.cut(cyl(SOCKET_HOLE_D, top, top + SOCKET_DEPTH, x, -PLUG_R))
     return s
 
 
