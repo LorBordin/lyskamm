@@ -107,6 +107,10 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
   and ready to print** (`low_chute_ret` printed; wire pocket widened in CAD for the KF350 pins, printed part trimmed by hand). Checklist: `docs/projects/D_deployment/print_checklist.md`
   (untracked, Lorenzo's own). Next: print them, weigh, solder the strips on the rods; EasyMini/LiPo/switch
   measurements → `altimeter_disc`.
+  **2026-12-15:** printed holes too tight (vertical FDM holes come out ≈ 0.3 smaller; +0.2 on Ø is not enough):
+  `conductor_plug` holes Ø1.7 → **2.0** (reprint), `seat_plug` grooves 1.7 → **2.0**, seat rod channel Ø5.2 →
+  **5.6** (new alias `rod_channel_d`), seat rod pins Ø2.9 → **2.7** (carbon bore Ø3). All ready to print.
+  **Rule for new parts:** small/long printed holes ≥ +0.5 on Ø (Fiberon, `xy_hole_compensation` = 0).
   **Purchase list:** `docs/projects/D_deployment/plan.md` → "To buy — discuss next session" (pin/socket
   strips, terminal block, inserts, EasyMini + LiPo + switch first: they fix sizes still marked `GUESS`).
 - **Next step:** **report v2 done** (Task 13, 2026-11-25, branch `s-report-v2`): all review items applied, model
@@ -364,3 +368,18 @@ Carried over from the old Phase 5 backlog (`docs/archive/setup_plan.md`); each i
 - **Assembly instructions** written in `print_checklist.md` (untracked). Check there: `lower_closure.md` says both
   "glued ≈ 20 mm at each end" and "rods free in the top 60 mm" for `seat_plug` — the checklist follows the latter.
 - **Left:** fit the inserts; print the other D parts; assemblies not re-checked (order of work).
+
+### 2026-12-15 — D: hole clearances
+- **Problem (Lorenzo):** `low_chute_ret` carbon-rod holes Ø5.2 (+0.2) printed too small, filed ≈ 1 h with a threaded rod;
+  `conductor_plug` brass holes Ø1.7 (+0.2, 37 mm, upright) far too small for the Ø1.5 rods, and the male strip could not
+  seat (its wider pin collar did not enter the holes) → plug stood ≈ 1 mm proud of the closure. Cause: +0.2 on Ø is
+  a sliding-fit rule for large diameters; vertical holes print ≈ 0.3 under size, slicer hole compensation is 0.
+- **Done (approved, committed one by one):** `conductor_plug` `rod_hole_d_brass` 1.7 → 2.0 (vol 1818.41 → 1689.38);
+  `seat_plug` `SK_rod_groove` 1.7 → 2.0, centres kept (7010.82 → 6487.44); `parachute_fuselage_seat_v2` channel →
+  new alias `rod_channel_d` = `rod_od + 0.6` = 5.6, pins `rod_pin_d` 2.9 → 2.7 (Lorenzo keeps the pins; fillet
+  intact; 140200.13 → 137396.86, CoM z 117.862 → 118.008; boss wall now 0.8). Checks: forced recompute, no Invalid,
+  sketches DoF 0, no Missing external geometry, seat rebuild 3.7 s. STEPs re-exported.
+- **Decisions:** 5.6 over 5.4 (204 mm channel cannot be filed; slop irrelevant for bending). Pin-strip pockets unchanged
+  (the protrusion was the holes, Lorenzo checked).
+- **Left:** reprint `conductor_plug`, print `seat_plug` + seat (`.3mf` with the Fiberon profile); assemblies not re-checked
+  (order of work; no interface moved).

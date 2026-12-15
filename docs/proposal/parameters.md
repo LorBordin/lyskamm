@@ -49,6 +49,7 @@ Sources: `docs/inventory/shared_dims.md`, `geometry.md`, `openrocket.md`, `parts
 | `rod_id` | 3 | — | same | |
 | `rod_r` | 23.4279 | — | 11 parts | Radius from the rocket axis to the tube centres. Stored as 23.428 in some sketches — use the exact value. |
 | `rod_hole_d` | 5.2 | `rod_od + 0.2` | `low_chute_ret`, `lower_fuselage_v1`, `parachute_fuselage_seat_v2`, `rear_transition` | *Deviations:* 5.15 (`mid_fuselage`, `upper_retainer`), 5.25 aluminium seats in closures (`sede_tondo_alluminio`). |
+| `rod_channel_d` | 5.6 | `rod_od + 0.6` | `parachute_fuselage_seat_v2` (204 mm channel) | Added 2026-12-15: `rod_hole_d` (+0.2) printed too tight in Fiberon (`low_chute_ret` holes filed by hand for ≈ 1 h). Use for long printed rod channels. |
 | `rod_boss_d` | 7 | — | `rear_transition`, `mid_fuselage`, `upper_retainer` | Boss around the tube. *Deviation:* 7.2 in `parachute_fuselage_seat_v2`, `sede_presa_elettrica_sup`. |
 | `carbon_rod_len` | 450 | — | `carbon_rod` | Part-local unless an interface depends on it. |
 | `alu_bar_len` | 100 | — | `alluminium_rod` | Commercial stock length. May change if the e-bay is redesigned. |

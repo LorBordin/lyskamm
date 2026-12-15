@@ -59,11 +59,11 @@ sub-assemblies + main assembly checked). Specs that win over older ones: `lower_
 | Part | State |
 |---|---|
 | `upper_closure`, `mid_closure` | **printed 2026-12-03** (Fiberon ASA-CF08, fit perfect); inserts fitted and weighed 2026-12-09: **13 g each** (`upper_closure` 16 × M2 × 3 mm, `mid_closure` 16 × M2 × 2.5 mm) → `masses.md`; `Mass_g` = 13 set in `ebay_asm` 2026-12-14 |
-| `lower_closure_v2`, `conductor_plug` | done, J6 keys at 45°/135° |
+| `lower_closure_v2`, `conductor_plug` | done, J6 keys at 45°/135°; `conductor_plug` printed 2026-12-15, holes too small → Ø2.0, reprint |
 | `altimeter_disc` | **draft**: sizes guessed (`Sizes` sheet), do not print before measuring |
 | `lower_shell_switch`, `lower_shell_ports` | done in CAD; **not reprinted** (Lorenzo, 2026-12-03): the existing v1 shells are reused, static ports drilled by hand (3 × Ø2 at station 315 = 72.5 mm from the fore edge, at 90/210/330°), switch slot cut after the switch arrives |
-| `parachute_fuselage_seat_v2` | done (plug seats, J6 ribs, guide rails, **J7 rib at 90°**) |
-| `seat_plug` | done |
+| `parachute_fuselage_seat_v2` | done (plug seats, J6 ribs, guide rails, **J7 rib at 90°**); 2026-12-15 rod channel Ø5.6 (`rod_channel_d`), pins Ø2.7 |
+| `seat_plug` | done; 2026-12-15 grooves 1.7 → 2.0 (printed holes too tight) |
 | `low_chute_ret` | done (step 2: J7 slot, inserts Ø2.6 × 5) |
 | `ebay_asm`, `parachute_bay_asm` (+ hardware files) | done and checked (`check_ebay.py`, `check_parachute_bay.py`) |
 | `lyskamm_asm` | **repaired 2026-11-30**: both sub-assemblies mounted, 18 joints zero residual, interference 0, fresh open ok |
